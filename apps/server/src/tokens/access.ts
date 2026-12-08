@@ -49,6 +49,12 @@ export const TOKEN_ROUTES: Readonly<Record<string, Exclude<TokenAccess, 'none'>>
   'GET /api/v1/places/:id/codes': 'read',
   'POST /api/v1/locations/:locationId/places': 'write',
   'PATCH /api/v1/places/:id': 'write',
+  // 1.x (#631): a thing's links to other things (accessory, spare part, consumable, bundled,
+  // replaces, related), the thing page's Links and the REST twins of the MCP tools `link_things`
+  // and `unlink_things`: the app's checks, each audited and undoable for 7 days. Removing a link
+  // leaves both things as they are. Paperless links stay the app's (D248, the never list).
+  'POST /api/v1/things/:id/links': 'write',
+  'DELETE /api/v1/thing-links/:linkId': 'write',
   // Brands (2026-10-07, the maintainer's call): a script adding things can name their make. List,
   // read and create only; editing, deleting and merging stay with the app.
   'GET /api/v1/accounts/:accountId/brands': 'read',
@@ -95,6 +101,12 @@ export const TOKEN_ROUTES: Readonly<Record<string, Exclude<TokenAccess, 'none'>>
   'GET /api/v1/agenda': 'read',
   'GET /api/v1/schedules': 'read',
   'POST /api/v1/schedules/:id/complete': 'write',
+  // 1.x (#620): adding and changing a schedule, the schedule sheet's routes and the REST twins of
+  // the MCP tools `create_schedule` and `update_schedule`: the form's checks, If-Match on the
+  // list's rowVersion, each change audited and undoable for 7 days. Nothing deletes one with a
+  // token (`active: false` turns it off); snooze, skip and delete stay with the app.
+  'POST /api/v1/schedules': 'write',
+  'PATCH /api/v1/schedules/:id': 'write',
   // 1.x (D248): a thing's or place's Paperless-ngx links, as Kept cached them (titles, kinds,
   // dates). Never the connection, a search, a thumbnail or a document: those go through the
   // location's Paperless token, which is the app's to use.

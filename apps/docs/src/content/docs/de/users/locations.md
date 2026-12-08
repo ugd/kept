@@ -48,10 +48,20 @@ auch **Ohne Ort** für Gegenstände, die noch keinen Platz haben.
   neben einem Ort klappt ein, was darunter ist; **Alle einklappen** und **Alle ausklappen** machen jeden Ort auf
   einmal. Kept merkt sich deine Einklappungen für dein Konto, auf jedem Gerät. Die Orte über der Seite, auf der du bist,
   bleiben auf, auch nach **Alle einklappen**.
-- **Seine Breite** (auf einem Computer, ab 1280 px breit): ziehe die Linie am Rand des Baums, oder fokussiere sie
+- **Wo er steht:** neben der Seite ab 1280 px Breite, in schmaleren Fenstern in der Seite (**Alle
+  Orte**). **Einstellungen → Profil → Anzeige → Ortsbaum → Immer daneben** hält ihn auch in
+  schmaleren Fenstern neben der Seite: ab 768 px mit eingeklappter Seitenleiste, ab 1024 px mit
+  offener. Ein Telefon zeigt ihn immer in der Seite: daneben wäre die Seite zu schmal zum Lesen.
+  Dieses Gerät merkt sich die Wahl.
+- **Seine Breite** (überall, wo er neben der Seite steht): ziehe die Linie am Rand des Baums, oder fokussiere sie
   und nutze die Pfeiltasten, Home und End. **Orte einklappen**, die Schaltfläche oben am Baum,
   klappt ihn ein, um der Seite den ganzen Platz zu lassen; **Orte ausklappen** holt ihn zurück. Dieses Gerät merkt
   sich beides.
+- **Er behält seine Stelle:** öffne einen Ort oder eine Kiste aus dem Baum, und auf der nächsten Seite ist der
+  Baum dort gescrollt, wo er war, so gehst du die Kisten eines Raums eine nach der anderen durch. Kommst du aus
+  der Suche, über einen Link oder ein gescanntes Etikett, scrollt er zur Zeile der Seite selbst. Mit der Tastatur
+  bleibt der Fokus auf dieser Zeile. **Nach oben**, nach der letzten Zeile eines langen Baums, führt zurück zum
+  Standort.
 - Auf einem Standort geht **Einsortieren** „Ohne Ort“ Gegenstand für Gegenstand durch mit einem Ortsauswähler.
 - Eine Kiste, die über ihr Etikett geöffnet wird, zeigt ein Fotogitter von dem, was drin ist.
 - **Layouts:** Die Seite eines Standorts wechselt zwischen **Liste**, **Raster**, **Graph**, **Tabelle** und
@@ -68,6 +78,15 @@ auch **Ohne Ort** für Gegenstände, die noch keinen Platz haben.
   deine Größe auf diesem Gerät.
 - Auf Computer oder Tablet markiert die Seitenleiste den Standort, in dem du bist: auf seiner Seite und auf
   seinen Räumen, Gegenständen, Kisten und Einstellungen.
+- **Ein Titelbild:** ein Raum, ein Bereich, ein Möbelstück oder ein Fach hat ein Titelbild, wie ein
+  Gegenstand. Auf der Seite des Orts nimmt **Titelbild hinzufügen** eines mit **Foto aufnehmen**
+  oder **Foto auswählen** auf oder wählt eines der Fotos des Orts; **Titelbild ändern** macht es
+  noch einmal. Das Titelbild erscheint oben auf der Seite des Orts, in seiner Zeile und Kachel in
+  Liste und Raster, in der Suche, auf der Karte im Lageplan und wenn sein Etikett gescannt wird;
+  ohne Titelbild erscheint das Symbol seiner Art. **Fotos bearbeiten** legt Reihenfolge und
+  Titelbild fest ([Fotos](/de/users/photos-paperwork/)). Besitzer, Administratoren und Mitglieder
+  können das; Betrachter sehen es. [Raumfotos](/de/users/room-photos/) können ein Foto als
+  Titelbild des Raums behalten.
 
 ![Ein Standort im Raster mit kleinen Kacheln: die Überschrift Orte, 9 über den Räumen, dann Gegenstände, 20+ über den Gegenständen, sechs Kacheln pro Zeile, jede nur mit ihrem Namen](../../../../assets/screens/grid-desktop-light.webp)
 
@@ -91,7 +110,7 @@ Schublade ist ein Ort darin, mit eigenem Namen, Etikett und, wenn du willst, eig
 - **Zählung:** von oben links, zeilenweise, wie du es vor dir siehst. Ein 4 × 4 ist Fach 1 bis
   Fach 16; ein 2 × 4 liegend hat 1 bis 4 in der oberen Reihe und 5 bis 8 darunter. Das Blatt zeigt
   die Zahlen, bevor du es hinzufügst. **Namen der Fächer** nehmen `{n}` für die Nummer, `{row}` und
-  `{col}` für die Position.
+  `{col}` für die Position. `{parent}` ist der eigene Code des Möbels und `{parent_name}` sein Name: `{parent}-F{row:02}{col:02}` benennt die Würfel `KX06-F0101` und so weiter.
 - **Codes:** **Sein eigener Code** gibt den Möbeln einen Code (`KX01`), und **Fachcodes** ein
   Muster für die Fächer, wie `{parent}-F{col:02}{row:02}`: `{parent}` ist der
   Code der Möbel, `{col:02}` die Spalte mit zwei Ziffern. Ein 4 × 4 bekommt dann `KX01-F0101` bis `KX01-F0404`. Jeder Code wird gegen die
@@ -142,8 +161,9 @@ Ein Würfeleinsatz oder ein entfernter Regalboden macht zwei oder mehr Fächer z
   Ortsvorlagen des Kontos: Würfel quer und hoch (aufrecht), Regalböden oder Schubladen, die Arten, die Namen und
   das Codemuster, geteilt mit den Standorten, die du wählst. Besitzer und Admins machen sie; jeder, der Orte hinzufügen
   kann, nutzt sie.
+- **Bild, Link und Maße einer Vorlage:** Eine Vorlage kann ein Bild (ein Produktfoto oder eine Zeichnung), einen Produktlink und ihre Außenmaße in Zentimetern haben. Möbel aus der Vorlage zeigen das Bild, markiert mit **Aus der Vorlage**, bis sie ein eigenes Foto haben. **Kopieren** bei einer Vorlage öffnet das Formular mit ihren Werten und ihrem Bild, benannt „… (Kopie)“; eine neue Vorlage kann **Ausgehend von** einer eingebauten oder einer eigenen beginnen.
 - **KI-Apps** können dasselbe: `create_place` nimmt ein `template`, und `update_place` ein `turn`
-  ([MCP-Clients](/de/users/mcp-clients/#die-werkzeuge)). Zusammenführen und Aufteilen bleiben in der App.
+  ([MCP-Clients](/de/users/mcp-clients/#die-werkzeuge)). Zusammenführen und Aufteilen bleiben in der App. `list_place_templates` listet die eingebauten und eigenen Vorlagen, `create_place_template` legt eine an oder kopiert eine mit `from`, und `update_place_template` ändert eine; `create_place` nimmt eine Vorlage auch beim Namen.
 
 ### Serverschränke
 
@@ -174,8 +194,86 @@ Gegenstand darin: wie viele Einheiten es belegt und bei welcher Einheit es begin
 - **Ein Gerät herausnehmen** gibt seine Einheit frei; zurück im Schrank ist es wieder **Noch nicht
   eingebaut**. **Rückgängig** setzt eine Position zurück, außer jemand hat die Einheit inzwischen
   belegt.
+- **Eigene Serverschrank-Vorlagen:** in den Möbelvorlagen der Kontoeinstellungen wähl
+  **Serverschrank** unter **Fächer**, dann **Höheneinheiten**, **Nummeriert von**, **Breite des
+  Serverschranks** (19 oder 10 Zoll) und **Montiert**. Ein Serverschrank hat keine Fächer, also
+  keine Namen oder Codes dafür. Er steht beim Hinzufügen von Möbeln bei den eingebauten Schränken
+  und macht diesen Schrank; **Ausgehend von** nimmt einen eingebauten, **Kopieren** kopiert deinen.
+- **Geräte verschieben** auf seiner Seite: zieh ein Gerät auf freie Einheiten (mit der Maus),
+  oder drück **Verschieben**, dann die Pfeiltasten hoch und runter, jeder Schritt wird vorgelesen
+  („U9, volle Tiefe“), und Enter zum Absetzen oder Escape zum Zurücksetzen (verlässt der Fokus
+  es, kommt es auch zurück). Gespeichert wird erst beim Absetzen; **Rückgängig** setzt es zurück.
+- **Hier etwas einbauen** auf freien Einheiten: such ein Ding an diesem Standort nach Name oder
+  Code, oder gib unter **Oder ein neues Ding hinzufügen** einen Namen ein, und sag im Fenster, das
+  sich an diesen Einheiten öffnet, wo es sitzt. Ein Ding von woanders kommt beim Speichern in den
+  Serverschrank; war seine Einheit inzwischen belegt, kommt es dorthin zurück, wo es war.
+- **Serverschrank ändern** ändert **Höheneinheiten** und **Nummeriert von**. Die Geräte bleiben,
+  wo sie sind; nur die Nummern ihrer Einheiten ändern sich. Weniger Einheiten werden abgelehnt,
+  solange ein Gerät über der neuen Oberkante sitzt („Switch sitzt über U10: Bau es erst tiefer
+  ein.“).
+- **Als Serverschrank einrichten:** ein Ort, der auf dem Plan als Serverschrank oder Wandschrank
+  gezeichnet ist, bekommt auf seiner Seite **Als Serverschrank einrichten**, mit den Einheiten
+  seiner Form. Was darin ist, bleibt, **Noch nicht eingebaut**. **Rückgängig** nimmt das zurück,
+  bis ein Gerät darin eingebaut ist.
+- **Adressen der Einheiten:** ein Serverschrank mit eigenem Code hat für jede Einheit eine
+  Adresse, sein Code und die Einheit: `RACK1-U12`. Scanne oder suche sie, um das Gerät in dieser
+  Einheit zu öffnen, oder den Schrank an dieser Einheit, wenn sie frei ist; derselbe Code an zwei
+  Standorten fragt, welcher. Ein echter Code, eine Seriennummer oder ein Barcode mit diesem Text
+  gewinnt immer. Adressen brauchen eine Verbindung.
+- **Offline** liest die Seite eines Serverschranks die Kopie auf dem Telefon; Geräte verschieben
+  wartet auf eine Verbindung.
 - **KI-Apps** können dasselbe: `create_place` nimmt eine Schrankvorlage mit `units` und
-  `numbering`, `update_thing` nimmt `rack_units` und `rack_at`.
+  `numbering`; `update_place` nimmt `rack` (`units`, `numbering`, `width` 19 oder 10, `mount`
+  floor oder wall), um einen Ort als Serverschrank einzurichten oder einen zu ändern;
+  `update_thing` nimmt `rack_units` und `rack_at`; `search_things` findet das Gerät an einer
+  Adresse.
+
+## Sein Symbol
+
+Jeder Standort kann ein eigenes Symbol haben, damit Zuhause, Garage und Lagerraum verschieden
+aussehen.
+
+- **Wählen:** **Standorteinstellungen → Allgemein → Symbol**, für Eigentümer und Admins. **Symbol
+  ändern** öffnet die Symbolauswahl der Typen: zuerst Häuser, Gebäude und andere Orte, und ihre
+  Suche findet jedes andere Symbol. Ein gewähltes Symbol wird sofort gespeichert.
+- **Wo es erscheint:** im Menü, auf der Startseite, unter Mehr, bei den Standorten in den
+  Einstellungen (auch den gelöschten), in der Suche, auf der Seite des Standorts und in der Mitte
+  seines Graphen.
+- **Keins gewählt:** Das Symbol der Art erscheint, wie bisher. **Symbol der Art verwenden** kehrt
+  dorthin zurück.
+- Alle, die den Standort öffnen können, sehen sein Symbol. Der Verlauf zeigt, wer es wann geändert
+  hat. Ein Export des Standorts nimmt es mit, und der Import dieses Exports bringt es zurück.
+
+## Maße: Passt es hier hinein?
+
+Ein Ort kann Maße haben, ein Gegenstand auch ([Dinge](/de/users/things/)), damit Kept sagen kann,
+ob etwas passt, bevor du es verschiebst.
+
+- **Innenmaße eines Orts:** auf seiner Seite **Größe → Maße angeben**: Breite, Tiefe und Höhe
+  innen, in deinen Einheiten (**Einstellungen → Profil → Anzeige → Einheiten**). Ein Schrank, eine
+  Schublade, ein Regalboden. Alle drei angeben oder keins.
+- **Möbel** bekommen auch ihre **Außen**maße, und jedes Fach nimmt seine Innenmaße daraus: die
+  Breite auf die Spalten verteilt, die Höhe auf die Reihen, abzüglich der Bretter, wie die Karte
+  sie zeichnet (Rahmen und Trennwände eines Würfelregals; die 18-mm-Bretter, der Sockel und die
+  Rückwand eines Bücherregals oder einer Kommode; die Pfosten und Böden eines offenen Regals, auf dem obersten Boden höchstens 40 cm). Die Seite eines Fachs sagt **Aus den Maßen von**
+  seinem Möbel. Gib einem Fach eigene Innenmaße, wenn sein Boden woanders sitzt; die eigenen gelten.
+  Ein Würfelregal ohne Maße bekommt die 33-cm-Würfel, die die Karte dafür zeichnet.
+- **Beim Verschieben** eines Gegenstands mit Maßen an einen Ort mit Innenmaßen, auch in eine Kiste,
+  sagt das Verschieben-Fenster **Passt**, **Passt gedreht** (eine Vierteldrehung auf dem Boden:
+  Breite und Tiefe getauscht) oder was zu groß ist und um wie viel, für die Lage, die am nächsten
+  kommt: **4 cm zu breit und 2 cm zu hoch**. Kept legt nichts auf die Seite und hält das
+  Verschieben nie auf: Eine weiche Kiste gibt nach, ein Deckel geht ab. Fehlt ein Maß, sagt es
+  nichts.
+- **Räume** haben hier keine Maße: Die Größe eines Raums ist sein Rechteck auf der
+  [Karte](/de/users/location-map/).
+- **Serverschränke:** Geräte mit Maßen werden mit Breite und Tiefe des Schranks verglichen (die
+  Höhe sind seine Höheneinheiten). Die Öffnung eines 19-Zoll-Schranks ist 450 mm, solange du dem
+  Schrank keine Innenmaße gibst; seine Tiefe zählt, sobald du eine angibst. Die Seite des Schranks,
+  **Einbauen** und die Seite des Geräts sagen **5 cm zu tief**; die Position wird trotzdem
+  gespeichert, denn tiefe Geräte dürfen hinten herausstehen.
+- **KI-Apps:** `add_thing` und `update_thing` nehmen `size` (die Außenmaße) und `inside`,
+  `update_place` nimmt `inside` und `outside`, jeweils `[Breite, Tiefe, Höhe]` in Millimetern,
+  null löscht eines; `get_thing` gibt sie zurück ([MCP-Clients](/de/users/mcp-clients/)).
 
 ## Seine Position
 

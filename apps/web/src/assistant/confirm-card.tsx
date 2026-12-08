@@ -17,7 +17,7 @@
  *   Undo in step 3's toast, undoing every event the writes recorded, newest first (D150, D213).
  * - Offline, Confirm is disabled with "Needs a connection".
  */
-import { type Condition, formatRoomSide } from '@kept/shared';
+import { type Condition, formatBox, formatRoomSide } from '@kept/shared';
 import { plural } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -54,7 +54,7 @@ import { toast } from '@/components/ui/toast';
 import { isolate } from '@/lib/bidi';
 import { sep, useFormat } from '@/lib/format';
 import { useOnline } from '@/lib/online';
-import { formatLocale, usePrefs } from '@/lib/prefs';
+import { numberLocale, usePrefs } from '@/lib/prefs';
 import { useLengths } from '@/lib/units';
 import { cn } from '@/lib/utils';
 import { PathText } from './answer';
@@ -231,6 +231,14 @@ function useFieldLabels(): (key: FieldKey, verb: Verb) => string {
         return t`In the rack`;
       case 'rackUnits':
         return t`Rack units`;
+      case 'numbering':
+        return t`Numbered from`;
+      case 'rackWidth':
+        return t`Rack width`;
+      case 'mount':
+        return t`Mounted`;
+      case 'realSize':
+        return t`Size`;
       case 'damaged':
         return t`Came back damaged`;
       case 'takenBackBy':
@@ -239,10 +247,35 @@ function useFieldLabels(): (key: FieldKey, verb: Verb) => string {
   };
 }
 
+/** A real size (#484) in the reader's units and digits: each box the call sets, "none" for one
+ * it clears. */
+function RealSizeView({
+  outside,
+  inside,
+}: {
+  outside?: { w: number; d: number; h: number } | null | undefined;
+  inside?: { w: number; d: number; h: number } | null | undefined;
+}) {
+  const { t } = useLingui();
+  const { tag, system } = useLengths();
+  const part = (label: string, b: { w: number; d: number; h: number } | null | undefined) =>
+    b === undefined ? null : (
+      <span>
+        {label}: {b ? formatBox(b, tag, system) : t`None`}
+      </span>
+    );
+  return (
+    <span className="inline-flex flex-wrap gap-x-2 tabular-nums">
+      {part(t`Outside`, outside)}
+      {part(t({ message: 'Inside', context: 'size' }), inside)}
+    </span>
+  );
+}
+
 /** A room's size as its map card says it: to the centimetre, in the reader's digits; in feet and
  * inches in imperial (#385). */
 function RoomSizeView({ w: wCm, d: dCm }: { w: number; d: number }) {
-  const { locale, digits } = usePrefs();
+  const { locale, digits, region } = usePrefs();
   const lengths = useLengths();
   if (lengths.imperial) {
     const w = lengths.span(wCm);
@@ -255,7 +288,7 @@ function RoomSizeView({ w: wCm, d: dCm }: { w: number; d: number }) {
       </span>
     );
   }
-  const tag = formatLocale(locale, digits);
+  const tag = numberLocale(locale, digits, region);
   const w = formatRoomSide(wCm, tag);
   const d = formatRoomSide(dCm, tag);
   return (
@@ -308,6 +341,16 @@ function ValueView({ v }: { v: Val }) {
       );
     case 'roomSize':
       return <RoomSizeView w={v.w} d={v.d} />;
+    case 'realSize':
+      return <RealSizeView outside={v.outside} inside={v.inside} />;
+    case 'numbering':
+      return <span>{v.v === 'top' ? t`The top` : t`The bottom`}</span>;
+    case 'rackWidth': {
+      const width = v.v;
+      return <span>{t`${width}-inch`}</span>;
+    }
+    case 'mount':
+      return <span>{v.v === 'wall' ? t`On the wall` : t`On the floor`}</span>;
     case 'rack':
       return v.at ? (
         <span className="inline-flex flex-wrap gap-x-2">
@@ -737,9 +780,9 @@ function Row({
 
 /** Digits as the reader reads them ("٩:٤٨" in Arabic with Eastern digits). */
 function useClockText(): (seconds: number) => string {
-  const { locale, digits } = usePrefs();
+  const { locale, digits, region } = usePrefs();
   return (s) => {
-    const tag = formatLocale(locale, digits);
+    const tag = numberLocale(locale, digits, region);
     const mm = new Intl.NumberFormat(tag).format(Math.floor(s / 60));
     const ss = new Intl.NumberFormat(tag, { minimumIntegerDigits: 2 }).format(s % 60);
     return `${mm}:${ss}`;
@@ -867,13 +910,26 @@ export function ConfirmCard({
           r.audit ? (r.audit.eventIds ?? [r.audit.eventId]) : [],
         );
         // Boxes come back as places all together or not at all, as the app's one Undo does.
-        const together = done.every((r) => r.verb === 'box' || r.verb === 'boxes');
-        const title = together ? turned(events.length) : summary(done);
+        const boxes = done.every((r) => r.verb === 'box' || r.verb === 'boxes');
+        // #547: a move into a rack is the move and its unit; undone one at a time, a refused
+        // unit would still let the move back, and the move clears whatever unit it holds then.
+        // Only the move's own events: an add confirmed beside it has several, and stays per item.
+        const pairs = confirmed.some(
+          (r) =>
+            (r.audit?.eventIds?.length ?? 0) > 1 &&
+            done.some((d) => d.proposalId === r.id && d.tool === 'move_thing'),
+        );
+        const together = boxes || pairs;
+        const title = boxes ? turned(events.length) : summary(done);
         const thing = done.find((r) => r.target?.kind === 'thing')?.target;
         offerUndo(
           { title },
           events,
-          together ? { together } : thing && 'id' in thing ? { thingId: thing.id } : {},
+          // A refused undo still offers "Open the thing", together or not.
+          {
+            ...(together ? { together } : {}),
+            ...(thing && 'id' in thing ? { thingId: thing.id } : {}),
+          },
         );
         setOutcome({ kind: 'done', title });
       }
@@ -902,7 +958,7 @@ export function ConfirmCard({
     state === 'expired'
       ? {
           icon: <ClockIcon />,
-          title: <Trans>Expired · ask again</Trans>,
+          title: <Trans>Expired, ask again</Trans>,
           sub: <Trans>Nothing was changed</Trans>,
           tone: 'border-line',
         }

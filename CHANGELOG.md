@@ -3,6 +3,121 @@
 Kept's releases, newest first. Written by `scripts/changelog.mjs` from the commits' conventional
 subjects when a release is cut (`scripts/release.sh`).
 
+## 1.14.11 (2026-12-05)
+
+### Highlights
+
+- **Step through a place.** Previous and next on a thing's page, also with `[` and `]`, and Save and next on the edit form, for going through a batch you just captured (#550).
+  <!-- whats-new ![things](steps.mp4) -->
+- **Move by scanning.** The move sheet scans the label of the place or box it goes to, and each field has a clear button to search again (#575). The installed app gets Scan and Scan session shortcuts on Android (#577).
+  <!-- whats-new ![scan](move.mp4) -->
+- **Tags as photos.** A tag's page shows its things as a grid of photo tiles in three sizes (#561).
+- **More over MCP and tokens.** Create and change schedules, link things to each other, and set a rack unit while moving gear into a rack; every change is in the history and can be undone (#620, #631, #547).
+
+### Features
+
+- **mcp:** set the rack position when moving a thing into a rack (#644, closes #547, reported by @strausmann) (978319f)
+- **mcp:** create and change schedules (#641, closes #620) (a3817c6)
+- **web:** scan the target's label in the move sheet, and clear a picker to search anew (#645, closes #575, reported by @strausmann) (14ab9fc)
+- **web:** home-screen shortcuts that open the scanner (#646, closes #577, reported by @strausmann) (2446986)
+- **mcp:** link things to each other over MCP and with a write token (#642) (9332b2b)
+- **web:** step to the previous and next thing in a place (#640, closes #550, reported by @strausmann) (382c651)
+- **web:** a tag's page as a grid of photo tiles (#643, closes #561, reported by @FeelUsM) (cb5fe45)
+
+### Fixes
+
+- Undo for links and schedules everywhere, and wording from the 1.14.11 review (#647) (6e80a09)
+- **i18n:** commas instead of middle dots (#636) (#636, closes #633) (adef9ef)
+- **web:** brand logo tiles hold tall logos, and commas for two separators (#634) (#634) (526d09f)
+- **web:** centre cropped photos (#632) (#632, closes #628, reported by @Heickl) (33083ad)
+
+### Documentation
+
+- **release:** the 1.14.10 record (#630) (711d8bb)
+
+### Contributors
+
+@ibrahimroshdy
+
+## 1.14.10 (2026-12-02)
+
+### Highlights
+
+- **Kept's docs in Simplified Chinese.** Every user, admin and install page at keptinventory.info is now in Simplified Chinese too, so the docs speak every language the app does (#626).
+- **Clearer words in Chinese and Spanish.** In Chinese, AI models read 模型, the Complete preset 完整模式, the home screen's Shortcuts 快捷方式, and Type the code 输入编码. In Spanish, the preset and a full kit read Completo and the schedule button Completar (#627).
+
+### Fixes
+
+- **i18n:** Chinese words for AI models, the Complete preset, Shortcuts and Type the code (#627) (2c57a46)
+
+### Documentation
+
+- Kept's docs in Simplified Chinese (#626) (c86e930)
+- **release:** the 1.14.9 record (#625) (7915ba5)
+
+### Contributors
+
+@canblmz1, @ibrahimroshdy
+
+## 1.14.9 (2026-12-02)
+
+### Highlights
+
+- **Simplified Chinese, and a region for dates and numbers.** Kept now speaks Simplified Chinese (thanks to X-T-E-R and huhubeibei), and Settings → Me → Display has a Region apart from the language, so English in Germany writes 10.11.2026 and 1.234,50 in the app, emails and PDFs (#562, #565, #500).
+  <!-- whats-new ![settings](region.mp4) -->
+- **Photos where you want them.** Drop photos and files onto a thing, choose its cover and the order, and give rooms, furniture and compartments a cover photo too (#504, #503, #435).
+- **Does it fit here?** Sizes on things and places, and a plain answer when moving a thing ("Too wide by 4 cm"); racks get unit addresses like RACK1-U12, dragging gear, and furniture templates you can copy and manage over MCP (#484, #432).
+  <!-- whats-new ![places](fit.mp4) -->
+- **Labels on your own sheets, and backups from Admin.** Your own sheet templates, printer calibration with a test page, and a smaller QR code that holds the code alone; and backups set up and tested in Admin → Backups (#389, #564, #377).
+  <!-- whats-new ![labels](labels.mp4) -->
+
+### Features
+
+- **backups:** set them up entirely from Admin (#616, closes #377) (a6f3eab)
+- **racks:** unit addresses, dragging gear, and the rest of racks (#619, closes #484) (25c137b)
+- **places:** does it fit here, with sizes on things and places (#618) (6ba5622)
+- **templates:** furniture templates over MCP, copied, with a picture (#615, closes #432, reported by @strausmann) (c6038ac)
+- **labels:** your own sheet templates and printer calibration (#614, closes #389, reported by @strausmann) (47c4478)
+- **places:** a cover photo for rooms, furniture and compartments (#607, closes #435, reported by @strausmann) (11b1b1a)
+- **locations:** an icon for each location (#609, closes #393) (c92ed47)
+- **web:** What's new shows the version you came from, an overview and what you missed (#608) (b561c5f)
+- **display:** a region for dates and numbers, apart from the language (#605, closes #500) (ec5aa1a)
+- **web:** the Simplified Chinese catalogue (#565, closes #532) (72d379d)
+- **imports:** remove the codes a Homebox import kept, in one go (#604, closes #507) (92436ee)
+- **web:** the place tree keeps its place, and can stay beside the page (#599, closes #505, #574, reported by @strausmann) (041980e)
+- **things:** choose the cover photo, remove and reorder photos (#598, closes #503) (dd7578a)
+- **web:** choose which back camera Scan uses (#597, closes #516) (f4ad881)
+- **web:** drop photos and files onto a thing to add them (#596, closes #504) (508f3c8)
+- **map:** six requested shapes: guitar, aquarium, stick vacuum, kitchen island, oven, corner sofa (#595, closes #566, #567, #568, #569, #570, #571, reported by @kaibagley) (7633765)
+- **labels:** a label's QR can hold the code alone (#564) (55e6478)
+
+### Fixes
+
+- the final review before the 1.14.9 tag (#621) (6108637)
+- loose ends before the 1.14.9 tag (#617) (908db54)
+- the 1.14.9 review (#606) (cc4adac)
+- **auth:** confirming your email in your own session keeps your password (#600, closes #558, reported by @strausmann) (d997b89)
+- **web:** a pick list opens when you click into it (#602, closes #549, reported by @strausmann) (19d9f13)
+- **brands:** a brand's logo shows wherever the brand does (#603, closes #556, reported by @strausmann) (87dbb33)
+- **things:** reorder a thing's photos past the fiftieth (#601) (0519600)
+- **web:** the desktop Actions menu scrolls in a short window (#593, closes #591, reported by @strausmann) (f958260)
+
+### Translations
+
+- add Simplified Chinese (zh) translation (#562, closes #532, reported by @huhubeibei) (2aa1902)
+
+### Documentation
+
+- **release:** the 1.14.8 record (#588) (a21cba9)
+
+### Behind the scenes
+
+- **release:** the changelog lists contributors with commas (#589) (4b2a8b3)
+
+### Contributors
+
+@Brandon2255p, @canblmz1, @huhubeibei, @ibrahimroshdy, @X-T-E-R
+
 ## 1.14.8 (2026-11-25)
 
 ### Highlights

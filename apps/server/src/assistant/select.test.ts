@@ -111,6 +111,10 @@ describe('choosing the tools a step offers', () => {
     ['ضع وسم التخييم على الخيمة', 'tag_things'],
     ['Quels tags avons-nous ?', 'list_tags'],
     ['Turn the Kallax on its side', 'update_place'],
+    // #484: a rack set up or changed.
+    ['Make the hall rack 24 units, numbered from the top', 'update_place'],
+    ['Nummeriere den Serverschrank von oben', 'update_place'],
+    ['把机架改成 24U', 'update_place'],
     ['Add a kitchen, 4 by 3 metres', 'create_place'],
     ['Tourne la bibliothèque sur le côté', 'update_place'],
     ['Ajoute une cuisine de 4 mètres sur 3', 'create_place'],
@@ -379,6 +383,15 @@ describe('choosing the tools a step offers', () => {
     expect(offered('Cuando compre la tetera?')).toContain('thing_history');
     expect(offered('Que hay en el bano?')).toContain('create_place');
     expect(offered('Abre una reclamación'.normalize('NFD'))).toContain('open_claim');
+  });
+
+  it('matches Simplified Chinese questions without word spaces', () => {
+    expect(offered('把电钻借给 Louis 了')).toContain('lend_thing');
+    expect(offered('洗衣机的说明书和发票在哪')).toContain('find_documents');
+    expect(offered('卧室 4米乘3米')).toContain('create_place');
+    expect(offered('电池库存还剩多少')).toContain('adjust_stock');
+    expect(offered('汽车上次加油和保养记录')).toContain('log_fuel');
+    expect(offered('螺丝刀放在哪里？')).toEqual(offered('Are you working?'));
   });
 
   it('keeps a tool the thread already used, and one the model asked for and was not offered', () => {

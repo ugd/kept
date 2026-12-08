@@ -14,6 +14,7 @@ import { invalid } from '../../http/errors.js';
 import { kitView } from '../../kits/service.js';
 import { listPaperwork } from '../../paperwork/library.js';
 import { placeOrderSql } from '../../places/order.js';
+import { sizeForTool } from '../../places/sizes.js';
 import { SearchQuery } from '../../search/query.js';
 import type { SemanticInput } from '../../search/semantic.js';
 import { search } from '../../search/service.js';
@@ -297,6 +298,9 @@ export const whereIs: Handler<'where_is'> = {
 
 // ---------------------------------------------------------------------------------------------
 
+/** The links get_thing lists, at most (a thing with more is rare; the app lists them all). */
+const LINKS_SHOWN = 20;
+
 export const getThing: Handler<'get_thing'> = {
   action: 'content.view',
   subjectLocation: (client, input) => locationOfRef(client, input.thing_id),
@@ -403,9 +407,12 @@ export const getThing: Handler<'get_thing'> = {
                   u: v.rack.at ? shownStart(v.rack, v.rack.at.u, v.rackUnits ?? 1) : null,
                   face: v.rack.at?.face ?? null,
                   full: v.rack.at?.full ?? null,
+                  fit: v.rack.fit,
                 },
               }
             : {}),
+          // #484: its real size, in millimetres.
+          ...(v.size ? sizeForTool(v.size) : {}),
           quantity: v.quantity,
           lifecycle: v.lifecycle as Lifecycle,
           states: v.derivedState,
@@ -446,6 +453,20 @@ export const getThing: Handler<'get_thing'> = {
               }
             : {}),
           ...(paperless.length > 0 ? { paperless_documents: paperless } : {}),
+          // #631: its links to other things, with each link's id for unlink_things.
+          ...(v.links.length > 0
+            ? {
+                links: v.links.slice(0, LINKS_SHOWN).map((l) => ({
+                  id: l.id,
+                  kind: l.kind,
+                  direction: l.direction,
+                  thing_id: l.thing.id,
+                  short_code: l.thing.shortCode ?? null,
+                  untrusted: { name: l.thing.name ?? '' },
+                })),
+                ...(v.links.length > LINKS_SHOWN ? { links_total: v.links.length } : {}),
+              }
+            : {}),
           url: op.link(thingPath(ref)),
         },
       },

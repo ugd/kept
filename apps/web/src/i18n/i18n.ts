@@ -3,7 +3,6 @@
  * import by @lingui/vite-plugin. `pnpm --filter @kept/web i18n:extract` refreshes the catalogues.
  */
 import { i18n, type Messages } from '@lingui/core';
-import { localiseSeparators } from '@/lib/format';
 import {
   type Digits,
   formatLocale,
@@ -23,6 +22,7 @@ const loaders: Record<Locale, () => Promise<{ messages: Messages }>> = {
   it: () => import('../locales/it/messages.po'),
   uk: () => import('../locales/uk/messages.po'),
   vi: () => import('../locales/vi/messages.po'),
+  zh: () => import('../locales/zh/messages.po'),
 };
 
 /**
@@ -34,7 +34,7 @@ export async function activateLocale(locale: Locale, digits: Digits = 'eastern')
   i18n.loadAndActivate({
     locale,
     locales: [formatLocale(locale, digits)],
-    messages: localiseSeparators(messages, locale),
+    messages,
   });
 }
 

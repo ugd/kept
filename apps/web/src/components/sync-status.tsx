@@ -87,7 +87,7 @@ export function SyncStatus() {
   const { t } = useLingui();
   const status = useSyncStatus();
   const offline = useOffline();
-  const { locale, digits } = usePrefs();
+  const { locale, digits, region } = usePrefs();
   const [announcement, setAnnouncement] = useState('');
   const lastWaiting = useRef<number | null>(null);
 
@@ -103,7 +103,7 @@ export function SyncStatus() {
   const lines: { key: string; tone: PillTone; text: ReactNode }[] = [];
   const notices: SyncNotice[] = [];
   if (status) {
-    const time = status.asOf ? asOfTime(status.asOf, formatLocale(locale, digits)) : null;
+    const time = status.asOf ? asOfTime(status.asOf, formatLocale(locale, digits, region)) : null;
     if (status.problem === 'client_outdated')
       lines.push({ key: 'outdated', tone: 'warn', text: t`Update Kept to finish syncing.` });
     else if (status.problem === 'server_outdated')
@@ -124,9 +124,9 @@ export function SyncStatus() {
         tone: 'neutral',
         text:
           waiting > 0
-            ? t`Offline · ${queue}`
+            ? t`Offline, ${queue}`
             : time
-              ? t`Offline · as of last sync, ${time}`
+              ? t`Offline, as of last sync, ${time}`
               : t`Offline`,
       });
     else if (waiting > 0 && appleMobile())

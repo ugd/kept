@@ -45,6 +45,9 @@ export const UNDOABLE_ACTIONS: ReadonlySet<string> = new Set([
   'thing.lifecycle',
   'thing.move',
   'thing.trash',
+  // #631: a link made or removed (things/undo.ts).
+  'thing.link',
+  'thing.unlink',
   'place.update',
   'place.move',
   'place.trash',
@@ -60,6 +63,8 @@ export const UNDOABLE_ACTIONS: ReadonlySet<string> = new Set([
   // T17a (D208): own codes added, changed or removed (codes/undo.ts).
   'thing.codes',
   'place.codes',
+  // #507: a location's Homebox codes removed, as one event (codes/homebox.ts).
+  'location.homebox_codes',
   // #238 (1.14.4): furniture turned, compartments merged or split (templates/furniture.ts).
   'place.turn',
   'place.merge_compartments',
@@ -67,8 +72,9 @@ export const UNDOABLE_ACTIONS: ReadonlySet<string> = new Set([
   // Step 4 (D150; the plan's "undoable" rows), as registered so far: an expiring document
   // changed, deleted or renewed (paperwork/undo.ts); an exchange rate set or deleted and a
   // valuation changed or deleted (money/undo.ts); an incident changed, deleted, or its things
-  // changed (incidents/undo.ts); a schedule deleted and a service record logged by completing,
-  // changed or deleted (schedules/undo.ts). Plain creates never are.
+  // changed (incidents/undo.ts); a schedule added, changed, snoozed, skipped, unsnoozed or
+  // deleted, and a service record logged by completing, changed or deleted (schedules/undo.ts).
+  // Other creates have no undo here; a schedule's does (#641).
   'document.update',
   'document.delete',
   'document.renew',
@@ -79,6 +85,11 @@ export const UNDOABLE_ACTIONS: ReadonlySet<string> = new Set([
   'incident.update',
   'incident.delete',
   'incident.things',
+  'schedule.create',
+  'schedule.update',
+  'schedule.snooze',
+  'schedule.skip',
+  'schedule.unsnooze',
   'schedule.delete',
   'service_record.create',
   'service_record.update',
@@ -167,6 +178,17 @@ export function useUndoRefusal() {
           return { title: t`Can't undo: it's more than 7 days old`, changed: false };
         case 'not_undoable':
           return { title: t`That change can't be undone`, changed: false };
+        case 'rack_gear': {
+          // #484: the rack's units or its set-up, undone while gear needs them.
+          const top = d.top;
+          return {
+            title:
+              top !== undefined
+                ? t`Can't undo: gear sits above U${top} now`
+                : t`Can't undo: gear has been placed in the rack since`,
+            changed: true,
+          };
+        }
         default:
           return { title: t`Couldn't undo that`, changed: false };
       }

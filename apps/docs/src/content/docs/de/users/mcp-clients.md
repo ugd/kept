@@ -150,19 +150,26 @@ eine Rolle ab Mitglied. Der Teil von Kept, den ein Werkzeug braucht, ist der Nam
 | `upcoming` | lesen | Erinnerungen | Was fällig, überfällig oder bald abläuft: Termine, Garantien, Ausleihen und niedriger Bestand. |
 | `add_thing` | ändern | | Füge einen oder mehrere Gegenstände hinzu, mit einem neuen Ort, falls er noch nicht existiert, und jedem Feld, das das Erfassungsblatt der App setzt (siehe unten). |
 | `update_thing` | ändern | | Ändere beliebige Felder eines Gegenstands, die das Bearbeitungsformular der App ändert (siehe unten); `null` leert eines. |
-| `move_thing` | ändern | | Verschiebe einen Gegenstand oder einen Teil einer Menge an einen anderen Ort oder in einen anderen Container. |
+| `move_thing` | ändern | | Verschiebe einen Gegenstand oder einen Teil einer Menge an einen anderen Ort oder in einen anderen Container. In einen Serverschrank setzen `rack_units` und `rack_at` (wie `update_thing` sie nimmt) ihn im selben Schritt auf eine Höheneinheit; eine belegte Einheit wird mit der ID des Geräts dort abgelehnt, und nichts wird verschoben. Unter **Letzte Änderungen durch Verbindungen** sind das Verschieben und die Einheit zwei Zeilen: erst die Einheit rückgängig machen, dann das Verschieben. Die Karte des Assistenten macht beides zusammen rückgängig, ganz oder gar nicht. |
 | `mark_seen` | ändern | | Ich habe diesen Gegenstand gerade dort gesehen, wo Kept ihn verortet. |
 | `change_lifecycle` | ändern | | Ändere den Status eines Gegenstands, wie es **Status ändern** und **Archivieren** tun: verkauft, verschenkt, verloren, weggeworfen, archiviert oder ein anderes Ende, mit wann, an wen er ging, für wie viel er verkauft wurde und einer Notiz, oder mit `in_use` wieder in Gebrauch. Jeder Aufruf sendet das ganze Ende, daher wird ein Detail, das er weglässt, gelöscht. Kept behält den Gegenstand und seinen Verlauf, und es ist 7 Tage rückgängig machbar. |
-| `create_place` | ändern | | Füge einen Ort unter einem anderen Ort hinzu oder an der Spitze des Standorts. Mit `template` fügst du Möbel und einen Ort für jedes seiner Fächer in einem Schritt hinzu, wie [Möbel mit Fächern](/de/users/locations/#möbel-mit-fächern) es tut; ein Rückgängig nimmt alles zurück. Ein Zimmer nimmt seine echte Größe, `width_cm` und `length_cm` (50 cm bis 100 m), und erscheint damit auf der [Karte](/de/users/location-map/). Eine Schrankvorlage nimmt `units` und `numbering` ([Serverschränke](/de/users/locations/#serverschränke)). |
+| `create_place` | ändern | | Füge einen Ort unter einem anderen Ort hinzu oder an der Spitze des Standorts. Mit `template` fügst du Möbel und einen Ort für jedes seiner Fächer in einem Schritt hinzu, wie [Möbel mit Fächern](/de/users/locations/#möbel-mit-fächern) es tut; ein Rückgängig nimmt alles zurück. Ein Zimmer nimmt seine echte Größe, `width_cm` und `length_cm` (50 cm bis 100 m), und erscheint damit auf der [Karte](/de/users/location-map/). Eine Schrankvorlage nimmt `units` und `numbering` ([Serverschränke](/de/users/locations/#serverschränke)). `template` nimmt auch eine deiner Vorlagen beim Namen (`list_place_templates`); haben zwei denselben Namen, listet Kept sie auf und fragt, welche. |
 | `update_place` | ändern | | Ändere einen Ort, wie es seine Seite tut: benenne ihn um, ändere seine Art, verschiebe ihn in einen anderen Ort oder an die Spitze, setze seine Felder und die Reihenfolge der Orte in ihm (A bis Z oder Benutzerdefinierte Reihenfolge, dann Nach oben oder Nach unten). `turn` (`right` oder `left`, wohin seine Oberseite ging) dreht [Möbel mit Fächern](/de/users/locations/#möbel-drehen) auf die Seite oder den Rücken, mit `renumber` wahr oder falsch. 7 Tage rückgängig machbar, außer bei einem Verschieben nach oben oder unten: die umgekehrte Verschiebung macht es rückgängig. |
 | `turn_into_boxes` | ändern | | Wandle bis zu 50 Orte in Kisten um, wie **Orte in Kisten umwandeln** das tut. Jeder behält seine ID, sein Label und was in ihm ist; einer mit Orten darin bleibt ein Ort, ebenso einer an der Spitze des Standorts (wandle diesen in Kept um). Ein Rückgängig wandelt alle zurück. |
+| `list_place_templates` | lesen | | Welche Möbelvorlagen es gibt: die eingebauten und deine eigenen, die hier nutzbar sind, jeweils mit Aufbau, Arten, Namens- und Codemustern, Produktlink, Außenmaßen und ob sie ein Bild hat. |
+| `create_place_template` | ändern | | Lege eine Möbelvorlage mit den Feldern von **Einstellungen → Konto → Vorlagen → Möbel** an, oder kopiere eine mit `from` (eingebaut oder eigen, per ID oder Name) und gib nur an, was abweicht; eine Kopie behält das Bild. Für Eigentümer und Admins jedes Standorts, mit dem sie geteilt ist. Der `attach_link` der Antwort öffnet sie in Kept, um ihr Bild hinzuzufügen. Rückgängig in Kept, 7 Tage lang. |
+| `update_place_template` | ändern | | Ändere eine deiner Möbelvorlagen, per ID oder Name, wie ihr Formular, oder entferne ihr Bild. Möbel, die schon daraus gemacht sind, bleiben, wie sie sind. Rückgängig in Kept, 7 Tage lang. |
 | `attach_link` | ändern | | Ein Link, der Kepts Erfassungsblatt öffnet, um ein Foto, eine Quittung oder ein Dokument hinzuzufügen. |
 | `log_reading` | ändern | | Erfasse einen Messwert: Kilometerstand, Stunden, Strom. |
+| `link_things` | ändern | | Verknüpfe einen Gegenstand mit einem anderen desselben Standorts, wie seine **Verknüpfungen**: Zubehör, Ersatzteil oder Verbrauchsmaterial dafür, damit gebündelt, ersetzt ihn oder verwandt. `get_thing` listet die Verknüpfungen eines Gegenstands mit ihren IDs. 7 Tage rückgängig machbar. |
+| `unlink_things` | ändern | | Entferne eine Verknüpfung, per ID oder über die beiden Gegenstände und die Art; beide Gegenstände bleiben, wie sie sind. 7 Tage rückgängig machbar. Paperless-Verknüpfungen entstehen nur in der App. |
 | `lend_thing` | ändern | Ausleihen | Leihe einen Gegenstand an jemanden aus, mit optionalem Fälligkeitsdatum. Eine Kiste oder ein Kit geht mit allem darin mit, jedes auf eigener Zeile. Geliehene Gegenstände werden genauso erfasst. |
 | `return_thing` | ändern | Ausleihen | Ein geliehener oder geborgter Gegenstand ist zurückgekommen, alles oder eine Menge. Eine Kiste oder ein Kit bringt zurück, was damit noch draußen ist. |
 | `borrow_thing` | ändern | Ausleihen | Erfasse einen von jemandem geborgten Gegenstand, mit optionalem Fälligkeitsdatum. |
 | `complete_schedule` | ändern | Erinnerungen | Eine geplante Aufgabe wurde erledigt, an einem Datum oder bei einem Messwert. |
 | `snooze_schedule` | ändern | Erinnerungen | Verschiebe eine geplante Aufgabe bis zu einem Datum oder einem Messwert. |
+| `create_schedule` | ändern | Erinnerungen | Lege einen Zeitplan für einen Gegenstand oder einen Ort an, wie **Neuer Zeitplan**: alle so viele Monate oder Einheiten eines Zählers (was zuerst kommt) oder einmal an einem Datum, mit wann erinnert wird und wann es zuletzt erledigt wurde. `kind` `count` plant eine Zählung eines Orts. 7 Tage rückgängig machbar. |
+| `update_schedule` | ändern | Erinnerungen | Ändere einen Zeitplan wie sein Bearbeiten-Blatt; `null` leert ein Feld. `active` `false` schaltet ihn aus, `true` wieder ein; nichts löscht einen, außer dem Rückgängigmachen der eigenen Anlage, solange nichts sie seitdem berührt hat. 7 Tage rückgängig machbar. |
 | `add_warranty` | ändern | Quittungen und Garantien | Erfasse eine Garantie: ihre Art und wann sie endet oder wie viele Monate. |
 | `open_claim` | ändern | Quittungen und Garantien | Öffne einen Garantieanspruch für einen Gegenstand. |
 | `update_claim` | ändern | Quittungen und Garantien | Ändere Status oder Referenz eines Anspruchs. |
@@ -193,9 +200,21 @@ Zeile auf der Quittung, den Preis für eine mit Währung und die Notizen, wobei 
 Kauf geändert oder ein neuer erfasst wird, wie es die Gegenstand-Seite tut. Ein Preis braucht Geld
 aktiviert und eine Rolle, die Geld sehen kann, wie in der App; ein Minimum braucht **Was zur Neige
 geht**. Ein Typ, den Kept nicht kennt, wird ausgelassen, und die Antwort sagt das mit `not_set`;
-die Karte des Assistenten zeigt ihn als "nicht gesetzt" mit einem Auswahlfeld. Ein Gerät in einem Serverschrank nimmt `rack_units` (seine Höhe, 0 neben den Schienen) und `rack_at` (die kleinste Einheitennummer, die es belegt, in der Nummerierung des Schranks, wie `get_thing` sie angibt, seine Seite und ob volle Tiefe), abgelehnt wie in der App, wenn die Einheit belegt ist.
+die Karte des Assistenten zeigt ihn als "nicht gesetzt" mit einem Auswahlfeld. Ein Gerät in einem Serverschrank nimmt `rack_units` (seine Höhe, 0 neben den Schienen) und `rack_at` (die kleinste Einheitennummer, die es belegt, in der Nummerierung des Schranks, wie `get_thing` sie angibt, seine Seite und ob volle Tiefe), abgelehnt wie in der App, wenn die Einheit belegt ist (der Hinweis nennt die ID des Geräts dort). `move_thing` nimmt dieselben zwei Felder, um ein Gerät beim Verschieben auf eine Einheit zu setzen.
 
-Die Umzugswerkzeuge und `change_lifecycle` sind nur für verbundene Apps; der Assistent in Kept nutzt sie nicht.
+**Maße:** `add_thing` und `update_thing` nehmen `size` (die Außenmaße, wie er steht) und
+`inside`, `update_place` nimmt `inside` und `outside` (eines Möbels), jeweils `[Breite, Tiefe,
+Höhe]` in ganzen Millimetern, alle drei, null löscht eines; `get_thing` gibt `size` und `inside`
+zurück und bei Geräten im Serverschrank, ob sie in Breite und Tiefe passen (`fit`).
+
+**Serverschränke:** `update_place` nimmt `rack` (`units`, `numbering`, `width` 19 oder 10, `mount`
+floor oder wall), um einen Ort als Serverschrank einzurichten oder einen zu ändern, abgelehnt wie
+in der App bei weniger Einheiten unter Geräten; `search_things` findet das Gerät an der Adresse
+einer Einheit, etwa `RACK1-U12`. `create_place_template` und `update_place_template` nehmen ein Schrank-`layout` (`kind` `rack`,
+`units`, `width`, `numbering`, `mount`) ohne Fachfelder, und `from` kopiert eine Schrankvorlage,
+eingebaut oder deine.
+
+Die Umzugswerkzeuge, `change_lifecycle`, `create_place_template`, `update_place_template`, `link_things`, `unlink_things`, `create_schedule` und `update_schedule` sind nur für verbundene Apps; der Assistent in Kept nutzt sie nicht.
 
 Jedes Werkzeug, das eine ID nimmt, nimmt auch eine 6-stellige Kurz-ID wie `K7D2QX`. Die
 vollständigen Verträge sind in

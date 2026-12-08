@@ -15,7 +15,7 @@ import { Fragment, useState } from 'react';
 import type { AiCallSummary } from '@/api/capture/types';
 import { ChevronEndIcon } from '@/components/icons';
 import { sep } from '@/lib/format';
-import { formatLocale, usePrefs } from '@/lib/prefs';
+import { formatLocale, numberLocale, usePrefs } from '@/lib/prefs';
 import { cn } from '@/lib/utils';
 import { CallDetailSheet } from './call-detail';
 import { failedRead, useFailureReason, useProviderName } from './labels';
@@ -24,9 +24,10 @@ export { useApproxCost, useProviderName } from './labels';
 
 /** "1.6K", "٢٫٥ ألف": the line's token count, compact. */
 export function useCompactCount(): (n: number) => string {
-  const { locale, digits } = usePrefs();
+  const { locale, digits, region } = usePrefs();
   return (n) =>
-    new Intl.NumberFormat(formatLocale(locale, digits), {
+    // Compact words ("M", "K") are the language's: English for Germany writes "1,2M" (#500).
+    new Intl.NumberFormat(formatLocale(locale, digits, region), {
       notation: 'compact',
       maximumFractionDigits: 1,
     }).format(n);
@@ -34,11 +35,11 @@ export function useCompactCount(): (n: number) => string {
 
 /** "≈ $0.004", "≈ EGP 0.19": the line's cost, short. One significant figure below 0.01. */
 export function useShortCost(): (amount: string, currency: string) => string {
-  const { locale, digits } = usePrefs();
+  const { locale, digits, region } = usePrefs();
   return (amount, currency) => {
     const n = Number(amount);
     const small = Math.abs(n) > 0 && Math.abs(n) < 0.01;
-    const nf = new Intl.NumberFormat(formatLocale(locale, digits), {
+    const nf = new Intl.NumberFormat(numberLocale(locale, digits, region), {
       style: 'currency',
       currency,
       // "$" for US dollars; CA$, EGP and the rest keep their code, so "$" is never ambiguous.
@@ -83,7 +84,7 @@ export function AiLine({ call, className }: { call: AiCallSummary; className?: s
     ? null
     : [
         <Trans key="read">
-          AI · {provider} · {tokens} tokens
+          AI, {provider}, {tokens} tokens
         </Trans>,
         // Its own direction: "≈ US$ 0.004" stays in order inside an Arabic line.
         ...(cost ? [<bdi key="cost">{cost}</bdi>] : []),
@@ -115,7 +116,7 @@ export function AiLine({ call, className }: { call: AiCallSummary; className?: s
   ) : (
     // A failed read says why in words: "Couldn't read this photo · the provider timed out".
     <>
-      <Trans>Couldn't read this photo · {why(call.outcome, call.errorCode)}</Trans>
+      <Trans>Couldn't read this photo, {why(call.outcome, call.errorCode)}</Trans>
       {chevron}
     </>
   );

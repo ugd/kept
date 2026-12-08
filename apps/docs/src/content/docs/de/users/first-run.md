@@ -120,18 +120,25 @@ nimmt höchstens 20 davon auf.
 
 **Einstellungen → Profil → Anzeige** enthält die Anzeigeoptionen des Geräts, die angewendet werden, bevor die Seite gezeichnet wird:
 
-- **Sprache**: العربية, Deutsch, English, Español, Français, Italiano, Українська oder Tiếng Việt.
+- **Sprache**: العربية, Deutsch, English, Español, Français, Italiano, Українська, Tiếng Việt oder 简体中文.
   Öffne die Liste oder tippe, um eine zu finden: ihren eigenen Namen, ihren Namen auf Englisch oder in der Sprache, die du
   verwendest, und kleine Tippfehler sind in Ordnung (`german`, `deutsch` und `francais` funktionieren alle). Arabisch legt die ganze App von rechts
   nach links aus. Die Anmeldeseiten haben denselben Auswähler. Bis du eine wählst, folgt Kept der Sprache des Browsers. E-Mails und Erinnerungen folgen der Sprache, die du zuletzt gewählt hast.
 - **Ziffern auf Arabisch**: Westlich (0123) oder Östlich (٠١٢٣), nur angezeigt, während die Sprache Arabisch ist.
   Kurze IDs und Seriennummern bleiben immer bei westlichen Ziffern.
-- **Region**: **Vereinigte Staaten** (Oct 29) oder **Vereinigtes Königreich** (29 Oct, 29/10/2026), nur angezeigt, während die Sprache
-  Englisch ist.
-  Spanisch folgt bei Zahlen und Datumsangaben der Region des Browsers: Ein auf Mexiko eingestellter
-  Browser schreibt `1,234,567.5`, einer auf Spanien `1.234.567,5`.
-- **Beträge** werden so gelesen, wie deine Sprache sie schreibt. Wo das Komma das Dezimalzeichen ist,
-  wie im Deutschen, ist `1.234` eintausendzweihundertvierunddreißig und `12,50` zwölfeinhalb. Ein
+- **Region**: für welche Region Daten, Zahlen und Beträge geschrieben werden, in jeder Sprache und
+  unabhängig von ihr: Englisch mit Deutschland schreibt `10.11.2026` und `1.234,50`, und jedes Wort
+  bleibt Englisch. Öffne die Liste oder tippe, um eine zu finden; jede Region zeigt das heutige
+  Datum und einen Betrag auf ihre Weise, und die Namen stehen in deiner Sprache. **Automatisch**, als Erstes in der
+  Liste und voreingestellt, speichert keine eigene Region: Die App schreibt nach der Region des
+  Browsers, wenn der Browser in deiner Sprache ist (Englisch im Vereinigten Königreich, Spanisch
+  in Mexiko), sonst nach der üblichen Region deiner Sprache (die Vereinigten Staaten für Englisch,
+  Ägypten für Arabisch), E-Mails und PDFs nach der üblichen Region deiner Sprache. Eine gewählte
+  Region wird in deinem Konto gespeichert, also schreiben jedes Gerät, E-Mails, Erinnerungen und
+  PDFs Daten und Zahlen gleich; Kept speichert nie von selbst eine. Die Datumsauswahl tippt Daten
+  in der Reihenfolge deiner Sprache für die Region (Englisch für Deutschland: 10/11/2026). Arabisch behält seine Ziffernwahl in jeder Region.
+- **Beträge** werden so gelesen, wie deine Region sie schreibt. Wo das Komma das Dezimalzeichen ist,
+  wie in Deutschland, ist `1.234` eintausendzweihundertvierunddreißig und `12,50` zwölfeinhalb. Ein
   Betrag, der sich auf zwei Arten lesen lässt, etwa `0.125`, wird abgelehnt statt geraten.
 - **Datumsformat**: **Standard** (29 Oct, mit dem Jahr nur für andere Jahre), 29 Oct 2026,
   29/10/2026 oder 2026-10-29 (so, wie das Vereinigte Königreich sie schreibt). Jede Wahl zeigt das heutige Datum
@@ -145,6 +152,8 @@ nimmt höchstens 20 davon auf.
   Größen bleiben in Zentimetern und Ablesungen so, wie du sie eingegeben hast. Ein Kilometerzähler hat seine
   eigene Einheit: siehe [Fahrzeuge](/de/users/vehicles/#einheiten).
 - **Inhaltsbreite**: **Zentriert** oder **Volle Breite**, auf Bildschirmen 768 px und breiter.
+- **Ortsbaum**: **Auf breiten Bildschirmen** (neben der Seite ab 1280 px, darunter in der Seite) oder **Immer
+  daneben** (ab 768 px mit eingeklappter Seitenleiste, ab 1024 px mit offener), auf Bildschirmen 768 px und breiter.
 
 ## 7. Eine Tour machen
 
@@ -192,14 +201,21 @@ Standorte eingeschaltet ist, und ein Betrachter bekommt keine Schritte, die etwa
 Ein paar einmalige Hinweise erscheinen auch beim ersten Mal, wenn du Erfassen, Scannen, die vorgeschlagenen Werte des Eingangs
 oder Etiketten verwendest.
 
-Nach dem Aktualisieren von Kept zeigt **Neu in Kept** die Highlights dieser Version, einmal pro Version
-für jede Person, auf jedem Gerät: eins pro Slide, mit einem Bild oder einem kurzen Clip, seinem Titel und einer
-Zeile. **Weiter** und **Zurück**, die Punkte, die Pfeiltasten oder ein Wischen bewegen zwischen ihnen; das **Verstanden**
-der letzten Slide legt es weg, und **Hilfe → Was ist neu** zeigt es wieder an. Clips spielen stumm und
-können pausiert werden; wenn reduzierte Bewegung eingeschaltet ist, bleiben sie unbewegt, bis du auf **Abspielen** drückst. Offline
-zeigt ein Slide anstelle seines Bildes das Symbol seines Abschnitts. Es wird nie auf einem neuen Konto oder über
-Erfassen oder Scannen angezeigt. Die Highlights sind in jeder Sprache auf Englisch, mit einem Link zu den vollständigen Release-Notes
-auf GitHub.
+Nach dem Aktualisieren von Kept zeigt **Neu in Kept**, was sich geändert hat, einmal pro Version
+für jede Person, auf jedem Gerät. Oben steht **Aktualisiert auf** mit der neuen Version, darunter
+**von** der Version, die du vorher benutzt hast, wenn Kept sie kennt. Das Wichtigste der Version
+steht auf Karten auf einem Bildschirm, jede mit einem Bild oder dem Symbol ihres Abschnitts, einem
+Titel und einer Zeile; tippe auf eine, um ihre Slide zu öffnen, mit einem kurzen Clip, wo es einen
+gibt. **Weiter** und **Zurück**, die Punkte, die Pfeiltasten oder ein Wischen bewegen zwischen den
+Slides, und **Alles Wichtige** führt zurück zu den Karten. Eine Version nur mit Korrekturen zeigt
+**Fehlerbehebungen und kleine Verbesserungen**. Hast du Versionen übersprungen, listet
+**Außerdem seit** sie unter der neuen auf; öffne es für das Wichtigste und die Versionshinweise
+jeder einzelnen. **Verstanden** legt die Karte weg, und **Hilfe → Was ist neu** zeigt sie wieder
+an. Clips spielen stumm und können pausiert werden; wenn reduzierte Bewegung eingeschaltet ist,
+bleiben sie unbewegt, bis du auf **Abspielen** drückst. Offline zeigt eine Karte anstelle ihres
+Bildes das Symbol ihres Abschnitts. Es wird nie auf einem neuen Konto oder über Erfassen oder
+Scannen angezeigt. Die Highlights sind in jeder Sprache auf Englisch, mit einem Link zu den
+vollständigen Release-Notes auf GitHub.
 
 :::tip[Bewahre die Schlüssel auf]
 Bevor der erste KI-Schlüssel, geheime Wert oder Backup, Kept wartet, bis der Instanzadministrator die

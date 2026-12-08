@@ -15,12 +15,15 @@ Mọi thứ nằm trong một cây: một địa điểm (Nhà, Nhà để xe, m
 - **Chuyển vị trí thành hộp…** trên **Quản lý** của một vị trí liệt kê các vị trí bên trong: tích một số, hoặc **Chọn tất cả**, và chúng thành hộp trong một bước, mỗi cái giữ ID, nhãn và nội dung của nó. Một vị trí có vị trí bên trong không thể tích: hộp chỉ chứa đồ vật. **Hoàn tác** của toast chuyển tất cả trở lại thành vị trí, như chúng từng là; nó ở trong lịch sử 7 ngày.
 - **Trợ lý và ứng dụng AI** có thể làm tương tự: đổi tên một vị trí, đổi loại nó, di chuyển nó, đặt các trường của nó và thứ tự các vị trí trong nó, và chuyển vị trí thành hộp (`update_place` và `turn_into_boxes`, [MCP clients](/vi/users/mcp-clients/)). Trợ lý hiện một thẻ để xác nhận trước; Hoàn tác hoạt động như trong ứng dụng.
 - **Cây vị trí** (bên cạnh trang trên máy tính, **Tất cả vị trí** trên điện thoại) hiện hộp dưới vị trí của chúng với số lượng đồ vật trong mỗi cái, tối đa 50 một vị trí, sau đó **+N hộp**. Mũi tên bên cạnh một vị trí gấp cái dưới nó; **Thu gọn tất cả** và **Mở tất cả** làm mọi vị trí cùng lúc. Kept nhớ các lần gấp của bạn cho tài khoản, trên mọi thiết bị. Các vị trí trên trang bạn đang xem vẫn mở, ngay cả sau **Thu gọn tất cả**.
-- **Độ rộng của nó** (trên máy tính, từ 1280 px rộng): kéo đường dọc theo cạnh cây, hoặc focus vào nó và dùng phím mũi tên, Home và End. **Thu gọn vị trí**, nút ở đỉnh cây, gấp nó để để trang toàn chỗ; **Mở rộng vị trí** đưa nó lại. Thiết bị này nhớ cả hai.
+- **Nó nằm ở đâu:** bên cạnh trang từ 1280 px rộng, trong trang (**Tất cả vị trí**) khi cửa sổ hẹp hơn. **Cài đặt → Tôi → Hiển thị → Cây vị trí → Luôn bên cạnh** giữ nó bên cạnh trang cả khi cửa sổ hẹp hơn: từ 768 px khi thanh bên thu gọn, từ 1024 px khi thanh bên mở. Điện thoại luôn hiện nó trong trang: đặt bên cạnh, trang sẽ quá hẹp để đọc. Thiết bị này nhớ lựa chọn.
+- **Độ rộng của nó** (ở bất cứ đâu nó nằm bên cạnh trang): kéo đường dọc theo cạnh cây, hoặc focus vào nó và dùng phím mũi tên, Home và End. **Thu gọn vị trí**, nút ở đỉnh cây, gấp nó để để trang toàn chỗ; **Mở rộng vị trí** đưa nó lại. Thiết bị này nhớ cả hai.
+- **Nó giữ chỗ của mình:** mở một vị trí hoặc một hộp từ cây, và ở trang tiếp theo cây vẫn cuộn ở chỗ cũ, nên bạn đi qua các hộp của một phòng lần lượt từng cái. Khi đến từ tìm kiếm, một liên kết hoặc một nhãn đã quét, nó cuộn để hiện hàng của chính trang đó. Với bàn phím, tiêu điểm ở lại trên hàng đó. **Lên đầu**, sau hàng cuối của một cây dài, đưa bạn về lại địa điểm.
 - Trên một địa điểm, **Sắp xếp chúng** đi qua Chưa có vị trí từng đồ vật một với bộ chọn vị trí.
 - Một hộp mở từ nhãn của nó hiện lưới ảnh của thứ bên trong.
 - **Bố cục:** trang của một địa điểm chuyển giữa **Danh sách**, **Lưới**, **Sơ đồ**, **Bảng** và **Bản đồ**, mỗi cái với biểu tượng của nó. **Sơ đồ** vẽ địa điểm thành đồ thị các tầng, phòng, hộp và đồ vật, trong 2D hoặc 3D ([Sơ đồ](/vi/users/graph/)). **Bảng** hiện đồ vật của nó như bảng tính, trên màn hình 1024 px rộng trở lên ([Dạng xem bảng tính](/vi/users/spreadsheet/)), nên điện thoại hiện Danh sách, Lưới, Sơ đồ, Bản đồ. **Bản đồ** hiện địa điểm trong 3D, theo tầng, với phòng, kệ và hộp của nó ([Bản đồ địa điểm](/vi/users/location-map/)). Menu **Hiển thị** của danh sách đưa ra lựa chọn tương tự. Trang riêng của một vị trí (không phải Chưa có vị trí) có công tắc đó nữa, không có Bảng. Kept nhớ bố cục cho mỗi địa điểm và mỗi vị trí trên thiết bị đó.
 - **Lưới** hiện vị trí và đồ vật của một địa điểm hoặc phòng như ô vuông, dưới cùng các tiêu đề **Các vị trí** và Đồ vật như Danh sách; mỗi tiêu đề gấp đi. **Hiển thị → Kích thước** chọn ô **Nhỏ**, **Trung bình** hoặc **Lớn** (3, 2 hoặc 1 một hàng trên điện thoại), và Kept nhớ kích thước của bạn trên thiết bị đó.
 - Trên máy tính hoặc máy tính bảng, thanh bên đánh dấu địa điểm bạn đang ở: trên trang của nó, và trên phòng, đồ vật, hộp và cài đặt của nó.
+- **Ảnh bìa:** một phòng, một góc, một món đồ nội thất hay một ngăn có ảnh bìa, như một đồ vật. Trên trang của vị trí, **Thêm ảnh bìa** chụp một ảnh bằng **Chụp ảnh** hoặc **Chọn một ảnh**, hoặc chọn một trong các ảnh của vị trí; **Đổi ảnh bìa** làm lại việc đó. Ảnh bìa hiện ở đầu trang của vị trí, trên hàng và ô của nó trong Danh sách và Lưới, trong tìm kiếm, trên thẻ của bản đồ và khi quét nhãn của nó; không có ảnh bìa thì hiện biểu tượng loại của nó. **Sửa ảnh** đặt thứ tự và ảnh bìa ([Ảnh](/vi/users/photos-paperwork/)). Chủ sở hữu, quản trị viên và thành viên làm được; người xem thấy nó. [Ảnh phòng](/vi/users/room-photos/) có thể giữ một ảnh làm ảnh bìa của phòng.
 
 ![Một địa điểm trong Lưới với ô Nhỏ: tiêu đề Các vị trí, 9 trên các phòng, sau đó tiêu đề Đồ vật, 20+ trên các đồ vật, sáu ô một hàng, mỗi ô chỉ có tên](../../../../assets/screens/grid-desktop-light.webp)
 
@@ -34,7 +37,7 @@ Một kệ ô vuông, một tủ sách hoặc một bộ ngăn kéo là một v�
 
 - **Thêm tại đây → Phòng hoặc vị trí → Đồ nội thất có ngăn…** tạo đồ nội thất và tất cả ngăn của nó trong một bước. Chọn một mẫu: kệ ô vuông 1 × 4, 2 × 2, 2 × 4, 4 × 4 hoặc 2 × 8, tủ sách (6 kệ), bộ ngăn kéo (9) hoặc kệ đựng (4). Thay đổi số kệ hoặc ngăn kéo trước khi thêm. Loại của đồ nội thất là **Nội thất**; các ngăn của nó là **Ô vuông**, **Kệ** hoặc **Ngăn kéo**.
 - **Cách đặt:** một kệ ô vuông không vuông có thể đứng **Thẳng đứng** hoặc nằm **Nghiêng**. Một 2 × 4 thẳng đứng là 4 hàng 2; nghiêng, 2 hàng 4. Các ngăn được xây dựng như cách nó đứng.
-- **Đếm:** từ góc trên bên trái, hàng theo hàng, như bạn thấy trước mặt. Một 4 × 4 là Ô vuông 1 đến Ô vuông 16; một 2 × 4 nghiêng có 1 đến 4 trên hàng trên và 5 đến 8 bên dưới. Trang tính hiện số trước khi bạn thêm. **Tên ngăn** lấy `{n}` cho số, `{row}` và `{col}` cho nơi nó nằm.
+- **Đếm:** từ góc trên bên trái, hàng theo hàng, như bạn thấy trước mặt. Một 4 × 4 là Ô vuông 1 đến Ô vuông 16; một 2 × 4 nghiêng có 1 đến 4 trên hàng trên và 5 đến 8 bên dưới. Trang tính hiện số trước khi bạn thêm. **Tên ngăn** lấy `{n}` cho số, `{row}` và `{col}` cho nơi nó nằm. `{parent}` là mã riêng của đồ nội thất và `{parent_name}` là tên của nó: `{parent}-F{row:02}{col:02}` đặt tên các ô là `KX06-F0101` và cứ thế.
 - **Mã:** **Mã riêng của nó** cho đồ nội thất một mã (`KX01`), và **Mã ngăn** một mẫu cho các ngăn, như `{parent}-F{col:02}{row:02}`: `{parent}` là mã của đồ nội thất, `{col:02}` cột với hai chữ số. Một 4 × 4 thì nhận `KX01-F0101` đến `KX01-F0404`. Mỗi mã được kiểm tra với quy tắc định dạng của địa điểm (**Cài đặt → địa điểm → Chung → Các mã của riêng bạn**) và với các mã đã có; nếu cái nào không vừa, không cái nào được tạo và Kept báo mã đó. Quét hoặc tìm mã tìm thấy ngăn của nó.
 - **Hoàn tác:** **Hoàn tác** của toast bỏ đồ nội thất và các ngăn của nó vào Thùng rác và giải phóng mã của chúng, miễn là không có thứ gì được đặt vào hoặc thay đổi kể từ đó.
 - **Nhãn:** trên đồ nội thất mới, **Dán nhãn cho mọi thứ ở đây** in nhãn cho nó và cho mọi ngăn, theo thứ tự đếm.
@@ -60,7 +63,8 @@ Một khay ô vuông hoặc một kệ gỡ ra làm hai hoặc nhiều ngăn th�
 - Để tách một ngăn đã gộp, chạm vào nó và **Tách**. Mỗi ô trở lại với mã và nhãn của nó; đồ vật ở lại cái trên trái.
 - **Hoàn tác** đảo ngược cả hai.
 - **Mẫu của riêng bạn:** **Cài đặt → Tài khoản → Mẫu → Nội thất** có mẫu vị trí của tài khoản: ô vuông ngang và dọc (thẳng đứng), kệ hoặc ngăn kéo, các loại, tên và mẫu mã, chia sẻ với địa điểm bạn chọn. Chủ sở hữu và quản trị viên tạo chúng; bất kỳ ai có thể thêm vị trí dùng chúng.
-- **Ứng dụng AI** có thể làm tương tự: `create_place` lấy một `template`, và `update_place` một `turn` ([MCP clients](/vi/users/mcp-clients/#các-công-cụ)). Gộp và tách ở trong ứng dụng.
+- **Ảnh, liên kết và kích thước của mẫu:** một mẫu có thể có ảnh (ảnh sản phẩm hoặc bản vẽ), liên kết sản phẩm và kích thước ngoài tính bằng cm. Đồ nội thất tạo từ mẫu hiển thị ảnh đó, đánh dấu **Từ mẫu**, cho đến khi có ảnh riêng. **Sao chép** một mẫu mở biểu mẫu đã điền sẵn giá trị và ảnh của nó, tên là "… (bản sao)"; một mẫu mới có thể **Bắt đầu từ** một mẫu có sẵn hoặc một mẫu của bạn.
+- **Ứng dụng AI** có thể làm tương tự: `create_place` lấy một `template`, và `update_place` một `turn` ([MCP clients](/vi/users/mcp-clients/#các-công-cụ)). Gộp và tách ở trong ứng dụng. `list_place_templates` liệt kê các mẫu có sẵn và của bạn, `create_place_template` tạo một mẫu hoặc sao chép bằng `from`, và `update_place_template` thay đổi một mẫu; `create_place` cũng nhận mẫu theo tên.
 
 ### Tủ rack
 
@@ -73,7 +77,78 @@ Tủ rack 19 hoặc 10 inch là đồ nội thất đo bằng đơn vị rack (U
 - **Chiều cao 0** là thiết bị cạnh thanh ray, như ổ cắm điện: không chiếm đơn vị và nằm trong **Cạnh thanh ray (0U)**.
 - **Trang của đồ vật** hiện **Trong tủ rack**: tủ, các đơn vị và chiều sâu, với **Thay đổi**. **Gỡ khỏi vị trí** giải phóng đơn vị và để đồ vật lại trong tủ.
 - **Chuyển thiết bị ra** khỏi tủ giải phóng đơn vị của nó; chuyển lại vào thì lại là **Chưa đặt vị trí**. **Hoàn tác** đặt lại vị trí, trừ khi ai đó đã chiếm đơn vị đó.
-- **Ứng dụng AI** có thể làm tương tự: `create_place` nhận mẫu tủ với `units` và `numbering`, `update_thing` nhận `rack_units` và `rack_at`.
+- **Mẫu tủ rack của riêng bạn:** trong mẫu đồ nội thất ở cài đặt tài khoản, chọn **Tủ rack** ở
+  **Các ngăn**, rồi **Số đơn vị**, **Đánh số từ**, **Chiều rộng tủ rack** (19 hoặc 10 inch) và
+  **Lắp đặt**. Tủ rack không có ngăn nên không có tên hay mã cho ngăn. Nó hiện cùng các tủ có sẵn
+  khi bạn thêm đồ nội thất và tạo ra tủ đó; **Bắt đầu từ** lấy một tủ có sẵn, **Sao chép** chép
+  tủ của bạn.
+- **Di chuyển thiết bị** trên trang của nó: kéo một thiết bị vào các đơn vị trống (bằng chuột),
+  hoặc bấm **Di chuyển**, rồi phím mũi tên lên xuống, mỗi bước được đọc to ("U9, toàn bộ chiều
+  sâu"), và Enter để đặt xuống hoặc Escape để đặt lại (rời tiêu điểm khỏi nó cũng đặt lại). Chưa
+  lưu gì cho đến khi đặt xuống; **Hoàn tác** đặt nó lại.
+- **Đặt thứ gì đó vào đây** trên các đơn vị trống: tìm một đồ vật ở địa điểm này theo tên hoặc mã,
+  hoặc gõ một tên vào **Hoặc thêm một đồ vật mới**, rồi chọn chỗ của nó trong cửa sổ mở ra ở các
+  đơn vị đó. Đồ vật từ nơi khác được chuyển vào tủ khi bạn lưu; nếu đơn vị của nó bị chiếm trong
+  lúc đó, nó trở về chỗ cũ.
+- **Sửa tủ rack** đổi **Số đơn vị** và **Đánh số từ**. Thiết bị vẫn ở nguyên chỗ; chỉ số của các
+  đơn vị thay đổi. Ít đơn vị hơn bị từ chối khi còn thiết bị nằm trên đỉnh mới ("Switch nằm trên
+  U10: hạ nó xuống trước.").
+- **Thiết lập thành tủ rack:** một chỗ được vẽ trên bản đồ là tủ máy chủ hoặc tủ treo tường có
+  **Thiết lập thành tủ rack** trên trang của nó, với số đơn vị theo hình. Những gì bên trong vẫn
+  ở đó, **Chưa đặt vị trí**. **Hoàn tác** gỡ thiết lập khi chưa đặt thiết bị nào vào.
+- **Địa chỉ đơn vị:** tủ rack có mã riêng có một địa chỉ cho mỗi đơn vị, mã của nó rồi đến đơn
+  vị: `RACK1-U12`. Quét hoặc tìm nó để mở thiết bị ở đơn vị đó, hoặc tủ ở đơn vị đó nếu còn trống;
+  cùng một mã ở hai địa điểm sẽ hỏi tủ nào. Mã thật, số sê-ri hoặc mã vạch có cùng chữ luôn được
+  ưu tiên. Địa chỉ cần có kết nối.
+- **Ngoại tuyến**, trang của tủ rack đọc từ bản sao trên điện thoại; di chuyển thiết bị phải chờ
+  kết nối.
+- **Ứng dụng AI** có thể làm tương tự: `create_place` nhận mẫu tủ với `units` và `numbering`;
+  `update_place` nhận `rack` (`units`, `numbering`, `width` 19 hoặc 10, `mount` floor hoặc wall)
+  để thiết lập một chỗ thành tủ rack hoặc sửa tủ; `update_thing` nhận `rack_units` và `rack_at`;
+  và `search_things` tìm thiết bị tại một địa chỉ.
+
+## Biểu tượng của nó
+
+Mỗi địa điểm có thể có biểu tượng riêng, để Nhà, Gara và kho chứa trông khác nhau.
+
+- **Chọn:** **Cài đặt địa điểm → Chung → Biểu tượng**, dành cho chủ sở hữu và quản trị viên.
+  **Đổi biểu tượng** mở bộ chọn biểu tượng mà các loại đồ dùng: nhà, tòa nhà và các nơi khác trước,
+  và ô tìm kiếm của nó tìm được mọi biểu tượng khác. Chọn một biểu tượng là lưu luôn.
+- **Hiện ở đâu:** menu, Trang chủ, Thêm, danh sách địa điểm trong Cài đặt (cả địa điểm đã xóa),
+  tìm kiếm, trang của địa điểm và tâm của đồ thị.
+- **Chưa chọn:** biểu tượng của loại hiện như trước. **Dùng biểu tượng của loại** quay lại biểu
+  tượng đó.
+- Ai mở được địa điểm đều thấy biểu tượng của nó. Lịch sử ghi ai đã đổi và khi nào. Bản xuất của
+  địa điểm mang theo biểu tượng, và nhập bản xuất đó sẽ khôi phục nó.
+
+## Kích thước: có vừa ở đây không?
+
+Một chỗ có thể có kích thước, đồ vật cũng vậy ([Đồ vật](/vi/users/things/)), để Kept cho biết một
+món có vừa trước khi bạn chuyển nó.
+
+- **Bên trong của một chỗ:** trên trang của nó, **Kích thước → Thêm kích thước**: chiều rộng, sâu
+  và cao bên trong, theo đơn vị của bạn (**Cài đặt → Tôi → Hiển thị → Đơn vị**). Một tủ, một ngăn
+  kéo, một kệ. Nhập cả ba, hoặc để trống cả ba.
+- **Đồ nội thất** có thêm kích thước **Bên ngoài**, và mỗi ngăn lấy kích thước bên trong từ đó:
+  chiều rộng chia cho các cột, chiều cao chia cho các hàng, trừ đi các tấm ván như bản đồ vẽ (khung
+  và vách của kệ ô vuông; ván 18 mm, chân đế và tấm lưng của tủ sách hay tủ ngăn kéo; trụ và tầng của kệ mở, tầng trên cùng tối đa 40 cm). Trang của
+  một ngăn ghi **Theo kích thước của** món nội thất của nó. Hãy cho một ngăn kích thước riêng nếu
+  kệ của nó đặt chỗ khác; kích thước riêng được dùng. Kệ ô vuông không có kích thước sẽ lấy các ô
+  33 cm mà bản đồ vẽ cho nó.
+- **Khi chuyển một món** có kích thước tới chỗ có kích thước bên trong, kể cả một hộp, cửa sổ
+  chuyển sẽ ghi **Vừa**, **Vừa nếu xoay ngang** (xoay một phần tư vòng trên sàn: đổi chiều rộng và
+  sâu), hoặc phần nào quá lớn và bao nhiêu, theo cách đặt gần vừa nhất: **Rộng quá 4 cm và cao quá
+  2 cm**. Kept không bao giờ đặt nằm nghiêng và không bao giờ chặn việc chuyển: hộp mềm thì ép
+  được, nắp thì tháo được. Nếu thiếu một kích thước, nó không nói gì.
+- **Phòng** không có kích thước ở đây: kích thước phòng là hình chữ nhật của nó trên
+  [bản đồ](/vi/users/location-map/).
+- **Tủ rack:** thiết bị có kích thước được so với chiều rộng và sâu của tủ (chiều cao là số U của
+  nó). Khoảng mở của tủ 19 inch là 450 mm nếu bạn không cho tủ kích thước bên trong; chiều sâu được
+  tính khi bạn nhập. Trang của tủ, **Đặt vị trí** và trang của đồ vật ghi **Sâu quá 5 cm**; vị trí vẫn
+  được lưu, vì thiết bị sâu có thể nhô ra phía sau.
+- **Ứng dụng AI:** `add_thing` và `update_thing` nhận `size` (kích thước bên ngoài) và
+  `inside`, còn `update_place` nhận `inside` và `outside`, mỗi cái là `[rộng, sâu, cao]` theo
+  milimét, null để xoá một cái; `get_thing` trả chúng lại ([Ứng dụng MCP](/vi/users/mcp-clients/)).
 
 ## Vị trí của nó
 

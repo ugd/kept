@@ -16,7 +16,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useCallback, useState } from 'react';
 import { inventoryApi, usePlace } from '@/api/inventory/queries';
 import type { BuiltinPlaceKind, PlaceView } from '@/api/inventory/types';
 import { useLocation } from '@/api/queries';
@@ -53,6 +53,7 @@ import {
   Section,
   useErrorText,
 } from '@/components/page';
+import { usePlaceTreeBeside } from '@/components/page-aside';
 import { ActionRow } from '@/components/places/action-row';
 import { AddHere } from '@/components/places/add-here-sheet';
 import { placeApi, subtreeOf, useInvalidateBrowse, usePlaceTree } from '@/components/places/api';
@@ -61,6 +62,7 @@ import { CompartmentsSection } from '@/components/places/compartments-lazy';
 import { ContentsList } from '@/components/places/contents-list';
 import { placeSearch } from '@/components/places/contents-search';
 import { ConvertToContainerDialog } from '@/components/places/convert-dialog';
+import { PlaceCover } from '@/components/places/cover';
 import {
   PLACE_KIND_ICONS,
   PLACE_KINDS,
@@ -73,7 +75,8 @@ import { MergePlaceDialog } from '@/components/places/merge-dialog';
 import { type PickedPlace, PlacePicker } from '@/components/places/move-picker';
 import { OfflinePlacePage, useOfflinePage } from '@/components/places/offline-pages';
 import { PlaceFields } from '@/components/places/place-fields';
-import { RackSection } from '@/components/places/rack-lazy';
+import { PlaceSize } from '@/components/places/place-size';
+import { RackSection, RackSetup } from '@/components/places/rack-lazy';
 import { PlaceCounts } from '@/components/places/rows';
 import { Sheet } from '@/components/places/sheet';
 import { BoxesSheet, OrderSheet } from '@/components/places/sub-places-lazy';
@@ -94,7 +97,6 @@ import { addressOf, locationAddress, useAddress, useCanonicalAddress } from '@/l
 import { isolate } from '@/lib/bidi';
 import { sep } from '@/lib/format';
 import { useLocationName } from '@/lib/labels';
-import { DOCKED, useMediaQuery } from '@/lib/media';
 import { LocationMapLazy } from '@/map/lazy';
 import { LayoutSwitch, useRememberedLayout } from '@/map/remembered';
 
@@ -175,8 +177,9 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
   const canEdit = role !== 'viewer';
   const admin = role === 'owner' || role === 'admin';
   const name = nameOf(place);
-  // 1.1: from 1280 px the location's places stay open beside the page.
-  const panel = useMediaQuery(DOCKED);
+  // 1.1: from 1280 px the location's places stay open beside the page; narrower too, when the
+  // person chose Always beside (#505, usePlaceTreeBeside).
+  const panel = usePlaceTreeBeside();
   const parentStep = place.path.at(-2);
   const back = parentStep
     ? { to: '/p/$id' as const, params: { id: addressOf(parentStep) } }
@@ -193,6 +196,21 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
   const map = !place.isUnplaced && remembered === 'map';
   // #207: the graph, focused on this place.
   const graph = !place.isUnplaced && remembered === 'graph';
+  // #484: a rack opened at a unit by its address (`RACK1-U12`).
+  const unit = Route.useSearch({
+    select: (s) => (typeof s.u === 'number' ? Math.floor(s.u) : undefined),
+  });
+  // #435: `?cover=add` opens the cover photo's sheet once, then leaves the address.
+  const coverAsked = Route.useSearch().cover === 'add';
+  const coverStarted = useCallback(
+    () =>
+      void navigate({
+        to: '.',
+        search: (prev: Record<string, unknown>) => ({ ...prev, cover: undefined }),
+        replace: true,
+      }),
+    [navigate],
+  );
 
   return (
     <Page
@@ -252,6 +270,8 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
         </div>
       </div>
 
+      <PlaceCover place={place} role={role} startOpen={coverAsked} onStarted={coverStarted} />
+
       {place.isUnplaced ? null : (
         <div className="flex justify-end">
           <LayoutSwitch table={false} />
@@ -275,6 +295,7 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
         <LocationGraphLazy
           locationId={location.id}
           name={locationName}
+          icon={location.icon}
           address={locationAddress(location)}
           focusId={place.id}
         />
@@ -330,6 +351,8 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
       ) : null}
 
       <PlaceFields place={place} canEdit={canEdit} />
+      {/* #484: its inside, and furniture's outside. */}
+      <PlaceSize place={place} canEdit={canEdit} />
 
       {/* Scan sessions (#168): every label here in one walk. A viewer's count is a check.
           Counts is a module (#506): with it off here, none of the three rows shows. */}
@@ -378,7 +401,11 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
       )}
 
       {/* #373: a rack's elevation, each piece of gear at its units. */}
-      {map || graph || !place.rack ? null : <RackSection place={place} canEdit={canEdit} />}
+      {map || graph || !place.rack ? null : (
+        <RackSection place={place} canEdit={canEdit} marked={unit} />
+      )}
+      {/* #484: drawn on the map as a rack shape, not set up yet. */}
+      {map || graph || !canEdit ? null : <RackSetup place={place} />}
 
       {map || graph ? null : (
         <ContentsList

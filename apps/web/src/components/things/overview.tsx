@@ -10,13 +10,17 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import { type ReactNode, useState } from 'react';
 import { Disclosure, DisclosurePanel, Heading, Button as RAButton } from 'react-aria-components';
+import { inventoryApi } from '@/api/inventory/queries';
 import { OwnCodesSection } from '@/components/codes/own-codes';
 import { KeepAtLeastSection } from '@/components/consumables/lazy';
+import { useOfferUndo } from '@/components/history/undo';
 import { ChevronDownIcon, PencilIcon } from '@/components/icons';
 import { Pill, Section } from '@/components/page';
 import { GearSheet } from '@/components/places/rack-lazy';
+import { BrandMark } from '@/components/registries/brand-mark';
 import { ThingTags } from '@/components/tags/thing-tags';
 import { Button } from '@/components/ui/button';
+import { isolate } from '@/lib/bidi';
 import { sep, useFormat } from '@/lib/format';
 import { useThingCtx } from './context';
 import { EditForm, type ThingEditor } from './edit-form';
@@ -26,6 +30,7 @@ import { useConditionLabels } from './labels';
 import { useFieldLabel, useTypeName } from './names';
 import { PurchaseSection } from './purchase-section';
 import { SecretsSection } from './secrets';
+import { FitLine, SizeSheet, useSizeText } from './size';
 import { Bidi, KeyValues, KV, Printed, useFieldValue } from './values';
 
 export function Overview({
@@ -47,50 +52,54 @@ export function Overview({
   const { t } = useLingui();
   const editing = editor.session !== null;
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-      <div className="grid min-w-0 gap-5">
-        <Section
-          title={<Trans>Details</Trans>}
-          action={
-            can('things.edit') && !editing && !wide ? (
-              <Button variant="secondary" size="small" onPress={editor.start}>
-                <PencilIcon className="size-4" />
-                <Trans>Edit</Trans>
-              </Button>
-            ) : undefined
-          }
-        >
-          {editing ? (
-            <EditForm editor={editor} />
-          ) : (
-            <Details onSplit={onSplit} onLabel={labels && !wide ? onLabel : undefined} />
-          )}
-        </Section>
-        <ThingTags />
-        {!editing && Object.keys(thing.archivedCustom).length ? <Archived /> : null}
-        {thing.notes && !editing ? (
-          <Section title={t`Notes`}>
-            <p
-              dir="auto"
-              className="m-0 whitespace-pre-wrap rounded-[10px] border border-line bg-surface p-3.5 text-[15px] text-ink [overflow-wrap:anywhere]"
-            >
-              {thing.notes}
-            </p>
+    // Two columns once the page's column has room for both, not by the window alone: the place
+    // tree beside the page (#505) and the docked assistant narrow it.
+    <div className="@container">
+      <div className="grid items-start gap-5 lg:@min-[40rem]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <div className="grid min-w-0 gap-5">
+          <Section
+            title={<Trans>Details</Trans>}
+            action={
+              can('things.edit') && !editing && !wide ? (
+                <Button variant="secondary" size="small" onPress={editor.start}>
+                  <PencilIcon className="size-4" />
+                  <Trans>Edit</Trans>
+                </Button>
+              ) : undefined
+            }
+          >
+            {editing ? (
+              <EditForm editor={editor} />
+            ) : (
+              <Details onSplit={onSplit} onLabel={labels && !wide ? onLabel : undefined} />
+            )}
           </Section>
-        ) : null}
-      </div>
-      <div className="grid min-w-0 gap-5">
-        {labels && wide ? <LabelCard /> : null}
-        {/* A consumable's minimum, where Consumables is on. */}
-        <KeepAtLeastSection />
-        <OwnCodesSection
-          kind="thing"
-          id={thing.id}
-          locationId={thing.locationId}
-          canEdit={can('things.edit')}
-        />
-        <SecretsSection />
-        <PurchaseSection />
+          <ThingTags />
+          {!editing && Object.keys(thing.archivedCustom).length ? <Archived /> : null}
+          {thing.notes && !editing ? (
+            <Section title={t`Notes`}>
+              <p
+                dir="auto"
+                className="m-0 whitespace-pre-wrap rounded-[10px] border border-line bg-surface p-3.5 text-[15px] text-ink [overflow-wrap:anywhere]"
+              >
+                {thing.notes}
+              </p>
+            </Section>
+          ) : null}
+        </div>
+        <div className="grid min-w-0 gap-5">
+          {labels && wide ? <LabelCard /> : null}
+          {/* A consumable's minimum, where Consumables is on. */}
+          <KeepAtLeastSection />
+          <OwnCodesSection
+            kind="thing"
+            id={thing.id}
+            locationId={thing.locationId}
+            canEdit={can('things.edit')}
+          />
+          <SecretsSection />
+          <PurchaseSection />
+        </div>
       </div>
     </div>
   );
@@ -134,12 +143,24 @@ function Details({
       </span>
     ) : null,
   );
-  add('brand', t`Brand`, thing.brand ? <Bidi>{thing.brand.name}</Bidi> : null);
+  // The brand's logo beside its name, when it has one (#556).
+  add(
+    'brand',
+    t`Brand`,
+    thing.brand ? (
+      <span>
+        <BrandMark brand={thing.brand} className="me-1.5" />
+        <Bidi>{thing.brand.name}</Bidi>
+      </span>
+    ) : null,
+  );
   add('model', t`Model`, thing.model ? <Bidi>{thing.model}</Bidi> : null);
   add('serial', t`Serial number`, thing.serial ? <Printed>{thing.serial}</Printed> : null);
   add('barcode', t`Barcode`, thing.barcode ? <Printed>{thing.barcode}</Printed> : null);
   add('colour', t`Colour`, thing.colour ? <Bidi>{thing.colour}</Bidi> : null);
   add('condition', t`Condition`, thing.condition ? conditions[thing.condition] : null);
+  // #484: its real size; writers may add one (nothing nags anyone else).
+  add('size', t`Size`, thing.size || can('things.edit') ? <SizeValue /> : null);
   // #373: gear in a rack: its units there, or not placed yet.
   add('rack', t`In the rack`, thing.rack ? <RackValue /> : null);
   add(
@@ -226,7 +247,7 @@ function Archived() {
           slot="trigger"
           className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] border border-line bg-surface px-3.5 text-start text-small font-semibold text-ink-2 outline-none data-focus-visible:outline-2 data-focus-visible:outline-info"
         >
-          <Trans>Archived fields · {fmt.num(entries.length)}</Trans>
+          <Trans>Archived fields, {fmt.num(entries.length)}</Trans>
           <ChevronDownIcon className="size-4 transition-transform group-aria-expanded:rotate-180" />
         </RAButton>
       </Heading>
@@ -280,6 +301,8 @@ function RackValue() {
       ) : (
         <Trans>Not placed yet</Trans>
       )}
+      {/* #484: its width and depth against the rack's. */}
+      {rack.fit ? <FitLine answer={rack.fit} /> : null}
       {can('things.edit') ? (
         <Button variant="ghost" size="small" onPress={() => setOpen(true)}>
           {at ? <Trans>Change</Trans> : <Trans>Place it</Trans>}
@@ -287,6 +310,60 @@ function RackValue() {
       ) : null}
       {open ? (
         <GearSheet rackId={rack.id} thingId={thing.id} onClose={() => setOpen(false)} />
+      ) : null}
+    </span>
+  );
+}
+
+/** #484: its outside, its inside when it holds things, and Change (Add a size). */
+function SizeValue() {
+  const { thing, can, refresh } = useThingCtx();
+  const { t } = useLingui();
+  const text = useSizeText();
+  const offerUndo = useOfferUndo();
+  const [open, setOpen] = useState(false);
+  const size = thing.size ?? null;
+  const holds = thing.isContainer || !!size?.inside;
+  const name = isolate(thing.name ?? '');
+  const insideBox = size?.inside ? text.box(size.inside) : '';
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+      {size?.outside ? <span className="tabular-nums">{text.box(size.outside)}</span> : null}
+      {size?.inside ? (
+        <span className="tabular-nums text-ink-2">{t`Inside ${insideBox}`}</span>
+      ) : null}
+      {can('things.edit') ? (
+        <Button variant="ghost" size="small" onPress={() => setOpen(true)}>
+          {size ? <Trans>Change</Trans> : <Trans>Add a size</Trans>}
+        </Button>
+      ) : null}
+      {open ? (
+        <SizeSheet
+          title={t`Size of ${name}`}
+          value={size}
+          boxes={[
+            { which: 'outside', label: t`Outside`, description: t`As it stands.` },
+            ...(holds
+              ? [
+                  {
+                    which: 'inside' as const,
+                    label: t({ message: 'Inside', context: 'size' }),
+                    description: t`The room inside it, for the things it holds.`,
+                  },
+                ]
+              : []),
+          ]}
+          onSave={async (next) => {
+            const { auditEvents } = await inventoryApi.updateThing(
+              thing.id,
+              { size: next },
+              thing.rowVersion,
+            );
+            await refresh();
+            offerUndo({ title: t`Size saved` }, auditEvents);
+          }}
+          onClose={() => setOpen(false)}
+        />
       ) : null}
     </span>
   );

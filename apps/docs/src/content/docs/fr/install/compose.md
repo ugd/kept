@@ -15,7 +15,7 @@ Quatre étapes, sans copie du dépôt et sans mot de passe à créer :
 
 ```sh
 mkdir kept && cd kept
-curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.8/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.11/compose.yaml
 docker compose run --rm init
 docker compose up -d
 ```
@@ -49,7 +49,7 @@ profil `https`), Ollama pour l'IA locale (le profil `ollama`) et un déploiement
 commenté. Il fonctionne aussi seul. Pour l'utiliser à la place :
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.8/compose.full.yaml
+curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.11/compose.full.yaml
 docker compose -f compose.full.yaml run --rm init
 echo COMPOSE_FILE=compose.full.yaml >> .env
 docker compose up -d
@@ -159,10 +159,10 @@ de passe. Ne publiez jamais le port du service `db` (pas de `ports:` dessus) : K
 compose.
 
 Les conteneurs de Kept fonctionnent sous un utilisateur non root (uid 10001) avec un système de fichiers racine
-en lecture seule, toutes les capacités Linux retirées et `no-new-privileges`. Le service `migrate` détient la
-connexion du propriétaire de la base de données ; le conteneur de service ne la voit jamais (le volume
-`kept-owner` n'y est pas monté) jusqu'à ce que vous lui en donniez une pour la sauvegarde nocturne
-([sauvegardes](/fr/admin/backups/#lactiver)). `init` est la seule exception à la règle du non-root : il
+en lecture seule, toutes les capacités Linux retirées et `no-new-privileges`. Les services `migrate` et `kept` détiennent la
+connexion du propriétaire de la base de données, son mot de passe en lecture seule depuis le volume `kept-owner`,
+jamais dans `kept-config` : `kept` exécute la sauvegarde nocturne
+([la connexion du propriétaire](/fr/admin/backups/#lactiver)). Une installation antérieure à la 1.13.0 avec `KEPT_DB_OWNER_PASSWORD` dans `.env` a ce mot de passe dans l'environnement du conteneur `kept` à la place (`docker inspect` le montre). `init` est la seule exception à la règle du non-root : il
 fonctionne en root, sans réseau et seulement avec les capacités nécessaires pour créer `.env` dans votre dossier
 et vous le remettre, puis se termine.
 

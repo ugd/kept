@@ -13,6 +13,7 @@ import { lockLayout, placeNewRoom, RoomSize } from '../map/service.js';
 import { enqueueReindex } from '../search/jobs.js';
 import { gateFor } from '../serialize/gates.js';
 import { compartmentIdsOf } from '../templates/furniture-view.js';
+import { RackBody, rackLayoutFor } from '../templates/rack-setup.js';
 import {
   auditPlaceRelocations,
   auditRelocations,
@@ -23,6 +24,7 @@ import {
 } from '../things/relocate.js';
 import { lastInCustomOrder, placeOrderSql } from './order.js';
 import { allocateShortId } from './short-id.js';
+import { SizeBody } from './sizes.js';
 import {
   findPlace,
   kindFields,
@@ -198,6 +200,11 @@ export const UpdatePlaceBody = z
     parentId: z.uuid().nullable().optional(),
     /** A value per field key; null clears the key. */
     custom: z.record(z.string(), z.unknown()).optional(),
+    /** Its real size (#484): furniture's outside, any place's inside; null clears it. */
+    size: SizeBody.optional(),
+    /** #484: a rack's units, numbering, width or mount changed, or a place set up as a rack
+     * (templates/rack-setup.ts). */
+    rack: RackBody.optional(),
   })
   .refine((b) => Object.values(b).some((v) => v !== undefined), 'Nothing to change');
 export type UpdatePlaceBody = z.infer<typeof UpdatePlaceBody>;
@@ -293,6 +300,10 @@ export async function updatePlace(
     if (parent.isUnplaced) throw conflict(UNDER_UNPLACED);
   }
   const kindKey = body.kindKey ?? before.kindKey;
+  // #484: a room's or a floor's size is its rectangle on the map, not a size of its own.
+  if (body.size && (kindKey === 'room' || kindKey === 'floor')) {
+    throw invalid("Check body.size: a room's size is its rectangle on the map.");
+  }
   const kind =
     body.kindKey !== undefined && body.kindKey !== before.kindKey
       ? await requireKind(c.client, before.ownerAccountId, body.kindKey)
@@ -325,6 +336,12 @@ export async function updatePlace(
   if (body.childOrder !== undefined) put('child_order', body.childOrder);
   if (parentChanges) put('parent_id', body.parentId?.toLowerCase() ?? null, '::uuid');
   if (custom !== undefined) put('custom', JSON.stringify(custom), '::jsonb');
+  if (body.size !== undefined) {
+    put('size', body.size === null ? null : JSON.stringify(body.size), '::jsonb');
+  }
+  if (body.rack !== undefined) {
+    put('layout', JSON.stringify(await rackLayoutFor(c.client, before, body.rack)), '::jsonb');
+  }
   if (sets.length > 0) {
     await c.client.query(`UPDATE public.places SET ${sets.join(', ')} WHERE id = $1`, values);
   }
@@ -341,6 +358,8 @@ export async function updatePlace(
       sort: p.sort,
       child_order: p.childOrder,
       parent_id: p.parentId,
+      size: p.size ?? null,
+      layout: p.layout ?? null,
     };
     // Custom is audited per key (plan "Custom-field audit"), so a money field is classed alone.
     const keys = new Set([...Object.keys(before.custom), ...Object.keys(after.custom)]);
@@ -831,11 +850,12 @@ export async function convertToContainer(
   const seen = await requirePlace(c.client, id);
   const me = await requireMembership(c.client, seen.locationId);
   requireCan(me.role, 'things.edit');
-  if (expected !== null) {
-    await lockTree(c.client, seen.locationId);
-    const locked = await requirePlace(c.client, id, { lock: true });
-    checkVersion(locked, expected, [], await lastChangedBy(c.client, id));
-  }
+  if (expected !== null) await lockTree(c.client, seen.locationId);
+  // The place's row is locked before the definer moves its photos onto the new box, with or
+  // without If-Match: the place first, then its photos, as a place's photo order locks them
+  // (D396).
+  const locked = await requirePlace(c.client, id, { lock: true });
+  if (expected !== null) checkVersion(locked, expected, [], await lastChangedBy(c.client, id));
   const { rows: contents } = await c.client.query<{ id: string }>(
     'SELECT id FROM public.things WHERE place_id = $1 AND deleted_at IS NULL',
     [id],

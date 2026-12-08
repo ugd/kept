@@ -10,7 +10,7 @@
 # with its own Postgres 18 and pgvector, published as ghcr.io/keptinventory/kept-ha.
 # It runs as uid 10001 (user `kept`) with a read-only root filesystem: the only writable paths are
 # /data (local file storage), /config (first-boot keys, D193), /owner (the database owner's
-# password, which Compose's bootstrap writes and only migrate mounts) and /tmp.
+# password, which Compose's bootstrap writes and migrate and kept mount read-only) and /tmp.
 #
 # Both installs share the pnpm store and pnpm's cache directory as BuildKit cache mounts, so a warm
 # build reuses downloaded packages. (The lockfile's supply-chain check still asks the registry for
@@ -370,7 +370,7 @@ COPY --from=prod-deps /src/packages/mcp/node_modules ./packages/mcp/node_modules
 COPY --from=build /src/package.json ./package.json
 COPY --from=build /src/apps/server/package.json ./apps/server/package.json
 COPY --from=build /src/apps/server/dist ./apps/server/dist
-# The inventory report's fonts (D201): eight TTFs the server build converts from the @ibm/plex-*
+# The inventory report's fonts (D201): eleven TTFs the server build converts from the @ibm/plex-*
 # devDependencies, with their OFL texts. dist/ already holds the report's child renderer and
 # Typst template beside the modules that load them (src/reports/render/build-assets.ts).
 COPY --from=build /src/apps/server/assets ./apps/server/assets

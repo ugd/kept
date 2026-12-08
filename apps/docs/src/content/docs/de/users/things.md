@@ -9,7 +9,12 @@ verfolgt: **Details**, **Unterlagen und Garantien**, **Wert**, **Zähler**, **Le
 
 - **Bearbeiten** öffnet die Felder direkt. Wenn jemand anderes dasselbe Feld seitdem du es geöffnet hast geändert hat,
   zeigt Kept beide Werte an und fragt: **Meine Version behalten**, **Andere Version behalten** oder **Bearbeiten**. Felder, die nur einer von euch geändert hat, werden ohne Nachfrage zusammengeführt.
-- **Marke**: wähle eine der Marken deines Kontos aus, oder gib einen neuen Namen ein und wähle **„…“ hinzufügen**. Jeder, der Dinge bearbeitet, kann eine hinzufügen; Besitzer und Administratoren benennen sie um und führen sie unter **Einstellungen → Konto → Marken** zusammen.
+- Zwei Pfeile neben dem Link zurück zum Ort führen zum vorherigen und zum nächsten Gegenstand am
+  selben Ort oder in derselben Kiste, von A bis Z, so wie seine Liste sie zeigt; „2 von 12“
+  dazwischen zeigt, wo du bist. Mit der Tastatur geht es mit `[` und `]`. Beim Bearbeiten speichert
+  **Speichern und weiter** und öffnet die Felder des nächsten Gegenstands, damit du eine Reihe
+  nacheinander durchgehen kannst.
+- **Marke**: wähle eine der Marken deines Kontos aus, oder gib einen neuen Namen ein und wähle **„…“ hinzufügen**. Jeder, der Dinge bearbeitet, kann eine hinzufügen; Besitzer und Administratoren benennen sie um und führen sie unter **Einstellungen → Konto → Marken** zusammen. Auf der Seite der Marke fügen Besitzer und Administratoren mit **Logo hinzufügen** ein Logo hinzu; es erscheint überall, wo die Marke erscheint.
 - **Typ**: Kepts eingebaute Typen und die eigenen deines Kontos; ändere ihn im **Bearbeiten**-Modus oder tippe auf den Typ oben auf der Seite (**Kein Typ** bis er einen hat). Ein Gegenstand ohne Typ nimmt einfach einen an. Beim Wechsel von einem Typ zu einem anderen listet Kept die Werte auf, die vor dem Speichern archiviert werden sollen: sie bleiben unter **Archivierte Felder** und kommen zurück, wenn du zurückwechselst. Besitzer und Administratoren ändern einen eingebauten Typ unter **Einstellungen → Konto → Typen** mit **Anpassen**, wodurch eine Kopie für dein Konto erstellt wird; danach ist diese Kopie der Typ, den jede Liste anbietet, sodass ein angepasster Typ nur einmal erscheint. Die Kopie behält den Namen des eingebauten Typs, in der Sprache jeder Person, bis jemand sie umbenennt.
 - **Etikett**: Auf einem Computer zeigt die **Etikett**-Karte neben den Details das Etikett so, wie es gedruckt wird (QR-Code, kurze ID, Name), mit **Drucken** und **Herunterladen** (eine PNG-Datei). Auf einem Telefon öffnet die **Etikett**-Zeile in den Details es. Siehe [kurze IDs und Etiketten](/de/users/short-ids/).
 - **Kauf**: wann und wo er gekauft wurde, wie der Beleg ihn nennt, der Preis eines Stücks, der Gesamtbetrag und die Steuer des Belegs sowie Anmerkungen. Mitglieder und höher können jedes davon mit **Bearbeiten** neben ihm ändern, außerdem während der Gegenstand selbst bearbeitet wird, oder **Kauf hinzufügen**, wenn keiner vorhanden ist (wo das Geld-Modul aktiviert ist). Preise benötigen das Geld-Modul und jemanden, der sie sehen kann. Ein Kauf kann mehrere Dinge enthalten, genau wie ein Beleg: sein Datum und Geschäft sind für alle gleich, und die Übersicht sagt das hinaus. **Entfernen** löscht einen Kauf, der ausschließlich diesem Gegenstand gehört, inklusive Belege und allem, oder nimmt den Gegenstand von einem von ihm geteilten Beleg weg. Ein Kauf, der an einem anderen Ort gespeichert ist (der Gegenstand wurde bewegt), wird dort geändert.
@@ -24,8 +29,22 @@ verfolgt: **Details**, **Unterlagen und Garantien**, **Wert**, **Zähler**, **Le
   ![Die gleiche Aktivität im dunklen Thema](../../../../assets/screens/activity-desktop-dark.webp)
 - **Papierkorb** hält gelöschte Dinge für 30 Tage; Mitglieder und höher können sie wiederherstellen, Administratoren löschen sie endgültig.
 - **Passwörter und Codes** (das Vollständig-Voreinstellung) sind geheime Felder: verborgen, bis jemand berechtigt ist, eines zu enthüllen, was protokolliert wird.
+- **Verknüpfungen** verbinden einen Gegenstand mit einem anderen desselben Standorts: Zubehör, Ersatzteil oder Verbrauchsmaterial dafür, damit gebündelt, ersetzt ihn oder verwandt. Anlegen und Entfernen ist 7 Tage rückgängig machbar. Eine [verbundene App oder ein persönliches Token](/de/users/mcp-clients/) legt sie ebenfalls an und entfernt sie: mit den Werkzeugen `link_things` und `unlink_things` oder mit `POST /api/v1/things/{id}/links` und `DELETE /api/v1/thing-links/{linkId}`. Paperless-Verknüpfungen entstehen nur in der App.
 
 Viewer sehen die gleiche Seite ohne Aktionen außer **Link kopieren**.
+
+## Größe
+
+**Details → Größe** enthält seine Außenmaße, wie er steht, Breite × Tiefe × Höhe, und bei etwas,
+das Dinge aufnimmt, auch die Innenmaße, in deinen Einheiten (**Einstellungen → Profil → Anzeige →
+Einheiten**). Mitglieder und höher nutzen **Maße angeben** oder **Ändern**; alle drei Seiten oder
+keine, und **Rückgängig** stellt sie wieder her.
+
+- **Beim Verschieben** an einen Ort mit Innenmaßen sagt das Fenster, ob er passt, wenn nötig um
+  eine Vierteldrehung gedreht, oder um wie viel er auf jeder Seite zu groß ist ("4 cm zu breit").
+  Das Verschieben hält es nie auf. Siehe [Orte](/de/users/locations/).
+- **In einem Serverschrank** sagt **Im Serverschrank**, wenn ein Gerät zu breit oder zu tief ist.
+- **Auf der Karte** wird er in seiner Größe gezeichnet.
 
 ## Verwandte
 

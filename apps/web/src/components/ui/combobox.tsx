@@ -2,14 +2,19 @@
  * Combobox: the only picker Kept uses. Never a native <select> or an OS picker (the maintainer's
  * no-native-controls rule): those can't be searched, styled, or translated consistently.
  *
- * Type to filter, ArrowDown/ArrowUp to move, Enter to choose, Escape to close. The popover
- * aligns to the field's inline start, so it follows the reading direction.
+ * A click anywhere in the box opens the whole list (#549); typing filters it. From the keyboard,
+ * ArrowDown opens it, ArrowUp/ArrowDown move, Enter chooses and Escape closes; tabbing past the box
+ * opens nothing. The popover aligns to the field's inline start, so it follows the reading direction.
  *
  *   <Combobox label="Currency" items={[{ id: 'EGP', label: 'Egyptian pound' }]}
  *             selectedKey={code} onSelectionChange={setCode} />
+ *
+ * With `onClear` (#575) a clear (×) shows while the box holds something: it calls `onClear` (the
+ * owner empties its choice), empties the text, keeps the focus in the box and opens the whole list,
+ * so the next keystrokes search for a new choice.
  */
 import { useLingui } from '@lingui/react/macro';
-import { type ReactNode, type Ref, useContext, useEffect, useRef } from 'react';
+import { type ReactNode, type Ref, useContext, useEffect, useMemo, useRef } from 'react';
 import {
   Button as ButtonPrimitive,
   ComboBox as ComboBoxPrimitive,
@@ -25,16 +30,22 @@ import {
   ListBoxItem,
   type ListBoxItemProps,
   Popover,
+  useLocale,
 } from 'react-aria-components';
-import { CheckIcon, ChevronDownIcon } from '@/components/icons';
+import { CheckIcon, ChevronDownIcon, XIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { Description, type FieldChrome, FieldError, inputClass, Label } from './field';
 
 export type ComboboxOption = {
   id: Key;
   label: string;
-  /** A second line, e.g. "Cairo · 12 things". Wraps; never cut off. */
+  /** A second line, e.g. "Cairo, 12 things". Wraps; never cut off. */
   description?: string;
+  /**
+   * A row Kept adds rather than a real choice: Add “…”, New type, No type, None. Enter never takes
+   * it for what was typed unless the text is its exact label, so nothing is made by accident.
+   */
+  synthetic?: boolean;
 };
 
 type SelectionMode = 'single' | 'multiple';
@@ -53,7 +64,8 @@ export type ComboboxProps<T extends ComboboxOption, M extends SelectionMode = 's
     leading?: ReactNode;
     /**
      * The field holds a choice rather than a blank: focus selects the text, so the first keystroke
-     * replaces it, and a click opens the whole list, as a picker does.
+     * replaces it, and Enter chooses the first match for what was typed. On unless the box takes
+     * free text (`allowsCustomValue`), where what is typed is kept as typed.
      */
     showsChoice?: boolean;
     /** For a `showsChoice` picker, advance after Enter confirms a choice. */
@@ -61,6 +73,10 @@ export type ComboboxProps<T extends ComboboxOption, M extends SelectionMode = 's
     inputProps?: { lang?: string; className?: string | undefined; ref?: Ref<HTMLInputElement> };
     /** What a `selectionMode="multiple"` box has chosen, shown below it; describes the box. */
     renderValue?: (selected: T[]) => ReactNode;
+    /** A clear (×) in the box (#575): empty the choice here; the box empties and opens. */
+    onClear?: () => void;
+    /** The clear's accessible name ("Clear the place"); required with `onClear`. */
+    clearLabel?: string;
   };
 
 /** How long after a tap into the box a scroll counts as the keyboard coming up. */
@@ -68,12 +84,31 @@ const KEYBOARD_SETTLES_MS = 700;
 /** A close this soon after a scroll was caused by it, not by a choice or Escape. */
 const CLOSED_BY_SCROLL_MS = 100;
 
-/** The box of a `showsChoice` Combobox. Enter chooses the first match for what was typed. */
-function ChoiceInput({
+/**
+ * The Combobox's text box. A click into it opens the whole list, as a picker does (#549). React
+ * Aria opens it only from the arrow, from ArrowDown or on typing, and `menuTrigger="focus"` would
+ * also open it on every Tab through a form. With `showsChoice`, see that prop.
+ */
+function BoxInput({
+  showsChoice,
+  synthetic,
   onConfirmChoice,
   ...props
-}: InputProps & { ref?: Ref<HTMLInputElement>; onConfirmChoice?: () => void }) {
+}: InputProps & {
+  ref?: Ref<HTMLInputElement>;
+  showsChoice: boolean;
+  synthetic: ReadonlySet<Key>;
+  onConfirmChoice?: () => void;
+}) {
   const state = useContext(ComboBoxStateContext);
+  const { locale } = useLocale();
+  // The same comparison as React Aria's filter: case and accents ignored.
+  const collator = useMemo(
+    () => new Intl.Collator(locale, { usage: 'search', sensitivity: 'base' }),
+    [locale],
+  );
+  // Focus selected the choice; a click right after it selects it again (see onClick).
+  const freshFocus = useRef(false);
   const focused = useRef<{ input: HTMLInputElement; at: number } | null>(null);
   const scrolledAt = useRef(Number.NEGATIVE_INFINITY);
   const wasOpen = useRef(false);
@@ -109,20 +144,32 @@ function ChoiceInput({
       onFocus={(e) => {
         // React Aria also fires focus at the box each time the list's highlight moves or clears.
         if (state?.isFocused) return;
-        e.currentTarget.select();
+        if (showsChoice) e.currentTarget.select();
+        freshFocus.current = showsChoice;
         if (window.matchMedia?.('(pointer: coarse)').matches)
           focused.current = { input: e.currentTarget, at: performance.now() };
       }}
+      onBlur={() => {
+        freshFocus.current = false;
+      }}
       onKeyDownCapture={(e) => {
+        freshFocus.current = false;
         // Before React Aria reads Enter: with nothing highlighted it would only close the list and
         // put the old text back. The whole list, opened by a click, has nothing typed to match.
-        if (e.key !== 'Enter' || e.nativeEvent.isComposing || !state) return;
+        if (!showsChoice || e.key !== 'Enter' || e.nativeEvent.isComposing || !state) return;
         const typed = state.inputValue.trim();
         const hasChoice = state.selectedItem != null && typed === state.selectedItem.textValue;
         let key = state.isOpen ? state.selectionManager.focusedKey : null;
         if (state.isOpen && key == null && typed !== '' && !hasChoice) {
-          key = state.collection.getFirstKey();
-          if (key != null) state.selectionManager.setFocusedKey(key);
+          // Prefer the exact match, then the first real row, never a synthetic create option.
+          const rows = [...state.collection].filter((n) => n.type === 'item');
+          const pick =
+            rows.find((n) => collator.compare(n.textValue, typed) === 0) ??
+            rows.find((n) => !synthetic.has(n.key));
+          if (pick) {
+            key = pick.key;
+            state.selectionManager.setFocusedKey(key);
+          }
         }
         if (onConfirmChoice) {
           e.preventDefault();
@@ -131,12 +178,47 @@ function ChoiceInput({
         }
       }}
       onClick={(e) => {
-        if (!state || state.isOpen) return;
-        // Again here: Safari's mouse-up undoes what focus selected.
-        e.currentTarget.select();
+        const fresh = freshFocus.current;
+        freshFocus.current = false;
+        if (!state || e.currentTarget.readOnly) return;
+        // Again here: Safari's mouse-up undoes what focus selected. A box that opens on focus is
+        // already open by now, and its first keystroke should still replace the choice.
+        if (state.isOpen) {
+          if (fresh) e.currentTarget.select();
+          return;
+        }
+        if (showsChoice) e.currentTarget.select();
         state.open(null, 'manual');
       }}
     />
+  );
+}
+
+/**
+ * The clear (×), while the box holds text. A plain button, not React Aria's: inside the ComboBox a
+ * React Aria Button would take the trigger's slot and open the list instead.
+ */
+function ClearButton({ label, onClear }: { label: string; onClear: () => void }) {
+  const state = useContext(ComboBoxStateContext);
+  if (!state || (state.inputValue === '' && state.selectedKey == null)) return null;
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      data-slot="combobox-clear"
+      // Keep the focus where it is: the box takes it back below.
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={(e) => {
+        const input = e.currentTarget.parentElement?.querySelector('input');
+        onClear();
+        state.setInputValue('');
+        input?.focus();
+        state.open(null, 'manual');
+      }}
+      className="absolute inset-y-0 end-11 grid w-9 cursor-pointer place-items-center text-ink-3 outline-none hover:text-ink focus-visible:outline-2 focus-visible:outline-info"
+    >
+      <XIcon className="size-4" />
+    </button>
   );
 }
 
@@ -149,26 +231,31 @@ export function Combobox<T extends ComboboxOption, M extends SelectionMode = 'si
   emptyText,
   children,
   leading,
-  showsChoice = false,
+  allowsCustomValue,
+  showsChoice = !allowsCustomValue,
   onConfirmChoice,
   inputProps,
   renderValue,
+  onClear,
+  clearLabel,
   className,
   ...props
 }: ComboboxProps<T, M>) {
   const { t } = useLingui();
-  const BoxInput = showsChoice ? ChoiceInput : Input;
+  const synthetic = new Set<Key>();
+  for (const item of items) if (item.synthetic) synthetic.add(item.id);
   return (
     <ComboBoxPrimitive<T, M>
       data-slot="combobox"
       defaultItems={items}
       // Keep the popover open with a "No matches" line rather than silently closing.
       allowsEmptyCollection
+      allowsCustomValue={allowsCustomValue}
       className={composeRenderProps(className, (cls) => cn('grid gap-1', cls))}
       {...props}
     >
       {label ? <Label>{label}</Label> : null}
-      <Group className="relative flex">
+      <Group className="group/box relative flex">
         {leading ? (
           <span className="pointer-events-none absolute inset-y-0 start-3 grid place-items-center">
             {leading}
@@ -177,9 +264,20 @@ export function Combobox<T extends ComboboxOption, M extends SelectionMode = 'si
         <BoxInput
           {...inputProps}
           {...(showsChoice ? { onConfirmChoice } : {})}
-          className={cn(inputClass, 'pe-11', leading && 'ps-[41px]', inputProps?.className)}
+          showsChoice={showsChoice}
+          synthetic={synthetic}
+          className={cn(
+            inputClass,
+            // Room for the clear only while it shows: a hidden one would cut the placeholder short.
+            'pe-11 group-has-[[data-slot=combobox-clear]]/box:pe-20',
+            leading && 'ps-[41px]',
+            inputProps?.className,
+          )}
           placeholder={placeholder}
         />
+        {onClear && !props.isDisabled ? (
+          <ClearButton label={clearLabel ?? t`Clear`} onClear={onClear} />
+        ) : null}
         <ButtonPrimitive
           data-slot="combobox-trigger"
           className="absolute inset-y-0 end-0 grid w-11 cursor-pointer place-items-center rounded-e-lg text-ink-2 outline-none data-hovered:text-ink"

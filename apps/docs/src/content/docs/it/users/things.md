@@ -9,9 +9,16 @@ traccia: **Dettagli**, **Documenti e garanzie**, **Valore**, **Contatori**, **Pr
 
 - **Modifica** apre i campi sul posto. Se qualcun altro ha modificato lo stesso campo da quando l'hai aperto,
   Kept mostra entrambi i valori e chiede: **Mantieni la mia**, **Mantieni la propria** o **Modifica**. I campi modificati solo da uno di voi vengono uniti senza chiedere.
+- Due frecce accanto al link per tornare al suo posto passano all'oggetto precedente e al
+  successivo nello stesso posto o scatola, dalla A alla Z, nell'ordine della sua lista; «2 di 12»
+  tra le due dice dove sei. Da tastiera, `[` e `]` fanno lo stesso. Durante la modifica,
+  **Salva e avanti** salva e apre i campi dell'oggetto successivo, per passare un gruppo uno dopo
+  l'altro.
 - **Marca**: scegli una delle marche dell'account, oppure digita un nuovo nome e scegli **Aggiungi “…”**.
   Chiunque modifica gli oggetti può aggiungerne uno; proprietari e amministratori rinominano e uniscono queste marche sotto **Impostazioni → account**
   → **Marchi**.
+  Nella pagina della marca, proprietari e amministratori aggiungono un logo con **Aggiungi un logo**;
+  compare ovunque compaia la marca.
 - **Tipo**: i tipi predefiniti di Kept e quelli dell'account; modificarlo in **Modifica**, oppure toccare il tipo
   nella parte superiore della pagina (**Nessun tipo** finché non ne ha uno). Un oggetto senza tipo ne prende semplicemente uno. Da
   un tipo a un altro, Kept elenca i valori che saranno archiviati prima del salvataggio: essi rimangono
@@ -54,8 +61,22 @@ traccia: **Dettagli**, **Documenti e garanzie**, **Valore**, **Contatori**, **Pr
 - **Cestino** conserva gli oggetti cestinati per 30 giorni; i membri e quelli con ruolo superiore li ripristinano, gli amministratori li eliminano definitivamente.
 - **Password e codici** (il preset Completo) sono campi segreti: nascosti finché qualcuno autorizzato non ne rivela uno
     , ciò viene registrato.
+- **Collegamenti** uniscono un oggetto a un altro dello stesso luogo: accessorio, ricambio o consumabile per esso, in dotazione con esso, lo sostituisce o correlato. Aggiungerne o toglierne uno si può annullare per 7 giorni. Un'[app collegata o un token personale](/it/users/mcp-clients/) li aggiunge e li toglie anche: con gli strumenti `link_things` e `unlink_things`, o con `POST /api/v1/things/{id}/links` e `DELETE /api/v1/thing-links/{linkId}`. I collegamenti Paperless si fanno solo nell'app.
 
 Gli spettatori vedono la stessa pagina senza azioni eccetto **Copia link**.
+
+## Dimensioni
+
+**Dettagli → Dimensioni** contiene le sue misure esterne così come sta, larghezza × profondità ×
+altezza, e per qualcosa che contiene cose anche quelle interne, nelle tue unità (**Impostazioni →
+Profilo → Aspetto → Unità**). Membri e superiori usano **Aggiungi le misure** o **Cambia**;
+tutti e tre i lati o nessuno, e **Annulla** le rimette.
+
+- **Spostandolo** in un posto con un interno, la finestra dice se ci sta, girato di un quarto se
+  serve, o di quanto è troppo grande su ogni lato ("Troppo largo di 4 cm"). Non blocca mai lo
+  spostamento. Vedi [Luoghi](/it/users/locations/).
+- **In un rack**, **Nell'armadio rack** dice quando un apparato è troppo largo o troppo profondo.
+- **Sulla mappa** è disegnato alla sua misura.
 
 ## Correlati
 

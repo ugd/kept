@@ -19,8 +19,9 @@ import { PrinterIcon, ShareIcon } from '@/components/icons';
 import { useLabelMeasure } from '@/components/labels/fit';
 import { LabelCell } from '@/components/labels/label-cell';
 import { labelPngs, shareOrDownload } from '@/components/labels/png';
-import { useQrEncoder } from '@/components/labels/qr';
-import { rememberedStock, useStockText } from '@/components/labels/stock-picker';
+import { useQrContent, useQrEncoder } from '@/components/labels/qr';
+import { DEFAULT_STOCK, rememberedStock, useStockText } from '@/components/labels/stock-picker';
+import { useLabelStocks, useLocationAccount } from '@/components/labels/stocks';
 import { LinkButton, LoadingRows, Notice, useErrorText } from '@/components/page';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/components/ui/toast';
@@ -36,14 +37,16 @@ export default function LabelPreview() {
   const errorText = useErrorText();
   const stockText = useStockText();
   const encode = useQrEncoder();
+  const qr = useQrContent();
   const { measure } = useLabelMeasure();
   const [stockKey] = useState(rememberedStock);
-  const stock = labelStock(stockKey);
+  const own = useLabelStocks(useLocationAccount(thing.locationId));
+  const stock = own.resolve(stockKey) ?? labelStock(DEFAULT_STOCK);
   const body: CreateLabelBatchBody = {
     locationId: thing.locationId,
     kind: 'things',
     thingIds: [thing.id],
-    stock: stockKey,
+    stock: stock.key,
     startCell: 1,
   };
   const preview = useQuery({
@@ -58,7 +61,8 @@ export default function LabelPreview() {
   // Where the share sheet takes PNGs, they're made ahead, so a press shares in its own turn.
   const [shareable] = useState(() => canShareType('kept-label.png', 'image/png'));
   const prepared = useQuery({
-    queryKey: ['labels', 'pngs', 'thing', thing.id, stock.key, label?.code, label?.name],
+    // What the QR holds is in the key, so a new choice makes new PNGs.
+    queryKey: ['labels', 'pngs', 'thing', thing.id, stock.key, qr, label?.code, label?.name],
     queryFn: () => labelPngs(stock, label ? [label] : []),
     enabled: shareable && !!label,
     staleTime: Number.POSITIVE_INFINITY,

@@ -10,39 +10,61 @@ a location turns them on in **Location settings → What to track**
 ## Inventory
 
 - **[Locations, rooms and boxes](/users/locations/)**: homes, garages, storage units; places
-  inside places. Move a box and what's in it moves too. A place tree you can widen or collapse.
+  inside places. Move a box and what's in it moves too. A place tree you can widen or collapse,
+  keep beside the page on a narrower window (never on a phone), and that keeps its place from page
+  to page.
 - **[Hide Personal](/users/locations/#hide-personal)**: take your Personal location out of the
   menu, Home, lists and search, and show it again any time.
 - **[A location's position](/users/locations/#its-position)**: set it from the phone or
   typed, so Capture suggests the location you're at.
+- **[A location's icon](/users/locations/#its-icon)**: one for each location, from the icons types
+  use, in the menu, on Home and in every list. Without one, the kind's icon.
 - **[Furniture with compartments](/users/locations/#furniture-with-compartments)**: a cube shelf or
   a chest of drawers, each compartment its own place. Turn it on its side, merge or split
-  compartments; their labels keep working.
+  compartments; their labels keep working. Your own templates have a picture, a product link and an outer size; copy one, or let an AI app make it.
 - **[Racks](/users/locations/#racks)**: a server rack in rack units (U), with what sits in which
-  unit, on its page and the map. Two pieces in one unit, or past the top, are refused.
+  unit, on its page and the map. Two pieces in one unit, or past the top, are refused. Move gear by dragging it or with the keyboard, put something on free units, and scan or search a unit's address, `RACK1-U12`. Over MCP, `move_thing` puts gear in at a unit.
+- **[Sizes](/users/locations/#sizes-does-it-fit-here)**: a size on things and places, compartments
+  sized from their furniture, and a plain answer when you move something: **Fits**, or **Too wide
+  by 4 cm**. Rack gear is checked against its rack; the map draws things at their size.
 - **[Things](/users/things/)**: types, custom fields, quantities, condition, an archive, and a
   trash you restore from.
+- **[Move by scanning](/users/everyday-use/#moving-things)**: in **Move**, **Scan a label** reads the
+  shelf or box it goes to; the × in each field starts a new search.
+- **[Previous and next](/users/things/)**: on a thing's page, step through the things of the same
+  place or box, also with `[` and `]`; **Save and next** edits them one after another.
 - **[Photos, receipts, manuals and warranties](/users/photos-paperwork/)**: on each thing, with a
-  paperwork library; files keep a name you choose. Module: Receipts and warranties, Paperwork.
+  paperwork library; files keep a name you choose; you pick the cover photo and the order.
+  Module: Receipts and warranties, Paperwork.
+- **[Drop to add](/users/photos-paperwork/)**: drag photos and files onto a thing's page; photos
+  go to its photos, other files to Paperwork.
 - **[Purchases](/users/things/)**: when and where a thing was bought, the price, the receipt's
   total and tax, and its receipts, edited from the thing's page.
+- **[Cover photos for places](/users/locations/)**: a room, a piece of furniture or a compartment
+  shows its own photo in the grid, in search and on the map.
 - **[Room photos](/users/room-photos/)**: photograph a room, a cupboard or a shelf; Kept lists
   what's in it as drafts for you to confirm. Needs an AI provider.
 - **[The spreadsheet view](/users/spreadsheet/)**: many things at once, edited in a table.
 - **[Search](/users/search/)**: part of a name, a serial, a receipt's text; where each match is.
-- **[Tags](/users/tags/)**: across places and types.
+- **[Tags](/users/tags/)**: across places and types; a tag's page lists its things or shows them as a grid of photos.
 
 ## Finding things
 
 - **[The location map](/users/location-map/)**: each location in 3D, with floors, rooms at their
   real size (from 50 cm), furniture and its compartments, and what's inside. Starts from a floor
   plan if you have one. Sizes in metres or in feet and inches. Its [shapes](/users/map-shapes/)
-  include a shelving unit sized by its width, depth, height and shelves, and a water purifier.
+  include a shelving unit sized by its width, depth, height and shelves, a kitchen island sized by
+  its width, depth and height, a water purifier, an oven, a corner sofa, a guitar, an aquarium and a
+  stick vacuum.
 - **[The graph](/users/graph/)**: a location's places, boxes and things in 2D or 3D.
 - **[Short IDs and labels](/users/short-ids/)**: a short ID and a QR code on every box; scan one to
-  open it. Label-maker rolls or office sheets. Module: Labels and QR codes.
+  open it. Label-maker rolls or office sheets. The QR code holds the link or **The code only**, a
+  smaller QR code for small labels that Kept's scanner reads. Your own sheet templates, and a
+  printer's calibration with a test page. Module: Labels and QR codes.
 - **[Scan sessions](/users/scanning-sessions/)**: count a shelf, pack a box, move a pile, one scan
   after another.
+- **[Scanner shortcuts](/users/phone-app/)**: press and hold the installed app's icon for **Scan**
+  or **Scan session**, straight into the scanner.
 - **[Counts and stocktakes](/users/counts/)**: count a place, see what's missing, compare with the
   last count. A location that doesn't count turns them off.
 
@@ -80,10 +102,12 @@ a location turns them on in **Location settings → What to track**
   network over plain http, [sign-ins as long as the admin sets](/install/home-network/#staying-on-your-network);
   one Kept on [more than one address](/install/home-network/#more-than-one-address), such as a LAN
   name and a Tailscale name.
-- **Languages**: Arabic (right to left), English, French, German, Italian, Spanish, Ukrainian
-  and Vietnamese; type to find yours in the picker, and dates in your region's style, or as you choose.
-  Amounts are read as your language writes them. [PDFs](/users/reports/), claim packs and the readable copy
-  come out in your language. The user, admin and install docs are in every language too.
+- **Languages**: Arabic (right to left), English, French, German, Italian, Simplified Chinese,
+  Spanish, Ukrainian and Vietnamese; type to find yours in the picker, and pick a region apart from
+  the language for dates, numbers and money (English with `10.11.2026` and `1.234,50` for Germany), kept on your
+  account so emails, reminders and PDFs follow it; or choose a date format. Amounts are read as
+  your region writes them. [PDFs](/users/reports/), claim packs and the readable copy
+  come out in your language. The user, admin and install docs are in each of them.
 
 ## On your phone
 
@@ -92,6 +116,8 @@ a location turns them on in **Location settings → What to track**
 - **[A scanner that starts again](/users/troubleshooting/#a-label-wont-scan)**: if it doesn't
   start, **Try again** restarts the camera and the scanner, with no need to close the app. Sheets
   stay above the phone's keyboard.
+- **[Choose the back camera](/users/short-ids/#scanning)**: on a phone with more than one back
+  camera, **Switch camera** on Scan moves to the next one, and the phone remembers your choice.
 
 ## AI, optional
 
@@ -101,8 +127,8 @@ a location turns them on in **Location settings → What to track**
 - **The assistant**: ask in plain words; changes wait for your OK.
 - **[Claude and other AI apps](/users/mcp-clients/)**: an MCP server at `/mcp`; a connected app
   stays connected until you revoke it. A [personal token](/users/mcp-clients/#make-a-personal-token)
-  also reads and adds warranties, vendors and tags, and changes a thing's lifecycle, as the tool
-  `change_lifecycle` does. Module: Connect ChatGPT or Claude.
+  also reads and adds warranties, vendors and tags, links things to each other, adds and changes
+  schedules, and changes a thing's lifecycle, as the tool `change_lifecycle` does. Module: Connect ChatGPT or Claude.
 
 ## Works with
 
@@ -116,14 +142,20 @@ a location turns them on in **Location settings → What to track**
   own dashboards; events posted to your own services.
 - **[Import and export](/users/import-export/)**: from Homebox, a spreadsheet (CSV) or another
   Kept; a vehicle's history from LubeLogger; full exports.
+  The codes a Homebox import kept can be removed in one go.
 
 ## Running it
 
 - **[Install Kept](/install/)**: pick how you run it (Docker Compose, Kubernetes, from source or
   Home Assistant) and follow its steps on one page.
 - **[Backups](/admin/backups/)**: nightly, encrypted, to a directory, S3 or SFTP, each with a copy
-  that [opens without Kept](/admin/read-with-restic/).
+  that [opens without Kept](/admin/read-with-restic/); set up and tested in Admin → Backups. A
+  bucket or SFTP needs nothing else once Docker Compose runs 1.14.9's `compose.yaml`
+  ([upgrades](/admin/upgrades/)); a directory still needs a
+  [mount](/admin/backups/#a-directory-target).
 - **[What it needs](/install/hardware/)**: one container and Postgres; tested on 1 GB of RAM and
   one CPU core.
 - **[Security model](/admin/security-model/)**: no telemetry; nothing leaves the server unless you
   turn it on.
+- **[What's new](/users/first-run/#7-take-a-tour)**: after an update, the version you came from,
+  the release's highlights, and the releases you skipped, folded under it.

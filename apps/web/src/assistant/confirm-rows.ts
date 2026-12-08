@@ -42,7 +42,35 @@ export type Val =
   | { t: 'roomSize'; w: number; d: number }
   /** update_thing (#373): where gear is mounted in its rack (its lowest unit as the rack numbers
    * them, #499), or null: off its unit. */
-  | { t: 'rack'; at: { u: number; face: 'front' | 'rear'; full: boolean } | null };
+  | { t: 'rack'; at: { u: number; face: 'front' | 'rear'; full: boolean } | null }
+  /** update_place (#484): a rack's numbering, width (inches) and mount. */
+  | { t: 'numbering'; v: 'bottom' | 'top' }
+  | { t: 'rackWidth'; v: 19 | 10 }
+  | { t: 'mount'; v: 'floor' | 'wall' }
+  /** add_thing, update_thing, update_place (#484): the boxes of a real size the call sets, in
+   * millimetres: a box it clears is null, one it leaves alone is absent. */
+  | { t: 'realSize'; outside?: SizeBox | null; inside?: SizeBox | null };
+
+type SizeBox = { w: number; d: number; h: number };
+
+/** A tool's size (#484): its outside and inside, each `[w, d, h]` in millimetres, null to clear
+ * one, as a row's value showing only what changes; undefined when the tool sent neither. */
+function realSize(outside: unknown, inside: unknown): Val | undefined {
+  if (outside === undefined && inside === undefined) return undefined;
+  const box = (b: unknown): SizeBox | null | undefined => {
+    if (b === null) return null;
+    return Array.isArray(b) && b.length === 3 && b.every((n) => typeof n === 'number')
+      ? { w: b[0] as number, d: b[1] as number, h: b[2] as number }
+      : undefined;
+  };
+  const o = box(outside);
+  const i = box(inside);
+  return {
+    t: 'realSize',
+    ...(o !== undefined ? { outside: o } : {}),
+    ...(i !== undefined ? { inside: i } : {}),
+  };
+}
 
 export type FieldKey =
   | 'from'
@@ -101,6 +129,10 @@ export type FieldKey =
   | 'places'
   | 'rack'
   | 'rackUnits'
+  | 'numbering'
+  | 'rackWidth'
+  | 'mount'
+  | 'realSize'
   | 'damaged'
   | 'takenBackBy';
 
@@ -213,6 +245,24 @@ export function rowsOf(p: Proposal): CardRow[] {
   const push = (key: FieldKey, after: Val | undefined, before?: Val) => {
     if (after) fields.push(before ? { key, after, before } : { key, after });
   };
+  /** Gear in a rack (#373): its height and where it is mounted, from update_thing's fields or
+   * move_thing's arguments (#547), so the card shows what the call sets (D179). */
+  const pushRack = (src: Record<string, unknown>) => {
+    if ('rack_units' in src) {
+      const n = src.rack_units;
+      push('rackUnits', typeof n === 'number' ? { t: 'text', v: `${n}U` } : { t: 'text', v: '' });
+    }
+    if ('rack_at' in src) {
+      const at = rec(src.rack_at);
+      push('rack', {
+        t: 'rack',
+        at:
+          typeof at.u === 'number' && (at.face === 'front' || at.face === 'rear')
+            ? { u: at.u, face: at.face, full: at.full !== false }
+            : null,
+      });
+    }
+  };
   const text = (v: unknown): Val | undefined => {
     const s = str(v);
     return s ? { t: 'text', v: s } : undefined;
@@ -284,6 +334,7 @@ export function rowsOf(p: Proposal): CardRow[] {
         if (min !== undefined) add('keepAtLeast', { t: 'num', v: min });
         add('manual', text(item.manual_url));
         add('acquiredFrom', text(item.acquired_from));
+        add('realSize', realSize(item.size, item.inside));
         const custom = Object.entries(rec(item.custom)).map(([k, v]) => `${k}: ${String(v)}`);
         add('custom', custom.length ? { t: 'list', v: custom } : undefined);
         add('notes', text(item.notes));
@@ -312,6 +363,8 @@ export function rowsOf(p: Proposal): CardRow[] {
       const to = a.to_container_id ?? a.to_place_id;
       push('from', pathOf(b.container_id ?? b.place_id));
       push('to', pathOf(to));
+      // #547: the unit it goes in at, when the move gives one.
+      pushRack(a);
       const n = num(a.quantity);
       const of = num(b.quantity);
       const toLocation = ref(to)?.path[0];
@@ -352,21 +405,10 @@ export function rowsOf(p: Proposal): CardRow[] {
       const custom = rec(f.custom);
       for (const [k, v] of Object.entries(custom))
         push('custom', { t: 'text', v: `${k}: ${v === null ? '' : String(v)}` });
+      // #484: its real size, outside and inside.
+      push('realSize', realSize(f.size, f.inside));
       // #373: gear in a rack, its height and where it is mounted.
-      if ('rack_units' in f) {
-        const n = f.rack_units;
-        push('rackUnits', typeof n === 'number' ? { t: 'text', v: `${n}U` } : { t: 'text', v: '' });
-      }
-      if ('rack_at' in f) {
-        const at = rec(f.rack_at);
-        push('rack', {
-          t: 'rack',
-          at:
-            typeof at.u === 'number' && (at.face === 'front' || at.face === 'rear')
-              ? { u: at.u, face: at.face, full: at.full !== false }
-              : null,
-        });
-      }
+      pushRack(f);
       // #348: its purchase, each part it changes (null clears one).
       if ('purchase' in f) {
         const buy = rec(f.purchase);
@@ -403,6 +445,24 @@ export function rowsOf(p: Proposal): CardRow[] {
       if ('child_order' in f) push('order', order(f.child_order), order(b.child_order));
       for (const [k, v] of Object.entries(rec(f.custom)))
         push('custom', { t: 'text', v: `${k}: ${v === null ? '' : String(v)}` });
+      push('realSize', realSize(f.outside, f.inside));
+      // #484: a rack set up or changed, each part it sets as it was (nothing: not a rack yet).
+      if ('rack' in f) {
+        const r = rec(f.rack);
+        const was = b.rack === null || b.rack === undefined ? null : rec(b.rack);
+        const units = (v: unknown): Val | undefined =>
+          typeof v === 'number' ? { t: 'text', v: `${v}U` } : undefined;
+        const numbering = (v: unknown): Val | undefined =>
+          v === 'bottom' || v === 'top' ? { t: 'numbering', v } : undefined;
+        const width = (v: unknown): Val | undefined =>
+          v === 19 || v === 10 ? { t: 'rackWidth', v } : undefined;
+        const mount = (v: unknown): Val | undefined =>
+          v === 'floor' || v === 'wall' ? { t: 'mount', v } : undefined;
+        push('rackUnits', units(r.units), units(was?.units));
+        push('numbering', numbering(r.numbering), numbering(was?.numbering));
+        push('rackWidth', width(r.width), width(was?.width));
+        push('mount', mount(r.mount), mount(was?.mount));
+      }
       if (a.move === 'up' || a.move === 'down') push('step', { t: 'step', v: a.move });
       if (a.turn === 'right' || a.turn === 'left')
         push('turn', { t: 'turn', v: a.turn, renumber: a.renumber === true });

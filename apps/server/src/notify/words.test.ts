@@ -8,6 +8,7 @@ import {
   REMINDER_COUNT,
   REMINDER_WORDS,
   type ReminderFacts,
+  reminderWords,
   shortTitle,
 } from './words.js';
 
@@ -27,6 +28,7 @@ const NAMES: Record<MailLocale, { thing: string; path: string; location: string 
   it: { thing: 'Trapano', path: 'Garage › Scaffale', location: 'Casa' },
   uk: { thing: 'Дриль', path: 'Гараж › Полиця', location: 'Дім' },
   vi: { thing: 'Máy khoan', path: 'Nhà xe › Kệ', location: 'Nhà' },
+  zh: { thing: '电钻', path: '车库 › 置物架', location: '家' },
 };
 
 function facts(locale: MailLocale, f: Partial<ReminderFacts>): ReminderFacts {
@@ -152,6 +154,32 @@ describe('reminder wording', () => {
     }
   });
 
+  it('writes dates and readings for the person’s region, the words in their language (#500)', () => {
+    const odo = facts('en', {
+      sourceType: 'schedule',
+      dueOn: null,
+      dueValue: '60000',
+      unit: 'km',
+      title: 'Oil change',
+    });
+    const loan = facts('en', { sourceType: 'loan', kind: 'overdue' });
+    // No region, or the language's usual one: as before.
+    expect(reminderWords('en', null)).toBe(REMINDER_WORDS.en);
+    expect(reminderWords('en', 'US')).toBe(REMINDER_WORDS.en);
+    // English in Germany: the day before the month, German grouping, English words.
+    const de = reminderWords('en', 'DE');
+    expect(de.headline(loan)).toBe('Drill was due back on 17 October 2026');
+    expect(de.headline(odo)).toBe('Oil change for Drill is due at 60.000 km');
+    const stale = facts('en', {
+      sourceType: 'reading_stale',
+      title: null,
+      meter: { kind: 'distance', label: null, readOn: '2026-09-17' },
+    });
+    expect(de.headline(stale)).toBe('The odometer on Drill was last read on 17 September 2026');
+    // Arabic keeps Western digits in any region, as all Kept mail does.
+    expect(reminderWords('ar', 'MA').headline(facts('ar', { kind: 'overdue' }))).toMatch(/17/);
+  });
+
   it('counts in each language, Arabic and Ukrainian with their plural forms', () => {
     expect(REMINDER_COUNT.en(1)).toBe('1 reminder');
     expect(REMINDER_COUNT.en(3)).toBe('3 reminders');
@@ -162,6 +190,8 @@ describe('reminder wording', () => {
     expect(REMINDER_COUNT.de(2)).toBe('2 Erinnerungen');
     expect(REMINDER_COUNT.vi(1)).toBe('1 lời nhắc');
     expect(REMINDER_COUNT.vi(5)).toBe('5 lời nhắc');
+    expect(REMINDER_COUNT.zh(1)).toBe('1 条提醒');
+    expect(REMINDER_COUNT.zh(5)).toBe('5 条提醒');
     expect(REMINDER_COUNT.es(1)).toBe('1 recordatorio');
     expect(REMINDER_COUNT.es(2)).toBe('2 recordatorios');
     // Ukrainian: 1 and 21 take one form, 2 to 4 another that reads the same, 5 and 11 the third.

@@ -10,9 +10,14 @@ tracks: **Details**, **Paperwork and warranties**, **Value**, **Meters**, **Loan
 - **Edit** opens the fields in place. If someone else changed the same field since you opened it,
   Kept shows both values and asks: **Keep mine**, **Keep theirs** or **Edit**. Fields only one of
   you changed merge without asking.
+- Two arrows beside the link back to its place step to the previous and the next thing in the
+  same place or box, A to Z, the order its list shows; "2 of 12" between them says where you
+  are. On a keyboard, `[` and `]` do the same. While editing, **Save and next** saves and opens
+  the next thing's fields, for going through a batch one after another.
 - **Brand**: pick one of the account's brands, or type a new name and choose **Add “…”**. Anyone
   who edits things can add one; owners and admins rename and merge them under **Settings → Account
   → Brands**.
+  On the brand's page, owners and admins **Add a logo**; it shows wherever the brand does.
 - **Type**: Kept's built-in types and the account's own; change it in **Edit**, or tap the type
   at the top of the page (**No type** until it has one). A thing with no type just takes one. From
   one type to another, Kept lists the values that will be archived before you save: they stay
@@ -56,8 +61,25 @@ tracks: **Details**, **Paperwork and warranties**, **Value**, **Meters**, **Loan
 - **Trash** keeps trashed things for 30 days; members and above restore, admins delete for good.
 - **Passwords and codes** (the Complete preset) are secret fields: hidden until someone allowed
   to reveals one, which is logged.
+- **Links** tie a thing to another of the same location: an accessory, a spare part or a
+  consumable for it, bundled with it, replacing it, or related. Adding or removing one can be
+  undone for 7 days. A [connected app or a personal token](/users/mcp-clients/) adds and removes
+  them too: the tools `link_things` and `unlink_things`, or `POST /api/v1/things/{id}/links` and
+  `DELETE /api/v1/thing-links/{linkId}`. Paperless links are made in the app only.
 
 Viewers see the same page with no actions except **Copy link**.
+
+## Size
+
+**Details → Size** holds its outside as it stands, width × depth × height, and for something that
+holds things its inside too, in your units (**Settings → Me → Display → Units**). Members and up
+use **Add a size** or **Change**; give all three sides, or none, and **Undo** puts it back.
+
+- **Moving it** somewhere with an inside, the move sheet says whether it fits, turned a quarter if
+  need be, or how much it is too big on each side ("Too wide by 4 cm"). It never stops the move.
+  See [Sizes: does it fit here?](/users/locations/#sizes-does-it-fit-here).
+- **In a rack**, **In the rack** says when gear is too wide or too deep for it.
+- **On the map** it is drawn at its size.
 
 ## Related
 

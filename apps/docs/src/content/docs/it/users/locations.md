@@ -15,12 +15,15 @@ Tutto sta in un albero: un **luogo** (Home, Garage, un deposito) contiene **stan
 - **Trasforma posti in scatole…** nel **Gestisci** di un posto elenca i posti al suo interno: segnane alcuni, oppure **Seleziona tutto**, e diventano scatole in un solo passaggio, ciascuna che conserva il suo ID, etichetta e contenuto. Un posto che contiene posti non si può segnare: una scatola contiene solo oggetti. L'**Annulla** della notifica li riporta tutti posti, come erano; resta nella cronologia per 7 giorni.
 - L'assistente e le app AI possono fare lo stesso: rinominare un posto, cambiarne il tipo, spostarlo, impostare i suoi campi e l'ordine dei posti al suo interno, e trasformare posti in scatole (`update_place` e `turn_into_boxes`, [client MCP](/it/users/mcp-clients/)). L'assistente mostra una scheda per confermare prima; Annulla funziona come nell'app.
 - L'albero dei posti (accanto alla pagina su computer, **Tutti i posti** su un telefono) mostra le scatole sotto il loro posto con quanti oggetti ci sono in ciascuna, fino a 50 per posto, poi **+N scatole**. La freccia accanto a un posto comprime ciò che sta sotto; **Comprimi tutto** e **Espandi tutto** lo fanno per ogni posto in una volta. Kept ricorda le tue compressioni per il tuo account, su ogni dispositivo. I posti sopra la pagina in cui sei restano aperti, anche dopo **Comprimi tutto**.
-- **La sua larghezza** (su computer, da 1280 px di larghezza): trascina la linea lungo il bordo dell'albero, o focalizzala e usa i tasti freccia, Home e End. **Comprimi posti**, il pulsante in cima all'albero, lo comprime per lasciare tutto lo spazio alla pagina; **Espandi posti** lo riporta. Questo dispositivo ricorda entrambi.
+- **Dove sta:** accanto alla pagina da 1280 px di larghezza, dentro la pagina (**Tutti i posti**) in una finestra più stretta. **Impostazioni → Profilo → Aspetto → Albero dei posti → Sempre accanto** lo tiene accanto alla pagina anche in una finestra più stretta: da 768 px con la barra laterale compressa, da 1024 px con la barra aperta. Un telefono lo mostra sempre dentro la pagina: accanto, la pagina sarebbe troppo stretta da leggere. Questo dispositivo ricorda la scelta.
+- **La sua larghezza** (ovunque sia accanto alla pagina): trascina la linea lungo il bordo dell'albero, o focalizzala e usa i tasti freccia, Home e End. **Comprimi posti**, il pulsante in cima all'albero, lo comprime per lasciare tutto lo spazio alla pagina; **Espandi posti** lo riporta. Questo dispositivo ricorda entrambi.
+- **Tiene il suo posto:** apri un posto o una scatola dall'albero, e nella pagina successiva l'albero è scorso dov'era, così passi le scatole di una stanza una dopo l'altra. Arrivando dalla ricerca, da un link o da un'etichetta scansionata, scorre fino a mostrare la riga della pagina stessa. Con la tastiera il focus resta su quella riga. **Torna su**, dopo l'ultima riga di un albero lungo, risale al luogo.
 - Su un luogo, **Sistemali** passa in rassegna Senza posto un oggetto alla volta con un selettore di posto.
 - Una scatola aperta dalla sua etichetta mostra una griglia di foto di ciò che contiene.
 - **Layout:** la pagina di un luogo passa da **Elenco**, **Griglia**, **Grafo**, **Tabella** e **Mappa**, ciascuna con la sua icona. **Grafo** disegna il luogo come un grafo dei suoi piani, stanze, scatole e oggetti, in 2D o 3D ([Il grafo](/it/users/graph/)). **Tabella** mostra i suoi oggetti come un foglio di calcolo, su uno schermo largo almeno 1024 px ([La vista foglio di calcolo](/it/users/spreadsheet/)), quindi un telefono mostra Elenco, Griglia, Grafo, Mappa. **Mappa** mostra il luogo in 3D, piano per piano, con le sue stanze, scaffali e scatole ([La mappa del luogo](/it/users/location-map/)). Il menu **Aspetto** dell'elenco offre la stessa scelta. La pagina di un posto (non Senza posto) ha l'interruttore anche lei, senza Tabella. Kept ricorda il layout per ogni luogo e ogni posto su quel dispositivo.
 - **Griglia** mostra i posti e gli oggetti di un luogo o stanza come riquadri, sotto le stesse intestazioni **Posti** e **Oggetti** di Elenco; ogni intestazione si comprime. **Aspetto → Dimensioni** sceglie riquadri **Piccolo**, **Medio** o **Grande** (3, 2 o 1 per fila su un telefono), e Kept ricorda la tua dimensione su quel dispositivo.
 - Su computer o tablet, la barra laterale segna il luogo in cui ti trovi: nella sua pagina, e nelle sue stanze, oggetti, scatole e impostazioni.
+- **Una foto di copertina:** una stanza, un angolo, un mobile o uno scomparto ha una foto di copertina, come un oggetto. Nella pagina del posto, **Aggiungi una foto di copertina** ne scatta una con **Scatta una foto** o **Scegli una foto**, o sceglie una delle foto del posto; **Cambia la copertina** lo rifà. La copertina appare in cima alla pagina del posto, sulla sua riga e sul suo riquadro in Elenco e Griglia, nella ricerca, sulla scheda della mappa e quando se ne scansiona l'etichetta; senza, appare l'icona del suo tipo. **Modifica le foto** imposta l'ordine e la copertina ([Foto](/it/users/photos-paperwork/)). Possono farlo proprietari, amministratori e membri; i visualizzatori la vedono. Le [foto delle stanze](/it/users/room-photos/) possono tenere una foto come copertina della stanza.
 
 ![Un luogo in Griglia con riquadri Piccoli: l'intestazione Posti, 9 sopra le stanze, poi l'intestazione Oggetti, 20+ sopra gli oggetti, sei riquadri a fila, ciascuno con solo il nome](../../../../assets/screens/grid-desktop-light.webp)
 
@@ -34,7 +37,7 @@ Uno scaffale a cubi, una libreria o una cassettiera è un posto, e ogni cubo, ri
 
 - **Aggiungi qui → Stanza o punto → Mobile con vani…** crea il mobile e tutti i suoi vani in un solo passo. Scegli un modello: scaffale a cubi 1 × 4, 2 × 2, 2 × 4, 4 × 4 o 2 × 8, libreria (6 ripiani), cassettiera (9) o scaffalatura (4). Cambia il numero di ripiani o cassetti prima di aggiungerlo. Il tipo del mobile è **Mobili**; i suoi vani sono **Vano**, **Ripiano** o **Cassetto**.
 - **Come sta:** uno scaffale a cubi non quadrato può stare **In piedi** o giacere **Sdraiato**. Un 2 × 4 in piedi è 4 file di 2; sdraiato, 2 file di 4. I vani sono costruiti come sta.
-- **Conteggio:** dall'alto a sinistra, riga dopo riga, come lo vedi davanti a te. Un 4 × 4 è Vano 1 fino a Vano 16; un 2 × 4 sdraiato ha da 1 a 4 sulla prima riga e da 5 a 8 sotto. Il foglio mostra i numeri prima di aggiungerlo. **Nomi dei vani** usano `{n}` per il numero, `{row}` e `{col}` per dove si trova.
+- **Conteggio:** dall'alto a sinistra, riga dopo riga, come lo vedi davanti a te. Un 4 × 4 è Vano 1 fino a Vano 16; un 2 × 4 sdraiato ha da 1 a 4 sulla prima riga e da 5 a 8 sotto. Il foglio mostra i numeri prima di aggiungerlo. **Nomi dei vani** usano `{n}` per il numero, `{row}` e `{col}` per dove si trova. `{parent}` è il codice proprio del mobile e `{parent_name}` il suo nome: `{parent}-F{row:02}{col:02}` chiama i vani `KX06-F0101` e così via.
 - **Codici:** **Il suo codice** dà al mobile un codice (`KX01`), e **Codici dei vani** un modello per i vani, ad esempio `{parent}-F{col:02}{row:02}`: `{parent}` è il codice del mobile, `{col:02}` la colonna con due cifre. Un 4 × 4 ottiene quindi `KX01-F0101` fino a `KX01-F0404`. Ogni codice viene controllato rispetto alla regola di formato del luogo (**Impostazioni → il luogo → Generali → I tuoi codici personali**) e rispetto ai codici già presenti; se uno non va bene, non viene creato nulla e Kept segnala il codice. Scansionare o cercare un codice trova il suo vano.
 - **Annulla:** l'**Annulla** della notifica mette il mobile e i suoi vani nel Cestino e libera i loro codici, a patto che non ci sia stato messo nulla dentro o modificato da allora.
 - **Etichette:** sul nuovo mobile, **Etichetta tutto qui** stampa un'etichetta per esso e per ogni vano, in ordine di conteggio.
@@ -60,7 +63,8 @@ Un inserto a cubi o un ripiano rimosso rende un unico vano da due o più vani.
 - Per dividere un vano unito, toccalo e **Dividi**. Ogni cella torna con il suo codice e la sua etichetta; gli oggetti restano in quello in alto a sinistra.
 - **Annulla** inverte entrambe le operazioni.
 - **I tuoi modelli:** **Impostazioni → Account → Modelli → Mobili** ha i modelli di posto dell'account: cubi in orizzontale e in verticale (in piedi), ripiani o cassetti, i tipi, i nomi e il modello di codice, condivisi con i luoghi che scegli. Proprietari e amministratori li creano; chiunque possa aggiungere posti li usa.
-- Le app AI possono fare lo stesso: `create_place` prende un `template`, e `update_place` un `turn` ([client MCP](/it/users/mcp-clients/#gli-strumenti)). Unire e dividere restano nell'app.
+- **Immagine, link e misure di un modello:** un modello può avere un'immagine (una foto del prodotto o un disegno), un link al prodotto e le sue misure esterne in centimetri. I mobili creati dal modello mostrano l'immagine, segnata **Dal modello**, finché non hanno una foto propria. **Copia** su un modello apre il modulo con i suoi valori e la sua immagine, con il nome «… (copia)»; un modello nuovo può **Partire da** uno integrato o da uno dei tuoi.
+- Le app AI possono fare lo stesso: `create_place` prende un `template`, e `update_place` un `turn` ([client MCP](/it/users/mcp-clients/#gli-strumenti)). Unire e dividere restano nell'app. `list_place_templates` elenca i modelli integrati e i tuoi, `create_place_template` ne crea uno o ne copia uno con `from`, e `update_place_template` ne cambia uno; `create_place` accetta anche un modello per nome.
 
 ### Armadi rack
 
@@ -73,7 +77,81 @@ Un armadio rack da 19 o da 10 pollici è un mobile misurato in unità rack (U). 
 - **Altezza 0** è un apparato accanto ai montanti, come una ciabatta: non occupa unità ed è elencato sotto **Accanto ai montanti (0U)**.
 - **La pagina dell'oggetto** mostra **Nell'armadio rack**: l'armadio, le unità e la profondità, con **Cambia**. **Toglilo dalla sua unità** libera l'unità e lascia l'oggetto nell'armadio.
 - **Togliere un apparato** dall'armadio libera la sua unità; se torna, è di nuovo **Non ancora posizionato**. **Annulla** rimette una posizione, a meno che qualcuno abbia preso quell'unità nel frattempo.
-- Le **app AI** possono fare lo stesso: `create_place` prende un modello di armadio con `units` e `numbering`, e `update_thing` prende `rack_units` e `rack_at`.
+- **I tuoi modelli di armadio rack:** nei modelli di mobili delle impostazioni dell’account
+  scegli **Armadio rack** in **Vani**, poi **Unità**, **Numerate da**, **Larghezza dell’armadio
+  rack** (19 o 10 pollici) e **Montaggio**. Un armadio rack non ha vani, quindi niente nomi o
+  codici per loro. Compare con gli armadi predefiniti quando aggiungi un mobile e crea
+  quell’armadio; **Parti da** prende uno predefinito e **Copia** copia il tuo.
+- **Sposta gli apparati** nella sua pagina: trascina un apparato su unità libere (col mouse),
+  oppure premi **Sposta**, poi le frecce su e giù, ogni passo letto ad alta voce («U9, profondità
+  piena»), e Invio per posarlo o Esc per rimetterlo (se il focus esce, torna anche così). Nulla si
+  salva finché non è posato; **Annulla** lo rimette.
+- **Metti qualcosa qui** su unità libere: cerca una cosa di questo luogo per nome o codice, oppure
+  scrivi un nome in **Oppure aggiungi una cosa nuova**, poi di’ dove va nella finestra che si apre
+  su quelle unità. Una cosa che sta altrove entra nell’armadio rack al salvataggio; se intanto la
+  sua unità è stata presa, torna dov’era.
+- **Modifica l’armadio rack** cambia **Unità** e **Numerate da**. Gli apparati restano dove sono;
+  cambiano solo i numeri delle loro unità. Meno unità sono rifiutate finché un apparato sta sopra
+  la nuova cima («Switch è sopra U10: abbassalo prima.»).
+- **Imposta come armadio rack:** un luogo disegnato sulla mappa come armadio per server o a muro
+  mostra **Imposta come armadio rack** nella sua pagina, con le unità della sua forma. Ciò che
+  contiene resta, **Non ancora posizionato**. **Annulla** lo disfa finché non vi si posiziona un
+  apparato.
+- **Indirizzi delle unità:** un armadio rack con un codice suo ha un indirizzo per ogni unità, il
+  codice e poi l’unità: `RACK1-U12`. Scansionalo o cercalo per aprire l’apparato in quell’unità, o
+  l’armadio a quell’unità se è libera; lo stesso codice in due luoghi chiede quale. Un vero
+  codice, numero di serie o codice a barre con quel testo vince sempre. Gli indirizzi richiedono
+  una connessione.
+- **Offline**, la pagina di un armadio rack si legge dalla copia del telefono; spostare gli
+  apparati aspetta una connessione.
+- Le **app AI** possono fare lo stesso: `create_place` prende un modello di armadio con `units` e
+  `numbering`; `update_place` prende `rack` (`units`, `numbering`, `width` 19 o 10, `mount` floor
+  o wall) per impostare un luogo come armadio rack o modificarne uno; `update_thing` prende
+  `rack_units` e `rack_at`; e `search_things` trova l’apparato a un indirizzo.
+
+## La sua icona
+
+Ogni luogo può avere una sua icona, così Casa, Garage e un box si distinguono.
+
+- **Sceglierla:** **Impostazioni del luogo → Generali → Icona**, per proprietari e amministratori.
+  **Cambia icona** apre il selettore di icone dei tipi: prima case, edifici e altri luoghi, e la sua
+  ricerca trova qualsiasi altra icona. Sceglierne una la salva.
+- **Dove compare:** il menu, la Home, Altro, i luoghi nelle impostazioni (anche quelli eliminati),
+  la ricerca, la pagina del luogo e il centro del suo grafo.
+- **Nessuna scelta:** compare l’icona del tipo, come prima. **Usa l’icona del tipo** ci torna.
+- Chi può aprire il luogo ne vede l’icona. La cronologia dice chi l’ha cambiata e quando.
+  Un’esportazione del luogo la porta con sé, e importarla la riporta.
+
+## Misure: ci sta qui?
+
+Un posto può avere delle misure, e anche un oggetto ([Oggetti](/it/users/things/)), così Kept ti
+dice se una cosa ci sta prima di spostarla.
+
+- **L’interno di un posto:** nella sua pagina, **Dimensioni → Aggiungi le misure**: larghezza,
+  profondità e altezza interne, nelle tue unità (**Impostazioni → Profilo → Aspetto → Unità**).
+  Un armadio, un cassetto, un ripiano. Tutte e tre, o nessuna.
+- **Un mobile** prende anche le misure **Esterno**, e ogni scomparto ne ricava l’interno: la
+  larghezza divisa tra le colonne e l’altezza tra le file, meno i pannelli come li disegna la mappa
+  (cornice e divisori di uno scaffale a cubi; pannelli da 18 mm, zoccolo e schienale di una libreria
+  o di una cassettiera; i montanti e i ripiani di uno scaffale aperto, al massimo 40 cm sopra quello in alto). La pagina di uno scomparto dice **Dalle misure di** il suo mobile. Dai a
+  uno scomparto il suo interno se il suo ripiano è altrove; il suo vale di più. Uno scaffale a cubi
+  senza misure prende i cubi da 33 cm che la mappa disegna per lui.
+- **Spostando un oggetto** con misure in un posto con un interno, una scatola compresa, la
+  finestra di spostamento dice **Ci sta**, **Ci sta girato** (un quarto di giro sul pavimento:
+  larghezza e profondità scambiate), oppure cosa è troppo grande e di quanto, nel verso più vicino:
+  **Troppo largo di 4 cm e troppo alto di 2 cm**. Kept non lo mette mai di lato e non blocca mai lo
+  spostamento: una scatola morbida si schiaccia, un coperchio si toglie. Se manca una misura, non
+  dice niente.
+- **Le stanze** qui non hanno misure: la misura di una stanza è il suo rettangolo sulla
+  [mappa](/it/users/location-map/).
+- **Armadi rack:** un apparato con misure viene confrontato con larghezza e profondità del rack
+  (l’altezza sono le sue unità). L’apertura di un rack da 19 pollici è 450 mm, a meno che tu non
+  gli dia un interno; la profondità conta quando la indichi. La pagina del rack, **Posizionalo** e
+  la pagina dell’oggetto dicono **Troppo profondo di 5 cm**; la posizione viene salvata comunque,
+  perché un apparato profondo può sporgere dietro.
+- **App di IA:** `add_thing` e `update_thing` accettano `size` (le misure esterne) e `inside`,
+  e `update_place` accetta `inside` e `outside`, ciascuno `[larghezza, profondità, altezza]` in
+  millimetri, null per cancellarne uno; `get_thing` li restituisce ([Client MCP](/it/users/mcp-clients/)).
 
 ## La sua posizione
 

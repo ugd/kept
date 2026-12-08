@@ -46,6 +46,8 @@ const HIDDEN = new Set([
   'deleted_at',
   'digits',
   'locale',
+  // #500: the region dates and numbers are written for, a setting like the language.
+  'region',
   'include',
   'filters',
   'scope',
@@ -58,6 +60,8 @@ const HIDDEN = new Set([
   'unit_change',
   'token_hash',
   'unprinted',
+  // #507: the Homebox codes a removal took away, kept for its Undo; the sentence says it.
+  'homebox_codes',
 ]);
 
 /** Entities whose sentence says it all. */

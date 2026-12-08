@@ -295,6 +295,28 @@ describe('update_place rows (#313)', () => {
     const [odd] = change({ move: 'sideways', fields: { child_order: 'newest' } }, {});
     expect(odd?.fields).toEqual([]);
   });
+
+  it('shows a rack changed, each part as it was and as it will be (#484)', () => {
+    const [row] = change(
+      { fields: { rack: { units: 24, numbering: 'top', width: 10, mount: 'wall' } } },
+      { rack: { units: 12, numbering: 'bottom', width: 19, mount: 'floor' } },
+    );
+    expect(row?.fields).toEqual([
+      { key: 'rackUnits', before: { t: 'text', v: '12U' }, after: { t: 'text', v: '24U' } },
+      {
+        key: 'numbering',
+        before: { t: 'numbering', v: 'bottom' },
+        after: { t: 'numbering', v: 'top' },
+      },
+      { key: 'rackWidth', before: { t: 'rackWidth', v: 19 }, after: { t: 'rackWidth', v: 10 } },
+      { key: 'mount', before: { t: 'mount', v: 'floor' }, after: { t: 'mount', v: 'wall' } },
+    ]);
+  });
+
+  it('shows a place set up as a rack with nothing before (#484)', () => {
+    const [row] = change({ fields: { rack: { units: 6 } } }, { rack: null });
+    expect(row?.fields).toEqual([{ key: 'rackUnits', after: { t: 'text', v: '6U' } }]);
+  });
 });
 
 describe('turn_into_boxes rows (#313)', () => {
@@ -370,6 +392,72 @@ describe('update_thing rows', () => {
       ['rack', { t: 'rack', at: { u: 11, face: 'rear', full: false } }],
     ]);
     expect(rows({ rack_at: null })).toEqual([['rack', { t: 'rack', at: null }]]);
+  });
+
+  it('shows the unit gear moves into, as update_thing shows it (#547)', () => {
+    const RACK = '0192f0c3-7c55-7000-8000-000000000009';
+    const rows = (extra: Record<string, unknown>) =>
+      rowsOf({
+        ...proposal(
+          { thing_id: CAR, to_place_id: RACK, ...extra },
+          {
+            [CAR]: { kind: 'thing', name: 'Switch', path: [] },
+            [RACK]: { kind: 'place', name: 'Rack 1', path: ['Home', 'Office'] },
+          },
+        ),
+        tool: 'move_thing',
+      })[0]?.fields.map((f) => f.key);
+    expect(rows({ rack_units: 2, rack_at: { u: 5, face: 'front', full: true } })).toEqual([
+      'to',
+      'rackUnits',
+      'rack',
+    ]);
+    const [row] = rowsOf({
+      ...proposal(
+        { thing_id: CAR, to_place_id: RACK, rack_units: 2, rack_at: { u: 5, face: 'front' } },
+        {
+          [CAR]: { kind: 'thing', name: 'Switch', path: [] },
+          [RACK]: { kind: 'place', name: 'Rack 1', path: ['Home', 'Office'] },
+        },
+      ),
+      tool: 'move_thing',
+    });
+    expect(row?.fields.find((f) => f.key === 'rack')?.after).toEqual({
+      t: 'rack',
+      at: { u: 5, face: 'front', full: true },
+    });
+    expect(row?.fields.find((f) => f.key === 'rackUnits')?.after).toEqual({ t: 'text', v: '2U' });
+    // Without a position, the card is as before.
+    expect(rows({})).toEqual(['to']);
+  });
+
+  it('shows a real size in millimetres, and none when cleared (#484)', () => {
+    const rows = (fields: Record<string, unknown>) =>
+      rowsOf({
+        ...proposal(
+          { thing_id: CAR, fields },
+          { [CAR]: { kind: 'thing', name: 'Storage box', path: [] } },
+        ),
+        tool: 'update_thing',
+      })[0]?.fields.map((f) => [f.key, f.after]);
+    expect(rows({ size: [330, 380, 300], inside: [310, 360, 280] })).toEqual([
+      [
+        'realSize',
+        {
+          t: 'realSize',
+          outside: { w: 330, d: 380, h: 300 },
+          inside: { w: 310, d: 360, h: 280 },
+        },
+      ],
+    ]);
+    // A cleared box is told from one not sent: only what changes shows.
+    expect(rows({ size: null, inside: null })).toEqual([
+      ['realSize', { t: 'realSize', outside: null, inside: null }],
+    ]);
+    expect(rows({ inside: null })).toEqual([['realSize', { t: 'realSize', inside: null }]]);
+    expect(rows({ size: [330, 380, 300] })).toEqual([
+      ['realSize', { t: 'realSize', outside: { w: 330, d: 380, h: 300 } }],
+    ]);
   });
 });
 

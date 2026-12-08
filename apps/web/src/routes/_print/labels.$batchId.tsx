@@ -15,8 +15,12 @@
  * Reprinting a batch prints the same codes (D45). `?stock=` and `?start=` print it on another
  * stock or from another cell without changing the batch.
  * A location with a print server opens its raster first. `?mode=browser` opens the browser sheet.
+ *
+ * #389: the stock may be one of the account's own sheet templates; one deleted since prints on
+ * the default sheet, and the page says so. A printer profile, chosen here and remembered on this
+ * browser, moves and scales the print by its calibration; it is never stored on the batch.
  */
-import { isSheet, LABEL_STOCKS, type LabelStock, labelStock } from '@kept/shared';
+import { isCustomStockKey, isSheet, LABEL_STOCKS, type LabelStock, labelStock } from '@kept/shared';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
@@ -29,17 +33,29 @@ import { useLabelMeasure } from '@/components/labels/fit';
 import { perPage } from '@/components/labels/layout';
 import { labelPngs, shareOrDownload } from '@/components/labels/png';
 import { NotConfirmedBar, PrintedOkDialog } from '@/components/labels/printed-ok';
-import { useQrEncoder } from '@/components/labels/qr';
+import { useQrContent, useQrEncoder } from '@/components/labels/qr';
 import { ServerPrint, usePrintServer } from '@/components/labels/server-print';
 import { LabelSheets } from '@/components/labels/sheet';
-import { useStockText } from '@/components/labels/stock-picker';
+import { DEFAULT_STOCK, useStockText } from '@/components/labels/stock-picker';
+import {
+  calibrationOf,
+  rememberedPrinter,
+  rememberPrinter,
+  useLabelStocks,
+  useLocationAccountState,
+  usePrinterProfiles,
+} from '@/components/labels/stocks';
 import { ErrorState, LoadingRows, Notice, useErrorText } from '@/components/page';
 import { Button } from '@/components/ui/button';
+import { Select, SelectItem } from '@/components/ui/select';
 import { toast } from '@/components/ui/toast';
 import { canShareType } from '@/lib/files';
 import { useFormat } from '@/lib/format';
 
 type PrintSearch = { print?: 1 | 'server'; mode?: 'browser'; stock?: string; start?: number };
+
+/** The printer picker's "no correction". */
+const NO_PRINTER = 'none';
 
 export const Route = createFileRoute('/_print/labels/$batchId')({
   validateSearch: (s: Record<string, unknown>): PrintSearch => {
@@ -47,7 +63,10 @@ export const Route = createFileRoute('/_print/labels/$batchId')({
     if (s.print === 1 || s.print === '1') out.print = 1;
     if (s.print === 'server') out.print = 'server';
     if (s.mode === 'browser') out.mode = 'browser';
-    if (typeof s.stock === 'string' && LABEL_STOCKS.some((x) => x.key === s.stock))
+    if (
+      typeof s.stock === 'string' &&
+      (LABEL_STOCKS.some((x) => x.key === s.stock) || isCustomStockKey(s.stock))
+    )
       out.stock = s.stock;
     const start = Number(s.start);
     if (Number.isInteger(start) && start > 0) out.start = start;
@@ -63,6 +82,8 @@ function PrintLabelsPage() {
   const batch = useLabelBatch(batchId);
   const data = batch.data;
   const server = usePrintServer(data?.locationId);
+  const account = useLocationAccountState(data?.locationId);
+  const own = useLabelStocks(account.accountId);
   const openCopies = search.print === 'server' && !!server.data?.formats.length;
   useEffect(() => {
     if (!openCopies) return;
@@ -83,21 +104,25 @@ function PrintLabelsPage() {
     );
 
   const stockKey = search.stock ?? data.stock;
-  const stock = labelStock(
-    LABEL_STOCKS.some(({ key }) => key === stockKey) ? stockKey : 'a4_24_70x37',
-  );
+  const resolved = own.resolve(stockKey);
+  const stock = resolved ?? labelStock(DEFAULT_STOCK);
   const formats = server.data?.formats ?? [];
   const browserRequested = search.mode === 'browser' || search.print === 1;
-  if (server.isPending) {
+  if (server.isPending || account.isPending || own.isPending) {
     return (
       <div className="mx-auto max-w-lg p-4">
         <LoadingRows rows={2} />
       </div>
     );
   }
-  if (!formats.length) {
-    return <BrowserPrint batch={data} stock={stock} updatedAt={batch.dataUpdatedAt} />;
-  }
+  const browser = {
+    batch: data,
+    stock,
+    updatedAt: batch.dataUpdatedAt,
+    accountId: account.accountId,
+    lost: !resolved,
+  };
+  if (!formats.length) return <BrowserPrint {...browser} />;
 
   return (
     <ServerPrint
@@ -117,12 +142,7 @@ function PrintLabelsPage() {
     >
       {(action, details) =>
         browserRequested ? (
-          <BrowserPrint
-            batch={data}
-            stock={stock}
-            updatedAt={batch.dataUpdatedAt}
-            serverAction={action}
-          />
+          <BrowserPrint {...browser} serverAction={action} />
         ) : (
           <>
             <PrintHeader
@@ -163,11 +183,15 @@ function BrowserPrint({
   batch: data,
   stock,
   updatedAt,
+  accountId,
+  lost,
   serverAction,
 }: {
   batch: LabelBatch;
   stock: LabelStock;
   updatedAt: number;
+  accountId: string | undefined;
+  lost: boolean;
   serverAction?: ReactNode;
 }) {
   const { t } = useLingui();
@@ -176,6 +200,7 @@ function BrowserPrint({
   const errorText = useErrorText();
   const stockText = useStockText();
   const encode = useQrEncoder();
+  const qr = useQrContent();
   const { measure, ready } = useLabelMeasure();
   const [asking, setAsking] = useState(false);
   const [printedHere, setPrintedHere] = useState(false);
@@ -183,6 +208,9 @@ function BrowserPrint({
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   const batchId = data.id;
+  const printers = usePrinterProfiles(accountId);
+  const [printerId, setPrinterId] = useState(rememberedPrinter);
+  const printer = printers.data?.items.find((p) => p.id === printerId) ?? null;
   const startCell = isSheet(stock)
     ? Math.min(search.start ?? (search.stock ? 1 : data.startCell), perPage(stock))
     : 1;
@@ -213,7 +241,7 @@ function BrowserPrint({
   // Where the share sheet takes PNGs, they're made ahead, so a press shares in its own turn.
   const [shareable] = useState(() => canShareType('kept-label.png', 'image/png'));
   const prepared = useQuery({
-    queryKey: ['labels', 'pngs', batchId, stock.key, updatedAt],
+    queryKey: ['labels', 'pngs', batchId, stock.key, qr, updatedAt],
     queryFn: () => labelPngs(stock, data.labels),
     enabled: shareable && data.labels.length > 0,
     staleTime: Number.POSITIVE_INFINITY,
@@ -276,6 +304,36 @@ function BrowserPrint({
         {printedHere && !asking && !data.printedConfirmedAt ? (
           <NotConfirmedBar batch={data} />
         ) : null}
+        {lost ? (
+          <Notice tone="warn">
+            <Trans>
+              The sheet this batch was made for was deleted. It prints on {stockTitle} instead.
+            </Trans>
+          </Notice>
+        ) : null}
+        {printers.data && printers.data.items.length > 0 ? (
+          <div className="grid gap-1 sm:max-w-sm">
+            <Select
+              label={t`Printer`}
+              items={[
+                { id: NO_PRINTER, title: t`No correction` },
+                ...printers.data.items.map((p) => ({ id: p.id, title: p.name })),
+              ]}
+              selectedKey={printer?.id ?? NO_PRINTER}
+              onSelectionChange={(key) => {
+                const id = key === NO_PRINTER ? null : String(key);
+                rememberPrinter(id);
+                setPrinterId(id);
+              }}
+            >
+              {(item) => (
+                <SelectItem id={item.id} textValue={item.title}>
+                  <bdi>{item.title}</bdi>
+                </SelectItem>
+              )}
+            </Select>
+          </div>
+        ) : null}
         <p className="m-0 text-small text-ink-2">
           {isSheet(stock) ? (
             <Trans>
@@ -293,6 +351,7 @@ function BrowserPrint({
         startCell={startCell}
         encode={encode}
         measure={measure}
+        calibration={calibrationOf(printer)}
       />
       <PrintedOkDialog
         batch={data}

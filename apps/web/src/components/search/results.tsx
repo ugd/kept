@@ -39,6 +39,7 @@ import { ListSurface } from '@/components/list-surface';
 import { EmptyState, List, Section } from '@/components/page';
 import { placeIcon, usePlaceName } from '@/components/places/labels';
 import { rowLink, Tile, TypeText } from '@/components/places/rows';
+import { TemplateMark } from '@/components/places/template-picture';
 import { StatusPill } from '@/components/status-pill';
 import { TagChips } from '@/components/tags/chip';
 import { TypeIcon } from '@/components/type-icon';
@@ -447,15 +448,32 @@ function PlaceResultRow({
   onOpen?: () => void;
 }) {
   return (
-    <Link to="/p/$id" params={{ id: place.id }} onClick={onOpen} className={rowLink}>
-      <Tile>
-        <TypeIcon icon={placeIcon({ ...place, isUnplaced: false })} />
+    <Link
+      to="/p/$id"
+      params={{ id: place.id }}
+      // #484: found by a unit's address: the rack opens at that unit.
+      search={place.unit ? { u: place.unit } : {}}
+      onClick={onOpen}
+      className={rowLink}
+    >
+      <Tile className="relative">
+        {place.thumbUrl ? (
+          <img src={place.thumbUrl} alt="" className="size-full object-cover" />
+        ) : (
+          <TypeIcon icon={placeIcon({ ...place, isUnplaced: false })} />
+        )}
+        {place.thumbUrl && place.thumbFromTemplate ? <TemplateMark /> : null}
       </Tile>
       <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="font-semibold text-[15px] leading-snug [overflow-wrap:anywhere]">
           <bdi>
             <Marked text={place.name} forms={forms} />
           </bdi>
+          {place.unit ? (
+            <span dir="ltr" className="ms-2 font-normal text-ink-2 tabular-nums">
+              U{place.unit}
+            </span>
+          ) : null}
         </span>
         <span className="text-small text-ink-2">
           <FullPath location={locationName} steps={place.path} />

@@ -159,6 +159,8 @@ export function useFieldLabel() {
     is_full: t`Full tank`,
     missed_before: t`Missed a fill-up before it`,
     names: t`Schedules`,
+    // #484: a thing's or place's real size.
+    size: t`Size`,
   };
   // A valuation's `value` is money, not a meter's reading.
   const byEntity: Record<string, Record<string, string>> = { valuation: { value: t`Value` } };
@@ -215,9 +217,18 @@ export function useSummary() {
     const condition = p.condition ? words('condition', p.condition).toLocaleLowerCase() : '';
     // #374: it came back damaged.
     const damaged = p.damaged === '1';
-    return sentences({ name, service, count, expected, person, direction, condition, damaged })[
-      key
-    ]();
+    const code = p.code ? isolate(p.code) : '';
+    return sentences({
+      name,
+      service,
+      count,
+      expected,
+      person,
+      direction,
+      condition,
+      damaged,
+      code,
+    })[key]();
   };
 
   /** Every key's sentence, built lazily: only the one asked for is translated. */
@@ -230,6 +241,7 @@ export function useSummary() {
     direction,
     condition,
     damaged,
+    code,
   }: Vars): Record<Exclude<SummaryKey, 'event' | 'thing.lifecycle'>, () => string> {
     return {
       'thing.create': () => t`Added ${name}`,
@@ -240,6 +252,7 @@ export function useSummary() {
       'thing.move': () => t`Moved ${name}`,
       'place.move': () => t`Moved ${name}`,
       'place.reorder': () => t`Put the places in ${name} in a new order`,
+      'place.photo_order': () => t`Put the photos of ${name} in a new order`,
       'thing.move.in': () => t`Moved in from another location`,
       'thing.move.out': () => t`Moved ${name} to another location`,
       'thing.trash': () => t`Trashed ${name}`,
@@ -250,6 +263,7 @@ export function useSummary() {
       'place.delete': () => t`Deleted ${name} for good`,
       'thing.seen': () => t`Saw ${name}`,
       'thing.not_here': () => t`Marked ${name} as not here`,
+      'thing.photo_order': () => t`Put the photos of ${name} in a new order`,
       'thing.split': () => t`Split ${name}`,
       'thing.duplicate': () => t`Duplicated ${name}`,
       'thing.link': () => t`Linked ${name}`,
@@ -487,6 +501,8 @@ export function useSummary() {
         plural(count, { one: `Moved # thing to ${name}`, other: `Moved # things to ${name}` }),
       'label.claim': () => t`Gave ${name} a label`,
       'location.own_codes': () => t`Changed how ${name} numbers its codes`,
+      'location.homebox_codes': () => t`Removed the Homebox codes in ${name}`,
+      'location.homebox_codes.one': () => t`Removed the Homebox code ${code} from ${name}`,
       'location.transfer_ownership': () => t`Handed ${name} to a new owner`,
       'report.generate': () => t`Made an inventory report of ${name}`,
       'report.generate.insurance': () => t`Made an insurance report for ${name}`,
@@ -568,6 +584,12 @@ export function useSummary() {
       'labels.print_connection_saved': () => t`Print server settings saved`,
       'labels.print_connection_removed': () => t`Print server disconnected`,
       'label_batch.dismiss': () => t`Set aside a label sheet that was not printed`,
+      'label_template.create': () => t`Sheet template added`,
+      'label_template.update': () => t`Sheet template changed`,
+      'label_template.delete': () => t`Sheet template deleted`,
+      'printer_profile.create': () => t`Printer added`,
+      'printer_profile.update': () => t`Printer calibration changed`,
+      'printer_profile.delete': () => t`Printer deleted`,
       'purchase.capture': () => t`Captured a receipt`,
       'purchase.confirm': () => t`Confirmed a receipt`,
       'purchase.extract': () => t`Read a receipt`,
@@ -629,6 +651,8 @@ type Vars = {
   direction: string;
   condition: string;
   damaged: boolean;
+  /** #507: the Homebox code one thing's removal took away, as printed. */
+  code: string;
 };
 
 const KEYS: ReadonlySet<string> = new Set(SUMMARY_KEYS);

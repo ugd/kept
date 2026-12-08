@@ -45,10 +45,20 @@ lugares** ("sala o lugar" es la palabra de Kept para cualquier sitio), que conti
   junto a un lugar pliega lo que está debajo; **Contraer todo** y **Abrir todo** hacen cada lugar a la vez.
   Kept recuerda tus pliegues para tu cuenta, en cada dispositivo. Los lugares por encima de la página en la que
   estás se quedan abiertos, incluso después de **Contraer todo**.
-- **Su ancho** (en una computadora, desde 1280 px de ancho): arrastra la línea en el borde del árbol, o enfócala
+- **Dónde va:** al lado de la página desde 1280 px de ancho, dentro de ella (**Todos los lugares**)
+  en una ventana más estrecha. **Configuración → Yo → Visualización → Árbol de lugares → Siempre al
+  lado** lo mantiene al lado de la página también en una ventana más estrecha: desde 768 px con la
+  barra lateral contraída, desde 1024 px con ella abierta. Un teléfono siempre lo muestra dentro de
+  la página: a su lado, la página quedaría demasiado estrecha para leerla. Este dispositivo recuerda
+  la elección.
+- **Su ancho** (siempre que esté al lado de la página): arrastra la línea en el borde del árbol, o enfócala
   y usa las teclas de flecha, Inicio y Fin. **Contraer lugares**, el botón en la parte superior del árbol,
   lo pliega para dejar toda la página libre; **Expandir lugares** lo trae de vuelta. Este dispositivo recuerda
   ambos.
+- **Conserva su sitio:** abre un lugar o una caja desde el árbol, y en la página siguiente el árbol sigue
+  desplazado donde estaba, así recorres las cajas de una habitación una tras otra. Si llegas desde la búsqueda,
+  un enlace o una etiqueta escaneada, se desplaza para mostrar la fila de la propia página. Con el teclado, el
+  foco se queda en esa fila. **Volver arriba**, tras la última fila de un árbol largo, vuelve a la ubicación.
 - En una ubicación, **Ordénalos** recorre Sin ubicar un objeto a la vez con un seleccionador de lugares.
 - Una caja abierta desde su etiqueta muestra una cuadrícula de fotos de lo que hay dentro.
 - **Diseños:** la página de una ubicación cambia entre **Lista**, **Cuadrícula**, **Grafo**, **Tabla** y
@@ -64,6 +74,7 @@ lugares** ("sala o lugar" es la palabra de Kept para cualquier sitio), que conti
   dispositivo.
 - En una computadora o tableta, la barra lateral marca la ubicación en la que estás: en su página, y en sus
   salas, objetos, cajas y configuración.
+- **Una foto de portada:** una habitación, un rincón, un mueble o un compartimento tiene foto de portada, como un objeto. En la página del lugar, **Añadir una foto de portada** toma una con **Tomar una foto** o **Elegir una foto**, o elige una de las fotos del lugar; **Cambiar la portada** lo hace de nuevo. La portada se ve arriba en la página del lugar, en su fila y su ficha en Lista y Cuadrícula, en la búsqueda, en la tarjeta del mapa y al escanear su etiqueta; sin ella se ve el icono de su tipo. **Editar fotos** fija el orden y la portada ([Fotos](/es/users/photos-paperwork/)). Pueden hacerlo propietarios, administradores y miembros; los espectadores la ven. Las [fotos de habitaciones](/es/users/room-photos/) pueden conservar una foto como portada de la habitación.
 
 ![Una ubicación en Cuadrícula con fichas Pequeñas: el encabezado Lugares, 9 sobre las salas, luego el encabezado Objetos, 20+ sobre los objetos, seis fichas por fila, cada una solo con su nombre](../../../../assets/screens/grid-desktop-light.webp)
 
@@ -86,7 +97,7 @@ lugar dentro de él, con su propio nombre, etiqueta y, si quieres, su propio có
 - **Conteo:** desde la esquina superior izquierda, fila por fila, como lo ves frente a ti. Un 4 × 4 es Cubo 1
   hasta Cubo 16; un 2 × 4 de lado tiene del 1 al 4 en la fila superior y del 5 al 8 debajo. La hoja muestra los
   números antes de que lo agregues. **Nombres de compartimento** usan `{n}` para el número, `{row}` y
-  `{col}` para dónde está.
+  `{col}` para dónde está. `{parent}` es el código propio del mueble y `{parent_name}` su nombre: `{parent}-F{row:02}{col:02}` nombra los cubos `KX06-F0101` y así sucesivamente.
 - **Códigos:** **Su propio código** le da al mueble un código (`KX01`), y **Códigos de compartimento** un
   patrón para los compartimentos, como `{parent}-F{col:02}{row:02}`: `{parent}` es el
   código del mueble, `{col:02}` la columna con dos dígitos. Un 4 × 4 obtiene entonces `KX01-F0101` hasta `KX01-F0404`. Cada código se verifica contra la regla de formato de la ubicación (**Configuración → la ubicación → General → Tus propios códigos**) y
@@ -134,8 +145,9 @@ Un inserto de cubo o un estante retirado une dos o más compartimentos en uno.
   de la cuenta: cubos a lo ancho y hacia arriba (de pie), estantes o cajones, los tipos, los nombres y
   el patrón de código, compartidos con las ubicaciones que elijas. Los dueños y administradores las crean; cualquiera que
   pueda agregar lugares las usa.
+- **Imagen, enlace y medidas de una plantilla:** una plantilla puede tener una imagen (una foto del producto o un dibujo), un enlace del producto y sus medidas exteriores en centímetros. Los muebles hechos con ella muestran la imagen, marcada **De la plantilla**, hasta que tengan una foto propia. **Copiar** en una plantilla abre el formulario con sus valores y su imagen, con el nombre «… (copia)»; una plantilla nueva puede **Empezar a partir de** una incluida o una tuya.
 - **Las apps de IA** pueden hacer lo mismo: `create_place` toma una `template`, y `update_place` un `turn`
-  ([clientes MCP](/es/users/mcp-clients/#las-herramientas)). Combinar y dividir se quedan en la app.
+  ([clientes MCP](/es/users/mcp-clients/#las-herramientas)). Combinar y dividir se quedan en la app. `list_place_templates` lista las plantillas incluidas y las tuyas, `create_place_template` crea una o copia una con `from`, y `update_place_template` cambia una; `create_place` también acepta una plantilla por su nombre.
 
 ### Bastidores
 
@@ -164,8 +176,81 @@ objeto dentro: cuántas unidades ocupa y en qué unidad empieza.
   con **Cambiar**. **Quitarlo de su unidad** libera la unidad y deja el objeto en el bastidor.
 - **Sacar un equipo** del bastidor libera su unidad; si vuelve, queda otra vez **Aún sin colocar**.
   **Deshacer** devuelve una posición, salvo que alguien haya ocupado esa unidad desde entonces.
+- **Tus propias plantillas de bastidor:** en las plantillas de muebles de los ajustes de la
+  cuenta, elige **Bastidor** en **Compartimentos**, luego sus **Unidades**, **Numeradas desde**,
+  **Ancho del bastidor** (19 o 10 pulgadas) y **Montado**. Un bastidor no tiene compartimentos,
+  así que no hay nombres ni códigos para ellos. Aparece con los bastidores incluidos al añadir un
+  mueble y crea ese bastidor; **Empezar a partir de** toma uno incluido y **Copiar** copia el tuyo.
+- **Mover el equipo** en su página: arrastra una pieza a unidades libres (con el ratón), o pulsa
+  **Mover**, luego las flechas arriba y abajo, cada paso leído en voz alta («U9, toda la
+  profundidad»), y Enter para dejarla o Escape para devolverla (si el foco sale de ella, también
+  vuelve). No se guarda nada hasta dejarla; **Deshacer** la devuelve.
+- **Poner algo aquí** en unidades libres: busca una cosa de esta ubicación por nombre o código, o
+  escribe un nombre en **O añade una cosa nueva**, y di dónde va en la ventana que se abre en esas
+  unidades. Una cosa de otro sitio entra en el bastidor al guardar; si su unidad se ocupó
+  mientras tanto, vuelve a donde estaba.
+- **Cambiar el bastidor** cambia sus **Unidades** y **Numeradas desde**. El equipo se queda donde
+  está; solo cambian los números de sus unidades. Menos unidades se rechazan mientras haya equipo
+  por encima del nuevo tope («Switch está por encima de U10: bájalo primero.»).
+- **Configurar como bastidor:** un lugar dibujado en el mapa como bastidor de servidores o de
+  pared muestra **Configurar como bastidor** en su página, con las unidades de su forma. Lo que
+  tiene dentro se queda, **Aún sin colocar**. **Deshacer** lo revierte mientras no se coloque
+  equipo en él.
+- **Direcciones de unidad:** un bastidor con código propio tiene una dirección por unidad, su
+  código y la unidad: `RACK1-U12`. Escanéala o búscala para abrir el equipo de esa unidad, o el
+  bastidor en esa unidad si está libre; el mismo código en dos ubicaciones pregunta cuál. Un
+  código real, número de serie o código de barras con ese texto siempre gana. Las direcciones
+  necesitan conexión.
+- **Sin conexión**, la página de un bastidor se lee de la copia del teléfono; mover equipo espera
+  a la conexión.
 - **Las apps de IA** pueden hacer lo mismo: `create_place` acepta una plantilla de bastidor con
-  `units` y `numbering`, y `update_thing` acepta `rack_units` y `rack_at`.
+  `units` y `numbering`; `update_place` acepta `rack` (`units`, `numbering`, `width` 19 o 10,
+  `mount` floor o wall) para configurar un lugar como bastidor o cambiarlo; `update_thing` acepta
+  `rack_units` y `rack_at`; y `search_things` encuentra el equipo en una dirección.
+
+## Su icono
+
+Cada ubicación puede tener su propio icono, para que Casa, Garaje y un trastero se vean distintos.
+
+- **Elegirlo:** **Configuración de ubicación → General → Icono**, para propietarios y
+  administradores. **Cambiar icono** abre el selector de iconos de los tipos: primero casas,
+  edificios y otros lugares, y su búsqueda encuentra cualquier otro icono. Elegir uno lo guarda.
+- **Dónde aparece:** el menú, Inicio, Más, las ubicaciones en Configuración (también las
+  eliminadas), la búsqueda, la página de la ubicación y el centro de su grafo.
+- **Sin elegir:** aparece el icono del tipo, como antes. **Usar el icono del tipo** vuelve a él.
+- Todos los que pueden abrir la ubicación ven su icono. El historial dice quién lo cambió y cuándo.
+  Una exportación de la ubicación lo lleva, e importar esa exportación lo recupera.
+
+## Medidas: ¿cabe aquí?
+
+Un lugar puede tener medidas, y un objeto también ([Objetos](/es/users/things/)), así Kept te dice
+si algo cabe antes de moverlo.
+
+- **El interior de un lugar:** en su página, **Tamaño → Añadir medidas**: su ancho, fondo y alto
+  por dentro, en tus unidades (**Configuración → Yo → Visualización → Unidades**). Un armario, un cajón, un
+  estante. Indica las tres o ninguna.
+- **Un mueble** toma también sus medidas **Por fuera**, y cada compartimento saca su interior de
+  ellas: el ancho repartido entre sus columnas y el alto entre sus filas, menos las tablas como las
+  dibuja el mapa (el marco y los separadores de una estantería de cubos; las tablas de 18 mm, el
+  zócalo y el fondo de una librería o una cómoda; los postes y baldas de una estantería abierta, con 40 cm como mucho sobre la de arriba). La página de un compartimento dice **Según las
+  medidas de** su mueble. Dale a un compartimento su propio interior si su estante está en otro
+  sitio; el suyo manda. Una estantería de cubos sin medidas toma los cubos de 33 cm que el mapa
+  dibuja para ella.
+- **Al mover un objeto** con medidas a un sitio con interior, una caja incluida, la ventana de
+  mover dice **Cabe**, **Cabe girado** (un cuarto de vuelta en el suelo: ancho y fondo
+  intercambiados), o qué sobra y cuánto, en la posición que más se acerca: **Sobran 4 cm de ancho y
+  sobran 2 cm de alto**. Kept nunca lo tumba de lado ni impide el movimiento: una caja blanda cede
+  y una tapa se quita. Si falta una medida, no dice nada.
+- **Las habitaciones** no tienen medidas aquí: su tamaño es su rectángulo en el
+  [mapa](/es/users/location-map/).
+- **Bastidores:** el equipo con medidas se compara con el ancho y el fondo del bastidor (su alto son
+  sus unidades). La abertura de un bastidor de 19 pulgadas es de 450 mm salvo que le des un
+  interior; su fondo cuenta cuando se lo das. La página del bastidor, **Colocarlo** y la del objeto
+  dicen **Sobran 5 cm de fondo**; la posición se guarda igual, porque un equipo profundo puede
+  sobresalir por detrás.
+- **Apps de IA:** `add_thing` y `update_thing` aceptan `size` (sus medidas por fuera) e
+  `inside`, y `update_place` acepta `inside` y `outside`, cada uno `[ancho, fondo, alto]` en
+  milímetros, null para borrar uno; `get_thing` los devuelve ([Clientes MCP](/es/users/mcp-clients/)).
 
 ## Su posición
 

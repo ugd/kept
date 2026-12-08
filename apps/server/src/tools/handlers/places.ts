@@ -1,4 +1,5 @@
 import type { PlaceRef, ToolOutput } from '@kept/mcp';
+import { RACK_LIMITS } from '@kept/shared';
 import { undoableEventIds } from '../../audit/audited.js';
 import { conflict, invalid, pgErrorOf } from '../../http/errors.js';
 import {
@@ -7,8 +8,10 @@ import {
   type UpdatePlaceBody,
   updatePlace,
 } from '../../places/service.js';
+import { currentSize, sizeFromTool } from '../../places/sizes.js';
 import { requirePlace } from '../../places/view.js';
 import { turnFurniture } from '../../templates/furniture.js';
+import { RackBody } from '../../templates/rack-setup.js';
 import { viewOf } from '../../things/view.js';
 import { placeRefOf, thingRefOf } from '../output.js';
 import { locationOfRef, placeIn } from '../resolve.js';
@@ -56,6 +59,23 @@ export const updatePlaceTool: Handler<'update_place'> = {
     if (f.kind !== undefined) body.kindKey = f.kind;
     if (f.child_order !== undefined) body.childOrder = f.child_order;
     if (f.custom !== undefined) body.custom = f.custom;
+    // #484: its inside, and furniture's or a rack's outside, each over the one it has now.
+    if (f.inside !== undefined || f.outside !== undefined) {
+      body.size = sizeFromTool(
+        { outside: f.outside, inside: f.inside },
+        await currentSize(op.client, 'places', id),
+      );
+    }
+    // #484: a rack set up or changed, as the rack's page does.
+    if (f.rack !== undefined) {
+      const rack = RackBody.safeParse(f.rack);
+      if (!rack.success) {
+        throw invalid(
+          `Check rack: units 1 to ${RACK_LIMITS.units}, width 19 or 10, mount floor or wall.`,
+        );
+      }
+      body.rack = rack.data;
+    }
     if (f.parent_id !== undefined) {
       body.parentId = f.parent_id === null ? null : await placeIn(op.client, loc.id, f.parent_id);
     }

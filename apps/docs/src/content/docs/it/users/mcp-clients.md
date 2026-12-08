@@ -144,19 +144,26 @@ superiore. La parte di Kept di cui uno strumento ha bisogno è il nome sotto **C
 | `upcoming` | lettura | Promemoria | Cosa è in scadenza, scaduto o in scadenza a breve: programmi, garanzie, prestiti e scorte basse. |
 | `add_thing` | modifica | | Aggiungi uno o più oggetti, con un nuovo posto se non esiste ancora, e ogni campo che il foglio di creazione dell'app imposta (vedi sotto). |
 | `update_thing` | modifica | | Modifica qualsiasi campo di un oggetto che il modulo di modifica dell'app modifica (vedi sotto); `null` cancella uno. |
-| `move_thing` | modifica | | Sposta un oggetto, o una parte di una quantità, in un altro posto o contenitore. |
+| `move_thing` | modifica | | Sposta un oggetto, o una parte di una quantità, in un altro posto o contenitore. In un armadio rack, `rack_units` e `rack_at` (come li prende `update_thing`) lo mettono a un'unità nello stesso passo; un'unità occupata viene rifiutata con l'id dell'apparato che la occupa, e non si sposta nulla. In **Modifiche recenti dalle connessioni** lo spostamento e la sua unità sono due righe: annulla prima l'unità, poi lo spostamento. La scheda dell'assistente annulla entrambi insieme, tutto o niente. |
 | `mark_seen` | modifica | | Ho appena visto questo oggetto dove Kept dice che sia. |
 | `change_lifecycle` | modifica | | Cambia il ciclo di vita di un oggetto, come fanno **Cambia ciclo di vita** e **Archivia**: venduto, regalato, perso, buttato, archiviato o un'altra fine, con quando, a chi è andato, a quanto è stato venduto e una nota, oppure di nuovo in uso con `in_use`. Ogni chiamata invia la fine intera, quindi un dettaglio lasciato fuori viene cancellato. Kept conserva l'oggetto e la sua cronologia, e si può annullare per 7 giorni. |
-| `create_place` | modifica | | Aggiungi un posto sotto un altro posto, o in cima al luogo. Con `template`, aggiungi mobili e un posto per ciascun comparto in un solo passo, come fa [Mobili con scomparti](/it/users/locations/#mobili-con-vani); un'unica operazione Annulla riporta tutto indietro. Una stanza prende le sue dimensioni reali, `width_cm` e `length_cm` (da 50 cm a 100 m), e va sulla [mappa](/it/users/location-map/) con esse. Un modello di armadio rack prende `units` e `numbering` ([Armadi rack](/it/users/locations/#armadi-rack)). |
+| `create_place` | modifica | | Aggiungi un posto sotto un altro posto, o in cima al luogo. Con `template`, aggiungi mobili e un posto per ciascun comparto in un solo passo, come fa [Mobili con scomparti](/it/users/locations/#mobili-con-vani); un'unica operazione Annulla riporta tutto indietro. Una stanza prende le sue dimensioni reali, `width_cm` e `length_cm` (da 50 cm a 100 m), e va sulla [mappa](/it/users/location-map/) con esse. Un modello di armadio rack prende `units` e `numbering` ([Armadi rack](/it/users/locations/#armadi-rack)). `template` accetta anche uno dei tuoi modelli per nome (`list_place_templates`); se due hanno lo stesso nome, Kept li elenca e chiede quale. |
 | `update_place` | modifica | | Modifica un posto come nella sua pagina: rinominalo, cambia il suo tipo, spostalo in un altro posto o in cima, imposta i suoi campi e l'ordine dei posti in esso (A-Z o Ordine personalizzato, poi Sposta su o Sposta giù). `turn` (`right` o `left`, dove è finito il suo lato superiore) ruota [mobili con comparti](/it/users/locations/#ruotare-il-mobile) sul fianco o sul retro, con `renumber` vero o falso. Annullabile per 7 giorni, tranne uno spostamento su o giù: il movimento opposto lo annulla. |
 | `turn_into_boxes` | modifica | | Trasforma fino a 50 posti in scatole, come fa **Trasforma posti in scatole**. Ciascuno mantiene il suo ID, l'etichetta e ciò che contiene; uno con posti dentro resta un posto, e così uno in cima al luogo (trasforma quello in Kept). Un'unica operazione Annulla li riporta tutti indietro. |
+| `list_place_templates` | lettura | | Quali modelli di mobili ci sono: quelli integrati e i tuoi utilizzabili qui, ciascuno con disposizione, tipi, schemi di nome e codice, link al prodotto, misure esterne e se ha un'immagine. |
+| `create_place_template` | modifica | | Crea un modello di mobile con i campi di **Impostazioni → Account → Modelli → Mobili**, o copiane uno con `from` (integrato o tuo, per id o nome), indicando solo ciò che cambia; una copia mantiene l'immagine. Per proprietari e amministratori di ogni luogo con cui è condiviso. L'`attach_link` della risposta lo apre in Kept per aggiungere la sua immagine. Annullabile in Kept per 7 giorni. |
+| `update_place_template` | modifica | | Cambia uno dei tuoi modelli di mobili, per id o nome, come il suo modulo, o rimuovi la sua immagine. I mobili già creati da esso restano come sono. Annullabile in Kept per 7 giorni. |
 | `attach_link` | modifica | | Un link che apre il foglio di acquisizione di Kept per aggiungere una foto, una ricevuta o un documento. |
 | `log_reading` | modifica | | Registra una lettura del contatore: odometro, ore, elettricità. |
+| `link_things` | modifica | | Collega un oggetto a un altro dello stesso luogo, come fanno i suoi **Collegamenti**: accessorio, ricambio o consumabile per esso, in dotazione con esso, lo sostituisce o correlato. `get_thing` elenca i collegamenti di un oggetto con i loro id. Annullabile per 7 giorni. |
+| `unlink_things` | modifica | | Togli un collegamento, per id o con i due oggetti e il tipo; i due oggetti restano come sono. Annullabile per 7 giorni. I collegamenti Paperless si fanno solo nell'app. |
 | `lend_thing` | modifica | Prestiti | Presta un oggetto a qualcuno, con una data di scadenza facoltativa. Una scatola o un kit vanno con tutto ciò che contiene, ciascuno su una riga propria. |
 | `return_thing` | modifica | Prestiti | Un oggetto prestato o preso in prestito è tornato, tutto o una quantità. Una scatola o un kit riportano ciò che è ancora fuori con essi. |
 | `borrow_thing` | modifica | Prestiti | Registra un oggetto preso in prestito da qualcuno, con una data di scadenza facoltativa. |
 | `complete_schedule` | modifica | Promemoria | Un'attività programmata è stata fatta, in una data o a un valore del contatore. |
 | `snooze_schedule` | modifica | Promemoria | Rimanda un'attività programmata a una data o a un valore del contatore. |
+| `create_schedule` | modifica | Promemoria | Aggiungi una pianificazione a un oggetto o a un luogo, come fa **Nuova pianificazione**: ogni tot mesi o unità di un contatore (quello che arriva prima), o una volta in una data, con quando ricordarlo e quando è stato fatto l'ultima volta. `kind` `count` pianifica un conteggio di un luogo. Annullabile per 7 giorni. |
+| `update_schedule` | modifica | Promemoria | Modifica una pianificazione come il suo foglio di modifica; `null` svuota un campo. `active` `false` la spegne e `true` la riaccende; niente la elimina, tranne l'annullamento della propria aggiunta finché niente l'ha toccata da allora. Annullabile per 7 giorni. |
 | `add_warranty` | modifica | Ricevute e garanzie | Registra una garanzia: il suo tipo, e quando finisce o per quanti mesi. |
 | `open_claim` | modifica | Ricevute e garanzie | Apri una richiesta di garanzia per un oggetto. |
 | `update_claim` | modifica | Ricevute e garanzie | Modifica lo stato o il riferimento di una richiesta. |
@@ -185,9 +192,22 @@ la riga sulla ricevuta, il prezzo di uno con la sua valuta e le note, modificand
 che ha o registrandone uno, come fa la pagina dell'oggetto. Un prezzo richiede che Money sia attivo e un ruolo che
 veda il denaro, come nell'app; un minimo richiede **Oggetti che si esauriscono**. Un tipo che Kept non conosce viene
 lasciato fuori e l'`not_set` della risposta lo dice; la scheda dell'assistente
-lo mostra come "non impostato" con un selettore. Un apparato in un armadio rack prende `rack_units` (la sua altezza, 0 accanto ai montanti) e `rack_at` (il numero di unità più basso che occupa, secondo la numerazione dell’armadio, come lo dà `get_thing`, il lato e se è a profondità piena), rifiutato come nell’app se l’unità è occupata.
+lo mostra come "non impostato" con un selettore. Un apparato in un armadio rack prende `rack_units` (la sua altezza, 0 accanto ai montanti) e `rack_at` (il numero di unità più basso che occupa, secondo la numerazione dell’armadio, come lo dà `get_thing`, il lato e se è a profondità piena), rifiutato come nell’app se l’unità è occupata (il suggerimento dà l’id dell’apparato che la occupa). `move_thing` prende gli stessi due campi per mettere un apparato su un’unità mentre lo sposta.
 
-Gli strumenti per il trasloco e `change_lifecycle` sono solo per le app collegate; l'assistente in Kept non li usa.
+**Misure:** `add_thing` e `update_thing` accettano `size` (le misure esterne, così come sta) e
+`inside`, e `update_place` accetta `inside` e `outside` (di un mobile), ciascuno `[larghezza,
+profondità, altezza]` in millimetri interi, tutte e tre, null per cancellarne uno; `get_thing`
+restituisce `size` e `inside` e, per un apparato in un rack, se ci sta in larghezza e profondità
+(`fit`).
+
+**Armadi rack:** `update_place` accetta `rack` (`units`, `numbering`, `width` 19 o 10, `mount`
+floor o wall) per impostare un luogo come armadio rack o modificarne uno, rifiutato come nell’app
+se resterebbero meno unità degli apparati; `search_things` trova l’apparato all’indirizzo di
+un’unità, come `RACK1-U12`. `create_place_template` e `update_place_template` accettano un `layout` di armadio rack (`kind`
+`rack`, `units`, `width`, `numbering`, `mount`) senza campi dei vani, e `from` copia un modello di
+armadio rack, predefinito o tuo.
+
+Gli strumenti per il trasloco, `change_lifecycle`, `create_place_template`, `update_place_template`, `link_things`, `unlink_things`, `create_schedule` e `update_schedule` sono solo per le app collegate; l'assistente in Kept non li usa.
 
 Ogni strumento che prende un id accetta anche un ID breve di 6 caratteri come `K7D2QX`. I contratti
 completi sono in

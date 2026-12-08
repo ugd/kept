@@ -38,6 +38,7 @@ import { Route as AppSchedulesRouteImport } from './routes/_app/schedules'
 import { Route as AppSearchRouteImport } from './routes/_app/search'
 import { Route as AppTrashRouteImport } from './routes/_app/trash'
 import { Route as AppVehiclesRouteImport } from './routes/_app/vehicles'
+import { Route as PrintLabelTestRouteImport } from './routes/_print/label-test'
 import { Route as AuthConfirmRouteImport } from './routes/auth/confirm'
 import { Route as AuthEmailChangeRouteImport } from './routes/auth/email-change'
 import { Route as AuthResetRouteImport } from './routes/auth/reset'
@@ -93,6 +94,7 @@ import { Route as AppCountsBoxIdRouteImport } from './routes/_app/counts.box.$id
 import { Route as AppSettingsAccountIndexRouteImport } from './routes/_app/settings.account.index'
 import { Route as AppSettingsAccountBrandsRouteImport } from './routes/_app/settings.account.brands'
 import { Route as AppSettingsAccountExchangeRatesRouteImport } from './routes/_app/settings.account.exchange-rates'
+import { Route as AppSettingsAccountLabelsRouteImport } from './routes/_app/settings.account.labels'
 import { Route as AppSettingsAccountPeopleRouteImport } from './routes/_app/settings.account.people'
 import { Route as AppSettingsAccountPlaceKindsRouteImport } from './routes/_app/settings.account.place-kinds'
 import { Route as AppSettingsAccountTagsRouteImport } from './routes/_app/settings.account.tags'
@@ -255,6 +257,11 @@ const AppVehiclesRoute = AppVehiclesRouteImport.update({
   id: '/vehicles',
   path: '/vehicles',
   getParentRoute: () => AppRoute,
+} as any)
+const PrintLabelTestRoute = PrintLabelTestRouteImport.update({
+  id: '/label-test',
+  path: '/label-test',
+  getParentRoute: () => PrintRoute,
 } as any)
 const AuthConfirmRoute = AuthConfirmRouteImport.update({
   id: '/auth/confirm',
@@ -533,6 +540,12 @@ const AppSettingsAccountExchangeRatesRoute =
     path: '/exchange-rates',
     getParentRoute: () => AppSettingsAccountRoute,
   } as any)
+const AppSettingsAccountLabelsRoute =
+  AppSettingsAccountLabelsRouteImport.update({
+    id: '/labels',
+    path: '/labels',
+    getParentRoute: () => AppSettingsAccountRoute,
+  } as any)
 const AppSettingsAccountPeopleRoute =
   AppSettingsAccountPeopleRouteImport.update({
     id: '/people',
@@ -671,6 +684,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof AppSearchRoute
   '/trash': typeof AppTrashRoute
   '/vehicles': typeof AppVehiclesRoute
+  '/label-test': typeof PrintLabelTestRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/auth/email-change': typeof AuthEmailChangeRoute
   '/auth/reset': typeof AuthResetRoute
@@ -725,6 +739,7 @@ export interface FileRoutesByFullPath {
   '/counts/box/$id': typeof AppCountsBoxIdRoute
   '/settings/account/brands': typeof AppSettingsAccountBrandsRoute
   '/settings/account/exchange-rates': typeof AppSettingsAccountExchangeRatesRoute
+  '/settings/account/labels': typeof AppSettingsAccountLabelsRoute
   '/settings/account/people': typeof AppSettingsAccountPeopleRoute
   '/settings/account/place-kinds': typeof AppSettingsAccountPlaceKindsRoute
   '/settings/account/tags': typeof AppSettingsAccountTagsRoute
@@ -773,6 +788,7 @@ export interface FileRoutesByTo {
   '/search': typeof AppSearchRoute
   '/trash': typeof AppTrashRoute
   '/vehicles': typeof AppVehiclesRoute
+  '/label-test': typeof PrintLabelTestRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/auth/email-change': typeof AuthEmailChangeRoute
   '/auth/reset': typeof AuthResetRoute
@@ -826,6 +842,7 @@ export interface FileRoutesByTo {
   '/counts/box/$id': typeof AppCountsBoxIdRoute
   '/settings/account/brands': typeof AppSettingsAccountBrandsRoute
   '/settings/account/exchange-rates': typeof AppSettingsAccountExchangeRatesRoute
+  '/settings/account/labels': typeof AppSettingsAccountLabelsRoute
   '/settings/account/people': typeof AppSettingsAccountPeopleRoute
   '/settings/account/place-kinds': typeof AppSettingsAccountPlaceKindsRoute
   '/settings/account/tags': typeof AppSettingsAccountTagsRoute
@@ -877,6 +894,7 @@ export interface FileRoutesById {
   '/_app/search': typeof AppSearchRoute
   '/_app/trash': typeof AppTrashRoute
   '/_app/vehicles': typeof AppVehiclesRoute
+  '/_print/label-test': typeof PrintLabelTestRoute
   '/auth/confirm': typeof AuthConfirmRoute
   '/auth/email-change': typeof AuthEmailChangeRoute
   '/auth/reset': typeof AuthResetRoute
@@ -932,6 +950,7 @@ export interface FileRoutesById {
   '/_app/counts/box/$id': typeof AppCountsBoxIdRoute
   '/_app/settings/account/brands': typeof AppSettingsAccountBrandsRoute
   '/_app/settings/account/exchange-rates': typeof AppSettingsAccountExchangeRatesRoute
+  '/_app/settings/account/labels': typeof AppSettingsAccountLabelsRoute
   '/_app/settings/account/people': typeof AppSettingsAccountPeopleRoute
   '/_app/settings/account/place-kinds': typeof AppSettingsAccountPlaceKindsRoute
   '/_app/settings/account/tags': typeof AppSettingsAccountTagsRoute
@@ -983,6 +1002,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/trash'
     | '/vehicles'
+    | '/label-test'
     | '/auth/confirm'
     | '/auth/email-change'
     | '/auth/reset'
@@ -1037,6 +1057,7 @@ export interface FileRouteTypes {
     | '/counts/box/$id'
     | '/settings/account/brands'
     | '/settings/account/exchange-rates'
+    | '/settings/account/labels'
     | '/settings/account/people'
     | '/settings/account/place-kinds'
     | '/settings/account/tags'
@@ -1085,6 +1106,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/trash'
     | '/vehicles'
+    | '/label-test'
     | '/auth/confirm'
     | '/auth/email-change'
     | '/auth/reset'
@@ -1138,6 +1160,7 @@ export interface FileRouteTypes {
     | '/counts/box/$id'
     | '/settings/account/brands'
     | '/settings/account/exchange-rates'
+    | '/settings/account/labels'
     | '/settings/account/people'
     | '/settings/account/place-kinds'
     | '/settings/account/tags'
@@ -1188,6 +1211,7 @@ export interface FileRouteTypes {
     | '/_app/search'
     | '/_app/trash'
     | '/_app/vehicles'
+    | '/_print/label-test'
     | '/auth/confirm'
     | '/auth/email-change'
     | '/auth/reset'
@@ -1243,6 +1267,7 @@ export interface FileRouteTypes {
     | '/_app/counts/box/$id'
     | '/_app/settings/account/brands'
     | '/_app/settings/account/exchange-rates'
+    | '/_app/settings/account/labels'
     | '/_app/settings/account/people'
     | '/_app/settings/account/place-kinds'
     | '/_app/settings/account/tags'
@@ -1485,6 +1510,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vehicles'
       preLoaderRoute: typeof AppVehiclesRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/_print/label-test': {
+      id: '/_print/label-test'
+      path: '/label-test'
+      fullPath: '/label-test'
+      preLoaderRoute: typeof PrintLabelTestRouteImport
+      parentRoute: typeof PrintRoute
     }
     '/auth/confirm': {
       id: '/auth/confirm'
@@ -1871,6 +1903,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsAccountExchangeRatesRouteImport
       parentRoute: typeof AppSettingsAccountRoute
     }
+    '/_app/settings/account/labels': {
+      id: '/_app/settings/account/labels'
+      path: '/labels'
+      fullPath: '/settings/account/labels'
+      preLoaderRoute: typeof AppSettingsAccountLabelsRouteImport
+      parentRoute: typeof AppSettingsAccountRoute
+    }
     '/_app/settings/account/people': {
       id: '/_app/settings/account/people'
       path: '/people'
@@ -2113,6 +2152,7 @@ const AppMovingRouteWithChildren = AppMovingRoute._addFileChildren(
 interface AppSettingsAccountRouteChildren {
   AppSettingsAccountBrandsRoute: typeof AppSettingsAccountBrandsRoute
   AppSettingsAccountExchangeRatesRoute: typeof AppSettingsAccountExchangeRatesRoute
+  AppSettingsAccountLabelsRoute: typeof AppSettingsAccountLabelsRoute
   AppSettingsAccountPeopleRoute: typeof AppSettingsAccountPeopleRoute
   AppSettingsAccountPlaceKindsRoute: typeof AppSettingsAccountPlaceKindsRoute
   AppSettingsAccountTagsRoute: typeof AppSettingsAccountTagsRoute
@@ -2125,6 +2165,7 @@ interface AppSettingsAccountRouteChildren {
 const AppSettingsAccountRouteChildren: AppSettingsAccountRouteChildren = {
   AppSettingsAccountBrandsRoute: AppSettingsAccountBrandsRoute,
   AppSettingsAccountExchangeRatesRoute: AppSettingsAccountExchangeRatesRoute,
+  AppSettingsAccountLabelsRoute: AppSettingsAccountLabelsRoute,
   AppSettingsAccountPeopleRoute: AppSettingsAccountPeopleRoute,
   AppSettingsAccountPlaceKindsRoute: AppSettingsAccountPlaceKindsRoute,
   AppSettingsAccountTagsRoute: AppSettingsAccountTagsRoute,
@@ -2283,10 +2324,12 @@ const AppRouteChildren: AppRouteChildren = {
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 interface PrintRouteChildren {
+  PrintLabelTestRoute: typeof PrintLabelTestRoute
   PrintLabelsBatchIdRoute: typeof PrintLabelsBatchIdRoute
 }
 
 const PrintRouteChildren: PrintRouteChildren = {
+  PrintLabelTestRoute: PrintLabelTestRoute,
   PrintLabelsBatchIdRoute: PrintLabelsBatchIdRoute,
 }
 
