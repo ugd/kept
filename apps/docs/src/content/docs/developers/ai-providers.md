@@ -64,7 +64,14 @@ again). It also writes `ai_providers.model_list`, which the price prefill, the s
 "model missing" and Test's vision settlement read; the picker never does. OpenRouter's embeddings
 models come from its second listing, `GET /api/v1/embeddings/models`, and `:free` models are
 marked `free`. Any model id may be saved for any kind; one the listing doesn't name is kept in
-`model_list` with `typed: true`, so it is never flagged as no longer offered.
+`model_list` with `typed: true`, so it is never flagged as no longer offered. Every write of
+`model_list` (a listing, a save, a Test) rebuilds it from the provider's row locked inside the
+write, so what another of them committed meanwhile is kept. A listing whose provider changed base
+URL or key while it was asking stores nothing and answers with the stored list. `model_list_at` is
+when the provider was last asked; a save that only adds a typed model leaves it, and the price
+prefill with it. A save or a Test clears this server process's ten-minute cache once committed, and a listing
+that read the row before such a clear doesn't cache its answer. With several web replicas, another
+replica's cache can stay stale until it expires; the stored `model_list` is right either way.
 
 **Token estimates** (`estimateTextTokens` in `packages/shared/src/ai.ts`) count text the way a
 byte-pair tokenizer splits it: a word of up to six ASCII letters is a token, digits three to a
@@ -115,6 +122,18 @@ capturing person's scope:
    the whole answer;
 5. **check** in code (`extraction/checks.ts`): receipt lines reconcile with the total, readings
    against their meter, no future dates, VIN checksums; then apply and look for duplicates.
+
+A THING answer whose every object was dropped ends `failed` with the reason `no_object`; an empty
+`objects` list from the model succeeds with nothing applied and `found: 0`. Under **Several things
+in one photo** the box is optional in the parse (`ThingManyExtraction`; the wire still asks for it)
+and needed only when the answer names more than one (`keptObjects`): a box out of 0–1 is dropped,
+never rescaled.
+The parse records a record key the schema refuses (an alias language that isn't one) as `*`, never
+the key. `GET /api/v1/things/:id/extractions` lists each attempt's `dropped` paths with the rule each
+failed (`schema` for the parse, `no_box`, `low_confidence`…), each path naming the object by its
+index in the model's answer. Every path is walked against the schema of the attempt's mode and ends
+in `*` at the first part that doesn't fit, so a key the model made up is never shown, in rows stored
+before 1.14.12 too.
 
 A cap pauses the extraction (`paused_budget`); a provider limit makes it `waiting_provider`
 until the reset. Neither spends a retry. Fields below 0.6 confidence always wait for review.

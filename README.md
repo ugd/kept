@@ -107,8 +107,8 @@ Every feature, with its page: [all features](https://keptinventory.info/users/fe
 - **3D map and graph.** Each location in 3D, rooms at their real size, started from a floor plan
   if you have one; its places and things as a graph
   ([the map](https://keptinventory.info/users/location-map/)). Its shapes include a shelving unit
-  and a kitchen island you size yourself, an oven, a corner sofa, a guitar, an aquarium and a stick
-  vacuum ([map shapes](https://keptinventory.info/users/map-shapes/)).
+  and a kitchen island you size yourself, an oven, a dishwasher, a corner sofa, a guitar, an
+  aquarium and a stick vacuum ([map shapes](https://keptinventory.info/users/map-shapes/)).
 - **Labels and scanning.** Print label sheets with a short ID and a QR code, or a smaller QR code
   holding the code only, on built-in stocks or your own sheet templates, with a printer's
   calibration and a test page; scan one to open the box it is on, or, in Move, the shelf or box
@@ -117,6 +117,7 @@ Every feature, with its page: [all features](https://keptinventory.info/users/fe
   scanner doesn't start, Try again starts it afresh; Switch camera picks between a phone's back
   cameras; on a phone, sheets stay above the keyboard. On Android and computers, the installed
   app's icon has Scan and Scan session shortcuts (iPhone has none for web apps).
+- **Print a label to a webhook.** A location can have a webhook address: **Print** then sends one label's data (name, path, short ID, QR link) to it, for a script that drives your own printer, with an optional secret that signs the request ([Label webhook](https://keptinventory.info/users/label-webhook/)).
 - **Lending and borrowing.** Who has what and when it's due back; borrowers need no account.
   Reminders before and after the due date, one list of everything out, and each thing's trail of
   who had it and how it came back ([lending](https://keptinventory.info/users/lending/)).
@@ -171,7 +172,7 @@ included; Kept and its database use about 200–400 MB
 
 ```sh
 mkdir kept && cd kept
-curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.11/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.13/compose.yaml
 docker compose run --rm init
 docker compose up -d
 ```

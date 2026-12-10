@@ -29,6 +29,7 @@ export * from './label-layout.js';
 export * from './label-raster.js';
 export * from './label-stocks.js';
 export * from './label-templates.js';
+export * from './label-webhook.js';
 export * from './language-search.js';
 export * from './length.js';
 export * from './list-views.js';

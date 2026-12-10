@@ -272,6 +272,11 @@ msgstr "{0, plural, one {# mục} other {# mục}}"
 msgid "{0, plural, one {# label read so far.} other {# labels read so far.}}"
 msgstr "{0, plural, one {Đã đọc # nhãn đến nay.} other {Đã đọc # nhãn đến nay.}}"
 
+#. placeholder {0}: sent.copies ?? 1
+#: src/components/label-webhook/print-dialog.tsx
+msgid "{0, plural, one {# label sent to the printer} other {# labels sent to the printer}}"
+msgstr "{0, plural, one {Đã gửi # nhãn đến máy in} other {Đã gửi # nhãn đến máy in}}"
+
 #. placeholder {0}: r.lines.length
 #: src/components/inbox/receipt-review.tsx
 msgid "{0, plural, one {# line} other {# lines}}"
@@ -4065,6 +4070,10 @@ msgstr "Thêm một dòng"
 msgid "Add a logo"
 msgstr "Thêm logo"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Add a parameter"
+msgstr "Thêm một tham số"
+
 #: src/components/kits/kit-section.tsx
 msgid "Add a part"
 msgstr "Thêm một bộ phận"
@@ -4637,6 +4646,10 @@ msgstr "Chụp bằng AI đang tắt trong <0>{0}</0>. Chủ sở hữu hoặc q
 #: src/components/ai/resume-sheet.tsx
 msgid "AI for <0>{who}</0> was paused by hand. Resume it, and the photos waiting are named now, oldest first."
 msgstr "AI cho <0>{who}</0> đã bị tạm dừng thủ công. Tiếp tục lại, và các ảnh đang chờ sẽ được đặt tên ngay, ảnh cũ nhất trước."
+
+#: src/components/ai/extraction-status.tsx
+msgid "AI found nothing in this photo"
+msgstr "AI không tìm thấy gì trong ảnh này"
 
 #: src/components/ai/caps.tsx
 msgid "AI here is then limited only by the other caps that apply."
@@ -5477,6 +5490,7 @@ msgstr "Ít nhất 8 ký tự. Một vài từ không liên quan nhau thì dễ 
 msgid "At most {max} characters."
 msgstr "Tối đa {max} ký tự."
 
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/schedules/schedule-sheet.tsx
 #: src/components/things/create-sheet.tsx
 msgid "At most 200 characters."
@@ -5489,6 +5503,10 @@ msgstr "Tối đa 300 ký tự."
 #: src/components/services/log-service-sheet.tsx
 msgid "At most 50 lines."
 msgstr "Tối đa 50 dòng."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "At most 500 characters."
+msgstr "Tối đa 500 ký tự."
 
 #: src/components/connections/token-create.tsx
 #: src/components/templates/template-sheet.tsx
@@ -6797,6 +6815,10 @@ msgstr "Đổi tỷ giá từ ngày {day}"
 msgid "Change the type"
 msgstr "Đổi loại"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Change the webhook"
+msgstr "Đổi webhook"
+
 #: src/components/things/retype-sheet.tsx
 msgid "Change type"
 msgstr "Đổi loại"
@@ -6821,6 +6843,11 @@ msgstr "Đổi email của bạn"
 #: src/components/sheet/labels.ts
 msgid "Changed"
 msgstr "Đã thay đổi"
+
+#. placeholder {0}: fmt.relative(w.updatedAt)
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Changed {0}"
+msgstr "Đã đổi {0}"
 
 #: src/components/codes/own-codes.tsx
 msgid "Changed {code} to {to}"
@@ -6965,6 +6992,10 @@ msgstr "Các thay đổi đối với vị trí này hiển thị ở đây, m�
 #: src/components/history/timeline.tsx
 msgid "Changes to this thing show here, newest first."
 msgstr "Các thay đổi đối với đồ vật này hiển thị ở đây, mới nhất trước."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Changing the URL or header removes the saved secret — enter it again to keep signing."
+msgstr "Đổi URL hoặc tiêu đề sẽ xóa mã bí mật đã lưu — hãy nhập lại để tiếp tục ký."
 
 #: src/components/hints/hint-copy.ts
 msgid "Chapter {c} of {n}"
@@ -8117,9 +8148,10 @@ msgstr "Đã sao chép vào Kept"
 msgid "Copied, logged"
 msgstr "Đã sao chép, đã ghi nhật ký"
 
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/server-print.tsx
 msgid "Copies"
-msgstr "Số bản in"
+msgstr "Số bản"
 
 #: src/components/labels/server-print.tsx
 msgid "Copies per label"
@@ -8562,6 +8594,10 @@ msgstr "Không đọc được hóa đơn"
 #: src/components/scan/scan-photos.tsx
 msgid "Couldn't read the photo"
 msgstr "Không thể đọc ảnh"
+
+#: src/components/inbox/labels.ts
+msgid "Couldn't read this photo (nothing in the answer could be used)"
+msgstr "Không thể đọc ảnh này (không có gì trong câu trả lời dùng được)"
 
 #: src/components/inbox/labels.ts
 msgid "Couldn't read this photo (provider error)"
@@ -9761,6 +9797,10 @@ msgstr "Ngắt kết nối máy chủ in?"
 msgid "Disconnected by the app"
 msgstr "Đã bị ứng dụng ngắt kết nối"
 
+#: src/map/labels.ts
+msgid "Dishwasher"
+msgstr "Máy rửa bát"
+
 #: src/components/ops/status-tiles.tsx
 msgid "Disk"
 msgstr "Ổ đĩa"
@@ -10676,8 +10716,11 @@ msgstr "Nhập một số, ví dụ 52340."
 msgid "Enter a number, like 60250."
 msgstr "Nhập một số, ví dụ 60250."
 
+#: src/components/ai/caps.tsx
+#: src/components/ai/prices.tsx
 #: src/components/labels/sheet-editor.tsx
 #: src/components/places/place-fields.tsx
+#: src/components/templates/template-sheet.tsx
 #: src/components/things/edit-form.tsx
 #: src/components/things/size.tsx
 msgid "Enter a number."
@@ -11385,6 +11428,7 @@ msgstr "Khá"
 msgid "Fees & insurance"
 msgstr "Phí & bảo hiểm"
 
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/batch-builder.tsx
 msgid "Fewer"
 msgstr "Ít hơn"
@@ -12526,6 +12570,10 @@ msgstr "Đặt tên cho danh sách."
 msgid "Give the move a name."
 msgstr "Đặt tên cho lần chuyển nhà."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Give the name and its value, or remove the row."
+msgstr "Hãy nhập tên và giá trị của nó, hoặc xóa dòng này."
+
 #: src/components/import/target-step.tsx
 msgid "Give the new location a name."
 msgstr "Đặt tên cho địa điểm mới."
@@ -12774,6 +12822,10 @@ msgstr "Có phụ tùng thay thế"
 #: src/routes/_app/admin.status.tsx
 msgid "Have you kept the recovery kit?"
 msgstr "Bạn đã giữ bộ mã khôi phục chưa?"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Header name"
+msgstr "Tên tiêu đề"
 
 #: src/map/labels.ts
 msgid "Headphones"
@@ -14213,6 +14265,7 @@ msgstr "Ảnh riêng đầu tiên của nó sẽ thay thế ảnh này."
 msgid "Its ID arrives when it syncs."
 msgstr "ID của nó sẽ đến khi đồng bộ."
 
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/things/label-preview.tsx
 #: src/components/things/label-sheet.tsx
 msgid "Its ID is still being made. Try again in a moment."
@@ -14396,6 +14449,7 @@ msgid "Keep in notes"
 msgstr "Giữ trong ghi chú"
 
 #: src/components/inbox/reading-review.tsx
+#: src/components/label-webhook/connection-settings.tsx
 msgid "Keep it"
 msgstr "Giữ nó lại"
 
@@ -14656,6 +14710,10 @@ msgstr "Kept không kết nối được tới Paperless tại địa chỉ đó
 msgid "Kept couldn't reach that server. Check the host and port."
 msgstr "Kept không kết nối được tới máy chủ đó. Hãy kiểm tra máy chủ và cổng."
 
+#: src/components/label-webhook/words.ts
+msgid "Kept couldn't reach the receiver."
+msgstr "Kept không kết nối được với bộ nhận."
+
 #: src/components/services/invoice-suggestions.tsx
 msgid "Kept couldn't read the invoice. Type the lines."
 msgstr "Kept không đọc được hóa đơn. Hãy nhập các dòng."
@@ -14663,6 +14721,14 @@ msgstr "Kept không đọc được hóa đơn. Hãy nhập các dòng."
 #: src/components/inbox/room-review.tsx
 msgid "Kept couldn't read these photos. Retry, or take them again."
 msgstr "Kept không đọc được các ảnh này. Thử lại, hoặc chụp lại."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Kept couldn't save the webhook"
+msgstr "Kept không lưu được webhook"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Kept couldn't send the sample"
+msgstr "Kept không gửi được mẫu"
 
 #: src/components/mailin/mailbox-settings.tsx
 msgid "Kept couldn't sign in to the mailbox."
@@ -15201,6 +15267,10 @@ msgstr "Xem trước nhãn"
 msgid "Label printer, one label per thing"
 msgstr "Máy in nhãn, một nhãn cho mỗi đồ vật"
 
+#: src/components/history/labels.ts
+msgid "Label sent to the webhook"
+msgstr "Đã gửi nhãn tới webhook"
+
 #: src/components/labels/stock-picker.tsx
 #: src/routes/_print/label-test.tsx
 msgid "Label stock"
@@ -15209,6 +15279,36 @@ msgstr "Loại nhãn"
 #: src/components/labels/server-print.tsx
 msgid "Label to preview"
 msgstr "Nhãn để xem trước"
+
+#: src/components/label-webhook/connection-settings.tsx
+#: src/components/location-settings.tsx
+#: src/routes/_app/settings.location.$id.label-webhook.tsx
+msgid "Label webhook"
+msgstr "Webhook nhãn"
+
+#: src/components/history/labels.ts
+msgid "Label webhook changed"
+msgstr "Đã đổi webhook nhãn"
+
+#: src/components/history/labels.ts
+msgid "Label webhook connected"
+msgstr "Đã kết nối webhook nhãn"
+
+#: src/components/history/labels.ts
+msgid "Label webhook disconnected"
+msgstr "Đã ngắt webhook nhãn"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Label webhook removed"
+msgstr "Đã xóa webhook nhãn"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Label webhook saved"
+msgstr "Đã lưu webhook nhãn"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Label webhook set up"
+msgstr "Đã thiết lập webhook nhãn"
 
 #: src/components/labels/sheet-editor.tsx
 msgid "Label width"
@@ -15693,6 +15793,14 @@ msgstr "Cho phép bất kỳ ai có địa chỉ tạo tài khoản"
 #: src/components/labels/label-setup.tsx
 msgid "Letter"
 msgstr "Letter"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Letters, digits and _ . - only, up to 64 characters."
+msgstr "Chỉ gồm chữ cái, chữ số và _ . -, tối đa 64 ký tự."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Letters, digits and hyphens, starting with a letter. Not a name HTTP or Kept uses itself, such as Host, Cookie, Content-* or Kept-*."
+msgstr "Chữ cái, chữ số và dấu gạch ngang, bắt đầu bằng một chữ cái. Không phải tên mà HTTP hoặc chính Kept sử dụng, như Host, Cookie, Content-* hay Kept-*."
 
 #: src/components/notifications/settings/channels.tsx
 msgid "Letters, digits, - and _. On ntfy.sh anyone who knows it can read it, so make it hard to guess."
@@ -17369,6 +17477,7 @@ msgstr "Số tháng dạng số nguyên, ví dụ 24."
 #: src/components/app-shell.tsx
 #: src/components/hints/hint-copy.ts
 #: src/components/inbox/overflow-actions.tsx
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/batch-builder.tsx
 #: src/routes/_app/more.tsx
 msgid "More"
@@ -17730,6 +17839,7 @@ msgstr "tên"
 #: src/components/import/labels.ts
 #: src/components/import/target-step.tsx
 #: src/components/inbox/item-card.tsx
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/labels/label-setup.tsx
 #: src/components/labels/printer-editor.tsx
 #: src/components/labels/sheet-editor.tsx
@@ -18279,6 +18389,10 @@ msgstr "không"
 msgid "No"
 msgstr "Không"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No #fragment in the address."
+msgstr "Không dùng #fragment trong địa chỉ."
+
 #: src/routes/signin/index.tsx
 msgid "No account yet? Ask someone who uses this Kept to invite you. The invite link creates your account."
 msgstr "Chưa có tài khoản? Hãy nhờ người đang dùng Kept này mời bạn. Liên kết mời sẽ tạo tài khoản cho bạn."
@@ -18303,6 +18417,10 @@ msgstr "Không có AI nào chạy trong bản demo này"
 #: src/components/vehicles/lubelogger-import.tsx
 msgid "no amount of fuel"
 msgstr "không có lượng nhiên liệu"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No authentication"
+msgstr "Không xác thực"
 
 #: src/components/ops/status-tiles.tsx
 #: src/routes/_app/admin.backups.tsx
@@ -18483,6 +18601,10 @@ msgstr "Chưa có năm đầy đủ nào."
 #: src/routes/_app/admin.backups.tsx
 msgid "No good backup yet"
 msgstr "Chưa có bản sao lưu thành công nào"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No header"
+msgstr "Không có tiêu đề"
 
 #: src/components/history/timeline.tsx
 msgid "No history yet"
@@ -18757,6 +18879,10 @@ msgstr "Chưa có chế độ xem đã lưu. Hãy lọc danh sách, rồi lưu l
 #: src/components/ai/search-by-name.tsx
 msgid "No Search model is chosen, so search can't match by meaning: \"laptop\" won't find a MacBook Pro. Choose one under Advanced → Models."
 msgstr "Chưa chọn mô hình tìm kiếm nên tìm kiếm không khớp theo nghĩa được: “laptop” sẽ không tìm thấy MacBook Pro. Hãy chọn một mô hình trong Nâng cao → Mô hình."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No secret"
+msgstr "Không có mã bí mật"
 
 #: src/components/vehicles/recent-services.tsx
 #: src/components/vehicles/services-tab.tsx
@@ -19436,6 +19562,10 @@ msgstr "Chưa có gì trong đó: thêm các bộ phận của nó bên dưới.
 #: src/map/card.tsx
 msgid "Nothing in it yet."
 msgstr "Chưa có gì bên trong."
+
+#: src/components/ai/labels.ts
+msgid "nothing in the answer could be used"
+msgstr "không có gì trong câu trả lời dùng được"
 
 #: src/components/scan/outcome-sheet.tsx
 msgid "Nothing in the locations you belong to has this label."
@@ -20644,6 +20774,10 @@ msgstr "Mở hộp thoại in với {stockTitle}, tỉ lệ 100%. Sau đó Kept 
 msgid "Opens the print dialog: choose your label printer and this label size. Afterwards Kept asks \"Printed OK?\" and records the print date."
 msgstr "Mở hộp thoại in: chọn máy in nhãn của bạn và kích thước nhãn này. Sau đó Kept hỏi “Đã in xong?” và ghi lại ngày in."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Optional name and value pairs, sent in every request. For example a printer name or a label size."
+msgstr "Các cặp tên và giá trị tùy chọn, gửi kèm mỗi yêu cầu. Ví dụ tên máy in hoặc khổ nhãn."
+
 #: src/components/mailin/mailbox-settings.tsx
 msgid "Optional, comma-separated. A filter against noise, not a security check: a From address can be forged."
 msgstr "Không bắt buộc, phân tách bằng dấu phẩy. Bộ lọc chống thư rác, không phải kiểm tra bảo mật: địa chỉ From có thể bị giả mạo."
@@ -20715,6 +20849,10 @@ msgstr "Không bắt buộc. Chọn một cái, hoặc gõ tên mới."
 msgid "Optional. Saving takes the quantity off its count."
 msgstr "Không bắt buộc. Khi lưu, số lượng sẽ được trừ khỏi số lượng của nó."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Optional. Sent in the header above, and used to sign every request. For Authorization, enter the whole value, for example Bearer abc123."
+msgstr "Tùy chọn. Được gửi trong tiêu đề ở trên và dùng để ký mọi yêu cầu. Với Authorization, hãy nhập toàn bộ giá trị, ví dụ Bearer abc123."
+
 #: src/components/claims/claim-sheet.tsx
 msgid "Optional. Shown as \"Warranty saved you\" when the repair cost nothing."
 msgstr "Không bắt buộc. Hiển thị là \"Bảo hành đã giúp bạn tiết kiệm\" khi việc sửa chữa không tốn chi phí."
@@ -20722,6 +20860,10 @@ msgstr "Không bắt buộc. Hiển thị là \"Bảo hành đã giúp bạn ti�
 #: src/components/schedules/schedule-sheet.tsx
 msgid "Optional. The count starts here; today if you leave it."
 msgstr "Không bắt buộc. Đếm bắt đầu từ đây; nếu để trống thì là hôm nay."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Optional. The header the secret travels in, for example Authorization."
+msgstr "Tùy chọn. Tiêu đề mang mã bí mật, ví dụ Authorization."
 
 #: src/routes/signin/index.tsx
 msgid "or"
@@ -21124,6 +21266,20 @@ msgstr "Giấy tờ đang tắt ở mọi địa điểm. Quản trị viên b�
 #: src/components/documents/subject-paperwork.tsx
 msgid "Paperwork of {0}"
 msgstr "Giấy tờ của {0}"
+
+#. placeholder {0}: i + 1
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Parameter name {0}"
+msgstr "Tên tham số {0}"
+
+#. placeholder {0}: i + 1
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Parameter value {0}"
+msgstr "Giá trị tham số {0}"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Parameters"
+msgstr "Tham số"
 
 #: src/components/services/labels.ts
 msgid "Part"
@@ -22070,6 +22226,7 @@ msgstr "Thành phần cơ bản"
 
 #: src/components/filters/list-export.household.tsx
 #: src/components/home/checklist.tsx
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/server-print.tsx
 #: src/components/things/label-preview.tsx
 #: src/routes/_print/label-test.tsx
@@ -22093,6 +22250,14 @@ msgstr "In trang thử"
 msgid "Print again"
 msgstr "In lại"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Print goes back to the browser's print dialog for everyone here. The saved secret is deleted."
+msgstr "«In» quay lại hộp thoại in của trình duyệt với mọi người ở đây. Mã bí mật đã lưu sẽ bị xóa."
+
+#: src/components/label-webhook/print-dialog.tsx
+msgid "Print in browser instead"
+msgstr "Thay vào đó, in trong trình duyệt"
+
 #: src/components/reports/print-sheet.tsx
 msgid "Print inventory"
 msgstr "In danh mục đồ đạc"
@@ -22109,6 +22274,10 @@ msgstr "In ra hoặc lưu trong trình quản lý mật khẩu. Bất kỳ ai c�
 #: src/routes/_app/p.$id.tsx
 msgid "Print its label"
 msgstr "In nhãn của nó"
+
+#: src/components/label-webhook/print-dialog.tsx
+msgid "Print label"
+msgstr "In nhãn"
 
 #: src/components/hints/hint-copy.ts
 #: src/components/moving/move-screen.tsx
@@ -22171,6 +22340,10 @@ msgstr "In trang thử trên giấy thường, đặt lên một tờ nhãn trư
 msgid "Print their labels"
 msgstr "In nhãn của chúng"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Print then sends the label's data (name, short code, place) to an address you run, such as a print bridge or n8n. Kept doesn't talk to the printer itself."
+msgstr "Khi đó «In» sẽ gửi dữ liệu của nhãn (tên, mã ngắn, vị trí) đến một địa chỉ do bạn vận hành, chẳng hạn cầu nối in hoặc n8n. Kept không tự giao tiếp với máy in."
+
 #: src/components/labels/pending-prompt.tsx
 msgid "Print these"
 msgstr "In những cái này"
@@ -22182,6 +22355,10 @@ msgstr "In danh sách này"
 #: src/components/home/checklist.tsx
 msgid "Print your first label"
 msgstr "In nhãn đầu tiên của bạn"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Printable characters, no space at the start or end, at most 512."
+msgstr "Ký tự in được, không có khoảng trắng ở đầu hoặc cuối, tối đa 512."
 
 #: src/components/ops/kit-download.tsx
 msgid "Printable page"
@@ -23394,6 +23571,11 @@ msgstr "Xóa thành viên…"
 msgid "Remove page context"
 msgstr "Xóa ngữ cảnh trang"
 
+#. placeholder {0}: i + 1
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove parameter {0}"
+msgstr "Xóa tham số {0}"
+
 #. placeholder {0}: fmt.num(i + 1)
 #: src/components/capture/room-tray.tsx
 #: src/components/things/photo-edit.tsx
@@ -23403,6 +23585,10 @@ msgstr "Xóa ảnh {0}"
 #: src/components/location-position.tsx
 msgid "Remove position"
 msgstr "Xóa vị trí"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove secret"
+msgstr "Xóa mã bí mật"
 
 #: src/routes/gallery.tsx
 msgid "Remove Selina from this home?"
@@ -23431,6 +23617,10 @@ msgstr "Xóa giới hạn"
 #: src/components/fuel/fuel-tab.tsx
 msgid "Remove the fill of {what} on {day}?"
 msgstr "Xóa lần đổ của {what} vào {day}?"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove the label webhook?"
+msgstr "Xóa webhook nhãn?"
 
 #. placeholder {0}: l.thing.name ?? ''
 #: src/components/things/links.tsx
@@ -23512,6 +23702,10 @@ msgstr "Xóa định giá này?"
 #: src/components/warranties/warranty-sheet.tsx
 msgid "Remove this warranty?"
 msgstr "Xóa bảo hành này?"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove webhook"
+msgstr "Xóa webhook"
 
 #: src/routes/gallery.tsx
 msgid "Removed"
@@ -23759,6 +23953,10 @@ msgstr "Báo cáo"
 #: src/components/ops/status-tiles.tsx
 msgid "Repository check"
 msgstr "Kiểm tra kho lưu trữ"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Requests are sent unsigned and without authentication."
+msgstr "Các yêu cầu được gửi không có chữ ký và không xác thực."
 
 #: src/routes/_app/settings.location.$id.members.tsx
 msgid "Require two-factor"
@@ -24350,6 +24548,7 @@ msgstr "Chảo vệ tinh"
 #: src/components/inbox/reading-review.tsx
 #: src/components/incidents/incident-sheet.tsx
 #: src/components/kits/kit-section.tsx
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/labels/print-server-settings.tsx
 #: src/components/labels/printer-editor.tsx
 #: src/components/labels/sheet-editor.tsx
@@ -24457,6 +24656,10 @@ msgstr "Lưu chỉ số"
 msgid "Save the details you type again and again, and share them with your locations. Start one here, or use Save as template on a thing."
 msgstr "Lưu những thông tin bạn nhập đi nhập lại, và chia sẻ chúng với các địa điểm của bạn. Tạo một mẫu tại đây, hoặc dùng Lưu dưới dạng mẫu trên một đồ vật."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Save the webhook again"
+msgstr "Lưu lại webhook"
+
 #: src/components/filters/views.tsx
 msgid "Save view"
 msgstr "Lưu chế độ xem"
@@ -24476,6 +24679,10 @@ msgstr "Lưu chế độ xem"
 #: src/routes/_app/settings.location.$id.track.tsx
 msgid "Saved"
 msgstr "Đã lưu"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Saved – leave empty to keep it."
+msgstr "Đã lưu – để trống để giữ nguyên."
 
 #. placeholder {0}: name.trim()
 #: src/components/schedules/schedule-sheet.tsx
@@ -24528,6 +24735,10 @@ msgstr "Chỉ mục đã lưu"
 #: src/components/search/saved-views.tsx
 msgid "Saved searches"
 msgstr "Tìm kiếm đã lưu"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Saved settings need to be saved again"
+msgstr "Cần lưu lại các thiết lập đã lưu"
 
 #: src/components/things/label-preview.tsx
 msgid "Saved the label image"
@@ -25169,6 +25380,11 @@ msgstr "Tầng hai"
 msgid "Secret"
 msgstr "Bí mật"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgctxt "webhook secret"
+msgid "Secret"
+msgstr "Mã bí mật"
+
 #: src/components/ops/backup-target-form.tsx
 msgid "Secret access key"
 msgstr "Khóa truy cập bí mật"
@@ -25200,6 +25416,10 @@ msgstr "Chính sách bí mật đã thay đổi"
 #: src/components/history/labels.ts
 msgid "Secret revealed"
 msgstr "Đã tiết lộ bí mật"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Secret saved"
+msgstr "Đã lưu mã bí mật"
 
 #: src/components/registries/field-list.tsx
 msgid "secret text"
@@ -25431,6 +25651,10 @@ msgstr "Người gửi không được phép"
 #: src/routes/_app/admin.status.tsx
 msgid "Sending"
 msgstr "Đang gửi"
+
+#: src/components/label-webhook/print-dialog.tsx
+msgid "Sending…"
+msgstr "Đang gửi…"
 
 #: src/components/history/labels.ts
 msgid "Sent a label to the print server"
@@ -25685,6 +25909,10 @@ msgstr "Thiết lập"
 #: src/components/places/rack.tsx
 msgid "Set up {name} as a rack"
 msgstr "Thiết lập {name} thành tủ rack"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Set up a webhook"
+msgstr "Thiết lập webhook"
 
 #: src/components/sign-in-security.household.tsx
 msgid "Set up again"
@@ -26251,6 +26479,10 @@ msgstr "Đăng ký"
 #: src/routes/invite.tsx
 msgid "Sign-up is closed on this server, and this invite is your way in. It works once."
 msgstr "Máy chủ này đã đóng đăng ký, và lời mời này là cách để bạn vào. Lời mời chỉ dùng được một lần."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Signature only"
+msgstr "Chỉ chữ ký"
 
 #: src/routes/_app/settings.index.tsx
 msgid "Signed in {since}"
@@ -27539,6 +27771,10 @@ msgstr "Đã gửi bản thử: máy chủ của bạn đã phản hồi mã {co
 msgid "Test used {0} tokens with <0>{1}</0>"
 msgstr "Kiểm tra đã dùng {0} token với <0>{1}</0>"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Test webhook"
+msgstr "Kiểm tra webhook"
+
 #: src/components/history/labels.ts
 msgid "Tested an AI provider"
 msgstr "Đã kiểm tra một nhà cung cấp AI"
@@ -27579,6 +27815,7 @@ msgstr "Địa chỉ đó không trả lời như Paperless-ngx."
 msgid "That address is on a private network, which this server doesn't allow."
 msgstr "Địa chỉ đó nằm trên mạng riêng, mà máy chủ này không cho phép."
 
+#: src/components/label-webhook/words.ts
 #: src/components/mailin/mailbox-settings.tsx
 #: src/components/paperless/words.ts
 msgid "That address is on a private network. An instance admin can allow it in Admin → Settings."
@@ -27696,6 +27933,10 @@ msgstr "Tên đó đã có trong danh sách này. Thay vào đó, hãy gộp hai
 #: src/routes/_app/admin.settings.tsx
 msgid "That name is already listed."
 msgstr "Tên đó đã được liệt kê."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "That name is used twice."
+msgstr "Tên này bị dùng hai lần."
 
 #: src/routes/signin/two-factor.tsx
 msgid "That passkey couldn't confirm it's you. Use a code instead."
@@ -28161,6 +28402,10 @@ msgstr "Khóa đã được thay mới hoặc cài đặt sao lưu đã thay đ�
 msgid "The label as it prints: {0}"
 msgstr "Nhãn như khi in: {0}"
 
+#: src/components/label-webhook/print-dialog.tsx
+msgid "The label wasn't sent"
+msgstr "Nhãn chưa được gửi"
+
 #: src/components/mailin/mailbox-settings.tsx
 msgid "The last check failed"
 msgstr "Lần kiểm tra gần nhất đã thất bại"
@@ -28481,6 +28726,10 @@ msgstr "Giá đã trả cho một cái, như đã ghi trong lần mua của nó.
 msgid "The print server could not print the label."
 msgstr "Máy chủ in không in được nhãn."
 
+#: src/components/label-webhook/print-dialog.tsx
+msgid "The printer didn't take the label"
+msgstr "Máy in không nhận nhãn"
+
 #: src/components/labels/server-print.tsx
 msgid "The printer finished all labels."
 msgstr "Máy in đã in xong tất cả nhãn."
@@ -28569,6 +28818,35 @@ msgstr "Các chỉ số vốn đã tính bằng {toLabel}. Mọi giá trị gi�
 msgid "The receipt and its other things stay as they are."
 msgstr "Biên lai và các đồ vật khác vẫn giữ nguyên."
 
+#. placeholder {0}: result.status
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The receiver answered {0}."
+msgstr "Bộ nhận phản hồi {0}."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver answered {status} and refused the label."
+msgstr "Bộ nhận phản hồi {status} và từ chối nhãn."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver answered with a redirect, which Kept doesn't follow. Use the address it leads to."
+msgstr "Bộ nhận trả lời bằng một chuyển hướng mà Kept không đi theo. Hãy dùng địa chỉ mà nó dẫn tới."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver didn't answer in time."
+msgstr "Bộ nhận không phản hồi kịp thời."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver didn't take the label."
+msgstr "Bộ nhận không nhận nhãn."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The receiver didn't take the sample"
+msgstr "Bộ nhận không nhận mẫu"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The receiver took the sample"
+msgstr "Bộ nhận đã nhận mẫu"
+
 #: src/routes/_app/admin.status.tsx
 msgid "The recovery kit changed since you downloaded it"
 msgstr "Bộ khôi phục đã thay đổi kể từ khi bạn tải xuống"
@@ -28614,9 +28892,29 @@ msgstr "Hàng không có loại nên không có trường nào; giữ trong ghi 
 msgid "The same as row {row}, so it's skipped."
 msgstr "Giống hàng {row} nên bị bỏ qua."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The saved secret is removed"
+msgstr "Mã bí mật đã lưu sẽ bị xóa"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The saved webhook can't be read, either because it no longer matches its sealed copy or because this server's secret key changed, so Print can't send. Fill it in again and save to repair it, or remove it. The saved secret and parameters are not kept: enter them again."
+msgstr "Không đọc được webhook đã lưu, do nó không còn khớp với bản sao niêm phong hoặc do khóa bí mật của máy chủ này đã thay đổi, nên «In» không thể gửi. Hãy điền lại và lưu để sửa, hoặc xóa nó. Mã bí mật đã lưu và các tham số không được giữ lại: hãy nhập lại."
+
 #: src/components/scan/scanner-view.tsx
 msgid "The scanner didn't start."
 msgstr "Máy quét không khởi động được."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The secret field was emptied: enter the secret again."
+msgstr "Ô mã bí mật đã bị xóa trống: hãy nhập lại mã bí mật."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The secret is removed when you save."
+msgstr "Mã bí mật sẽ bị xóa khi bạn lưu."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The secret is sent in clear text"
+msgstr "Mã bí mật được gửi dưới dạng văn bản thuần"
 
 #: src/components/import/kept-choices.tsx
 msgid "The secrets will be imported"
@@ -28689,6 +28987,10 @@ msgstr "Bản thử chưa đến"
 #: src/components/ai/paste-key.tsx
 msgid "The test didn't run"
 msgstr "Lần kiểm tra đã không chạy"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The test sends a real sample label to the saved address. The receiver may really print a label."
+msgstr "Bài kiểm tra gửi một nhãn mẫu thật đến địa chỉ đã lưu. Bộ nhận có thể in nhãn thật."
 
 #: src/components/lending/polite-reminder.ts
 msgid "the thing"
@@ -29079,6 +29381,10 @@ msgstr "Địa chỉ này không dẫn đến một trang trong Kept. Liên kế
 #: src/components/paperless/connection-settings.tsx
 msgid "This address is plain http, so the token travels unencrypted on your network. Use https if Paperless has it."
 msgstr "Địa chỉ này dùng http thuần, nên token sẽ truyền không mã hóa trên mạng của bạn. Hãy dùng https nếu Paperless có hỗ trợ."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "This address starts with http://, so anyone on the network path can read the secret and the label data. Use an https:// address if the receiver offers one."
+msgstr "Địa chỉ này bắt đầu bằng http://, nên bất kỳ ai trên đường truyền mạng đều có thể đọc mã bí mật và dữ liệu của nhãn. Hãy dùng địa chỉ https:// nếu bộ nhận hỗ trợ."
 
 #: src/components/import/archive-step.tsx
 msgid "This archive is too large to import."
@@ -29677,6 +29983,10 @@ msgstr "Bên trái"
 msgid "To the new house"
 msgstr "Đến nhà mới"
 
+#: src/components/label-webhook/print-dialog.tsx
+msgid "To the printer"
+msgstr "Đến máy in"
+
 #: src/components/places/compartments.tsx
 msgid "To the right"
 msgstr "Bên phải"
@@ -29962,6 +30272,7 @@ msgstr "Các đồ vật và vị trí đã vứt sẽ ở đây 30 ngày rồi 
 #: src/components/capture/reading-target.tsx
 #: src/components/export/export-list.tsx
 #: src/components/import/archive-step.tsx
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/page.tsx
 #: src/components/reports/progress.tsx
 #: src/components/scan/scan-photos.tsx
@@ -30647,6 +30958,7 @@ msgstr "Bỏ ghim {name}"
 #: src/components/sheet/sheet-view.tsx
 #: src/components/things/pickers.tsx
 #: src/routes/_app/locations.new.tsx
+#: src/routes/_app/p.$id.tsx
 #: src/routes/s.$token.tsx
 msgid "Unplaced"
 msgstr "Chưa có vị trí"
@@ -30721,6 +31033,7 @@ msgstr "Cho đến khi bạn nhập mã từ ứng dụng mới, ứng dụng hi
 #: src/components/things/action-menu.tsx
 #: src/components/things/contents.tsx
 #: src/components/things/drop-files.tsx
+#: src/components/things/header.tsx
 #: src/components/things/links.tsx
 #: src/components/things/photo-edit.tsx
 #: src/components/things/pickers.tsx
@@ -31118,6 +31431,7 @@ msgid "Valuations"
 msgstr "Định giá"
 
 #: src/components/history/labels.ts
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/money/value-section.tsx
 #: src/components/things/thing-screen.tsx
 msgid "Value"
@@ -31596,6 +31910,10 @@ msgstr "Webhook"
 msgid "Webhook added"
 msgstr "Đã thêm webhook"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Webhook address"
+msgstr "Địa chỉ webhook"
+
 #: src/components/history/labels.ts
 msgid "Webhook changed"
 msgstr "Đã thay đổi webhook"
@@ -32043,6 +32361,10 @@ msgstr "Nơi nó từng ở vẫn còn trong thùng rác, nên giờ nó nằm t
 msgid "Where Kept posts. Only its host is shown after this."
 msgstr "Nơi Kept gửi tới. Sau bước này chỉ hiển thị máy chủ của nó."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Where Kept sends the label. For example https://labels.example.com/print."
+msgstr "Nơi Kept gửi nhãn. Ví dụ https://labels.example.com/print."
+
 #: src/components/admin/embeddings-source.tsx
 msgid "Where meaning comes from"
 msgstr "Ý nghĩa đến từ đâu"
@@ -32271,6 +32593,10 @@ msgstr "Khi bật “Gợi ý vị trí của tôi”, Chụp sẽ chọn địa
 #: src/components/export/export-sheet.tsx
 msgid "with the inventory PDF"
 msgstr "kèm PDF danh sách đồ vật"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Without a header name, the secret only signs the request (Kept-Signature). It is not sent as a header."
+msgstr "Không có tên tiêu đề, mã bí mật chỉ ký yêu cầu (Kept-Signature). Nó không được gửi dưới dạng tiêu đề."
 
 #: src/components/home/checklist.tsx
 msgid "Without it, Kept sends no sign-in links, password resets, email invites or reminders."

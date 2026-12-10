@@ -127,6 +127,15 @@ export const CIPHERTEXTS: readonly SealedColumn[] = Object.freeze([
     idColumn: 'location_id',
     ciphertextColumn: 'config_ciphertext',
   }),
+  // 1.14.13 (kept#624, migration 0192): a location's label webhook, its optional secret sealed with
+  // AAD `label_webhooks|<id>|config` (label-webhook/config.ts).
+  sealedColumn({
+    name: 'label webhooks',
+    table: 'public.label_webhooks',
+    aadTable: 'label_webhooks',
+    fieldKey: { constant: 'config' },
+    ciphertextColumn: 'config_ciphertext',
+  }),
 ]);
 
 /**

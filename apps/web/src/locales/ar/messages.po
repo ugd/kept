@@ -272,6 +272,11 @@ msgstr "{0, plural, zero {لا عناصر} one {عنصر واحد} two {عنصر
 msgid "{0, plural, one {# label read so far.} other {# labels read so far.}}"
 msgstr "{0, plural, zero {لم يُقرأ أي ملصق بعد.} one {قُرئ ملصق واحد حتى الآن.} two {قُرئ ملصقان حتى الآن.} few {قُرئت # ملصقات حتى الآن.} many {قُرئ # ملصقًا حتى الآن.} other {قُرئ # ملصق حتى الآن.}}"
 
+#. placeholder {0}: sent.copies ?? 1
+#: src/components/label-webhook/print-dialog.tsx
+msgid "{0, plural, one {# label sent to the printer} other {# labels sent to the printer}}"
+msgstr "{0, plural, zero {لم يُرسل أي ملصق إلى الطابعة} one {أُرسل ملصق واحد إلى الطابعة} two {أُرسل ملصقان إلى الطابعة} few {أُرسلت # ملصقات إلى الطابعة} many {أُرسل # ملصقًا إلى الطابعة} other {أُرسل # ملصق إلى الطابعة}}"
+
 #. placeholder {0}: r.lines.length
 #: src/components/inbox/receipt-review.tsx
 msgid "{0, plural, one {# line} other {# lines}}"
@@ -4065,6 +4070,10 @@ msgstr "أضف بندًا"
 msgid "Add a logo"
 msgstr "أضف شعارًا"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Add a parameter"
+msgstr "أضف معلمة"
+
 #: src/components/kits/kit-section.tsx
 msgid "Add a part"
 msgstr "أضف جزءًا"
@@ -4638,6 +4647,10 @@ msgstr "الالتقاط بالذكاء الاصطناعي متوقف في <0>{0
 msgid "AI for <0>{who}</0> was paused by hand. Resume it, and the photos waiting are named now, oldest first."
 msgstr "أُوقف الذكاء الاصطناعي لـ<0>{who}</0> يدويًا. استأنفه، فتُسمّى الصور المنتظرة الآن، الأقدم أولًا."
 
+#: src/components/ai/extraction-status.tsx
+msgid "AI found nothing in this photo"
+msgstr "لم يجد الذكاء الاصطناعي شيئًا في هذه الصورة"
+
 #: src/components/ai/caps.tsx
 msgid "AI here is then limited only by the other caps that apply."
 msgstr "عندها لا يحدّ الذكاء الاصطناعي هنا إلا الحدود الأخرى المطبّقة."
@@ -4754,7 +4767,7 @@ msgstr "سيقرأ الذكاء الاصطناعي الصورة مجددًا"
 
 #: src/components/ai/ai-line.tsx
 msgid "AI, {provider}, {tokens} tokens"
-msgstr "ذكاء اصطناعي، {provider}، {tokens} رمزًا"
+msgstr "ذكاء اصطناعي، {provider}، {tokens} رمز"
 
 #: src/components/vehicles/starter-schedules.tsx
 msgid "Air filter"
@@ -5477,6 +5490,7 @@ msgstr "٨ أحرف على الأقل. بضع كلمات لا رابط بينه�
 msgid "At most {max} characters."
 msgstr "{max} حرف على الأكثر."
 
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/schedules/schedule-sheet.tsx
 #: src/components/things/create-sheet.tsx
 msgid "At most 200 characters."
@@ -5489,6 +5503,10 @@ msgstr "٣٠٠ حرف على الأكثر."
 #: src/components/services/log-service-sheet.tsx
 msgid "At most 50 lines."
 msgstr "٥٠ بندًا على الأكثر."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "At most 500 characters."
+msgstr "500 حرف كحد أقصى."
 
 #: src/components/connections/token-create.tsx
 #: src/components/templates/template-sheet.tsx
@@ -6797,6 +6815,10 @@ msgstr "غيّر السعر الساري من {day}"
 msgid "Change the type"
 msgstr "تغيير النوع"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Change the webhook"
+msgstr "غيّر خطاف الويب"
+
 #: src/components/things/retype-sheet.tsx
 msgid "Change type"
 msgstr "تغيير النوع"
@@ -6821,6 +6843,11 @@ msgstr "تغيير بريدك الإلكتروني"
 #: src/components/sheet/labels.ts
 msgid "Changed"
 msgstr "آخر تعديل"
+
+#. placeholder {0}: fmt.relative(w.updatedAt)
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Changed {0}"
+msgstr "عُدّل {0}"
 
 #: src/components/codes/own-codes.tsx
 msgid "Changed {code} to {to}"
@@ -6965,6 +6992,10 @@ msgstr "تظهر هنا تغييرات هذا المكان، الأحدث أول
 #: src/components/history/timeline.tsx
 msgid "Changes to this thing show here, newest first."
 msgstr "تظهر هنا تغييرات هذا الشيء، الأحدث أولًا."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Changing the URL or header removes the saved secret — enter it again to keep signing."
+msgstr "تغيير الرابط أو الترويسة يزيل السر المحفوظ — أدخله مجددًا لتستمر في التوقيع."
 
 #: src/components/hints/hint-copy.ts
 msgid "Chapter {c} of {n}"
@@ -8117,6 +8148,7 @@ msgstr "نُسخ إلى Kept"
 msgid "Copied, logged"
 msgstr "نُسخ، سُجّل"
 
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/server-print.tsx
 msgid "Copies"
 msgstr "عدد النسخ"
@@ -8562,6 +8594,10 @@ msgstr "تعذّرت قراءة الفاتورة"
 #: src/components/scan/scan-photos.tsx
 msgid "Couldn't read the photo"
 msgstr "تعذّرت قراءة الصورة"
+
+#: src/components/inbox/labels.ts
+msgid "Couldn't read this photo (nothing in the answer could be used)"
+msgstr "تعذّرت قراءة هذه الصورة (لم يكن في الإجابة ما يمكن استخدامه)"
 
 #: src/components/inbox/labels.ts
 msgid "Couldn't read this photo (provider error)"
@@ -9761,6 +9797,10 @@ msgstr "هل تريد قطع الاتصال بخادم الطباعة؟"
 msgid "Disconnected by the app"
 msgstr "قطعه التطبيق"
 
+#: src/map/labels.ts
+msgid "Dishwasher"
+msgstr "غسالة صحون"
+
 #: src/components/ops/status-tiles.tsx
 msgid "Disk"
 msgstr "القرص"
@@ -10676,8 +10716,11 @@ msgstr "أدخل رقمًا، مثل ٥٢٣٤٠."
 msgid "Enter a number, like 60250."
 msgstr "أدخل رقمًا، مثل ٦٠٢٥٠."
 
+#: src/components/ai/caps.tsx
+#: src/components/ai/prices.tsx
 #: src/components/labels/sheet-editor.tsx
 #: src/components/places/place-fields.tsx
+#: src/components/templates/template-sheet.tsx
 #: src/components/things/edit-form.tsx
 #: src/components/things/size.tsx
 msgid "Enter a number."
@@ -11385,6 +11428,7 @@ msgstr "مقبول"
 msgid "Fees & insurance"
 msgstr "رسوم وتأمين"
 
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/batch-builder.tsx
 msgid "Fewer"
 msgstr "أقل"
@@ -12526,6 +12570,10 @@ msgstr "أعطِ القائمة اسمًا."
 msgid "Give the move a name."
 msgstr "أعطِ الانتقال اسمًا."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Give the name and its value, or remove the row."
+msgstr "أدخل الاسم وقيمته، أو أزل الصف."
+
 #: src/components/import/target-step.tsx
 msgid "Give the new location a name."
 msgstr "سمِّ الموقع الجديد."
@@ -12774,6 +12822,10 @@ msgstr "من قطع غياره"
 #: src/routes/_app/admin.status.tsx
 msgid "Have you kept the recovery kit?"
 msgstr "هل حفظت حقيبة الاسترداد؟"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Header name"
+msgstr "اسم الترويسة"
 
 #: src/map/labels.ts
 msgid "Headphones"
@@ -14213,6 +14265,7 @@ msgstr "تحلّ أول صورة خاصة به محل هذه الصورة."
 msgid "Its ID arrives when it syncs."
 msgstr "يصل معرّفه عند المزامنة."
 
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/things/label-preview.tsx
 #: src/components/things/label-sheet.tsx
 msgid "Its ID is still being made. Try again in a moment."
@@ -14396,6 +14449,7 @@ msgid "Keep in notes"
 msgstr "احفظه في الملاحظات"
 
 #: src/components/inbox/reading-review.tsx
+#: src/components/label-webhook/connection-settings.tsx
 msgid "Keep it"
 msgstr "إبقاؤها"
 
@@ -14656,6 +14710,10 @@ msgstr "تعذّر على Kept الوصول إلى Paperless على ذلك ال�
 msgid "Kept couldn't reach that server. Check the host and port."
 msgstr "تعذّر على Kept الوصول إلى هذا الخادم. تحقق من الخادم والمنفذ."
 
+#: src/components/label-webhook/words.ts
+msgid "Kept couldn't reach the receiver."
+msgstr "تعذّر على Kept الوصول إلى المستقبِل."
+
 #: src/components/services/invoice-suggestions.tsx
 msgid "Kept couldn't read the invoice. Type the lines."
 msgstr "تعذّر على Kept قراءة الفاتورة. اكتب البنود."
@@ -14663,6 +14721,14 @@ msgstr "تعذّر على Kept قراءة الفاتورة. اكتب البنو�
 #: src/components/inbox/room-review.tsx
 msgid "Kept couldn't read these photos. Retry, or take them again."
 msgstr "تعذّر على Kept قراءة هذه الصور. أعد المحاولة، أو التقطها من جديد."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Kept couldn't save the webhook"
+msgstr "تعذّر على Kept حفظ خطاف الويب"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Kept couldn't send the sample"
+msgstr "تعذّر على Kept إرسال العيّنة"
 
 #: src/components/mailin/mailbox-settings.tsx
 msgid "Kept couldn't sign in to the mailbox."
@@ -15201,6 +15267,10 @@ msgstr "معاينة الملصق"
 msgid "Label printer, one label per thing"
 msgstr "طابعة ملصقات، ملصق لكل شيء"
 
+#: src/components/history/labels.ts
+msgid "Label sent to the webhook"
+msgstr "أُرسل الملصق إلى خطاف الويب"
+
 #: src/components/labels/stock-picker.tsx
 #: src/routes/_print/label-test.tsx
 msgid "Label stock"
@@ -15209,6 +15279,36 @@ msgstr "نوع الملصقات"
 #: src/components/labels/server-print.tsx
 msgid "Label to preview"
 msgstr "الملصق المراد معاينته"
+
+#: src/components/label-webhook/connection-settings.tsx
+#: src/components/location-settings.tsx
+#: src/routes/_app/settings.location.$id.label-webhook.tsx
+msgid "Label webhook"
+msgstr "خطاف ويب للملصقات"
+
+#: src/components/history/labels.ts
+msgid "Label webhook changed"
+msgstr "تغيّر خطاف الويب للملصقات"
+
+#: src/components/history/labels.ts
+msgid "Label webhook connected"
+msgstr "رُبط خطاف الويب للملصقات"
+
+#: src/components/history/labels.ts
+msgid "Label webhook disconnected"
+msgstr "فُصل خطاف الويب للملصقات"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Label webhook removed"
+msgstr "أُزيل خطاف الويب للملصقات"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Label webhook saved"
+msgstr "حُفظ خطاف الويب للملصقات"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Label webhook set up"
+msgstr "أُعدّ خطاف الويب للملصقات"
 
 #: src/components/labels/sheet-editor.tsx
 msgid "Label width"
@@ -15693,6 +15793,14 @@ msgstr "السماح لأي شخص لديه العنوان بإنشاء حساب
 #: src/components/labels/label-setup.tsx
 msgid "Letter"
 msgstr "Letter"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Letters, digits and _ . - only, up to 64 characters."
+msgstr "أحرف وأرقام و _ . - فقط، حتى 64 حرفًا."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Letters, digits and hyphens, starting with a letter. Not a name HTTP or Kept uses itself, such as Host, Cookie, Content-* or Kept-*."
+msgstr "أحرف وأرقام وشرطات، وتبدأ بحرف. ليس اسمًا يستخدمه HTTP أو Kept نفسه، مثل Host وCookie وContent-* وKept-*."
 
 #: src/components/notifications/settings/channels.tsx
 msgid "Letters, digits, - and _. On ntfy.sh anyone who knows it can read it, so make it hard to guess."
@@ -17369,6 +17477,7 @@ msgstr "عدد الأشهر كعدد صحيح، مثل ٢٤."
 #: src/components/app-shell.tsx
 #: src/components/hints/hint-copy.ts
 #: src/components/inbox/overflow-actions.tsx
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/batch-builder.tsx
 #: src/routes/_app/more.tsx
 msgid "More"
@@ -17730,6 +17839,7 @@ msgstr "الاسم"
 #: src/components/import/labels.ts
 #: src/components/import/target-step.tsx
 #: src/components/inbox/item-card.tsx
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/labels/label-setup.tsx
 #: src/components/labels/printer-editor.tsx
 #: src/components/labels/sheet-editor.tsx
@@ -18279,6 +18389,10 @@ msgstr "لا"
 msgid "No"
 msgstr "لا"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No #fragment in the address."
+msgstr "لا يُسمح بـ #fragment في العنوان."
+
 #: src/routes/signin/index.tsx
 msgid "No account yet? Ask someone who uses this Kept to invite you. The invite link creates your account."
 msgstr "ليس لديك حساب بعد؟ اطلب من أحد مستخدمي Kept هذا أن يدعوك. رابط الدعوة ينشئ حسابك."
@@ -18303,6 +18417,10 @@ msgstr "لا يعمل الذكاء الاصطناعي في هذا العرض ا�
 #: src/components/vehicles/lubelogger-import.tsx
 msgid "no amount of fuel"
 msgstr "لا كمية وقود"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No authentication"
+msgstr "بلا مصادقة"
 
 #: src/components/ops/status-tiles.tsx
 #: src/routes/_app/admin.backups.tsx
@@ -18483,6 +18601,10 @@ msgstr "لا سنوات كاملة بعد."
 #: src/routes/_app/admin.backups.tsx
 msgid "No good backup yet"
 msgstr "لا نسخ احتياطي سليم بعد"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No header"
+msgstr "بلا ترويسة"
 
 #: src/components/history/timeline.tsx
 msgid "No history yet"
@@ -18757,6 +18879,10 @@ msgstr "لا توجد عروض محفوظة بعد. صفِّ القائمة ثم
 #: src/components/ai/search-by-name.tsx
 msgid "No Search model is chosen, so search can't match by meaning: \"laptop\" won't find a MacBook Pro. Choose one under Advanced → Models."
 msgstr "لم يُختر نموذج للبحث، فلا يطابق البحث بالمعنى: كلمة «لابتوب» لن تجد MacBook Pro. اختر نموذجًا من «متقدم ← النماذج»."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "No secret"
+msgstr "بلا سر"
 
 #: src/components/vehicles/recent-services.tsx
 #: src/components/vehicles/services-tab.tsx
@@ -19436,6 +19562,10 @@ msgstr "لا شيء فيه بعد: أضف أجزاءه أدناه."
 #: src/map/card.tsx
 msgid "Nothing in it yet."
 msgstr "لا شيء فيه بعد."
+
+#: src/components/ai/labels.ts
+msgid "nothing in the answer could be used"
+msgstr "لم يكن في الإجابة ما يمكن استخدامه"
 
 #: src/components/scan/outcome-sheet.tsx
 msgid "Nothing in the locations you belong to has this label."
@@ -20644,6 +20774,10 @@ msgstr "يفتح نافذة الطباعة على {stockTitle} بمقياس 100%
 msgid "Opens the print dialog: choose your label printer and this label size. Afterwards Kept asks \"Printed OK?\" and records the print date."
 msgstr "يفتح نافذة الطباعة: اختر طابعة الملصقات ومقاس هذا الملصق. بعدها يسألك Kept «هل طُبعت جيدًا؟» ويسجّل تاريخ الطباعة."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Optional name and value pairs, sent in every request. For example a printer name or a label size."
+msgstr "أزواج اختيارية من الاسم والقيمة تُرسل مع كل طلب، مثل اسم الطابعة أو مقاس الملصق."
+
 #: src/components/mailin/mailbox-settings.tsx
 msgid "Optional, comma-separated. A filter against noise, not a security check: a From address can be forged."
 msgstr "اختياري، مفصول بفواصل. فلتر ضد الإزعاج وليس فحصًا أمنيًا: يمكن تزوير عنوان المرسل."
@@ -20715,6 +20849,10 @@ msgstr "اختياري. اختر واحدًا، أو اكتب اسمًا جدي�
 msgid "Optional. Saving takes the quantity off its count."
 msgstr "اختياري. عند الحفظ تُخصم الكمية من عدده."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Optional. Sent in the header above, and used to sign every request. For Authorization, enter the whole value, for example Bearer abc123."
+msgstr "اختياري. يُرسل في الترويسة أعلاه ويُستخدم لتوقيع كل طلب. مع Authorization، أدخل القيمة كاملة، مثل Bearer abc123."
+
 #: src/components/claims/claim-sheet.tsx
 msgid "Optional. Shown as \"Warranty saved you\" when the repair cost nothing."
 msgstr "اختياري. يظهر بعبارة \"وفّر لك الضمان\" عندما لا يكلّف الإصلاح شيئًا."
@@ -20722,6 +20860,10 @@ msgstr "اختياري. يظهر بعبارة \"وفّر لك الضمان\" ع�
 #: src/components/schedules/schedule-sheet.tsx
 msgid "Optional. The count starts here; today if you leave it."
 msgstr "اختياري. يبدأ العدّ من هنا، ومن اليوم إن تركته."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Optional. The header the secret travels in, for example Authorization."
+msgstr "اختياري. الترويسة التي يُرسل فيها السر، مثل Authorization."
 
 #: src/routes/signin/index.tsx
 msgid "or"
@@ -21124,6 +21266,20 @@ msgstr "الأوراق متوقفة في كل المواقع. يشغّلها ا�
 #: src/components/documents/subject-paperwork.tsx
 msgid "Paperwork of {0}"
 msgstr "أوراق {0}"
+
+#. placeholder {0}: i + 1
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Parameter name {0}"
+msgstr "اسم المعلمة {0}"
+
+#. placeholder {0}: i + 1
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Parameter value {0}"
+msgstr "قيمة المعلمة {0}"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Parameters"
+msgstr "المعلمات"
 
 #: src/components/services/labels.ts
 msgid "Part"
@@ -22070,6 +22226,7 @@ msgstr "العناصر الأساسية"
 
 #: src/components/filters/list-export.household.tsx
 #: src/components/home/checklist.tsx
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/labels/server-print.tsx
 #: src/components/things/label-preview.tsx
 #: src/routes/_print/label-test.tsx
@@ -22093,6 +22250,14 @@ msgstr "اطبع صفحة اختبار"
 msgid "Print again"
 msgstr "اطبع مرة أخرى"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Print goes back to the browser's print dialog for everyone here. The saved secret is deleted."
+msgstr "تعود «اطبع» إلى نافذة الطباعة في المتصفح للجميع هنا. ويُحذف السر المحفوظ."
+
+#: src/components/label-webhook/print-dialog.tsx
+msgid "Print in browser instead"
+msgstr "اطبع في المتصفح بدلًا من ذلك"
+
 #: src/components/reports/print-sheet.tsx
 msgid "Print inventory"
 msgstr "اطبع الجرد"
@@ -22109,6 +22274,10 @@ msgstr "اطبعها أو احفظها في مدير كلمات المرور. م
 #: src/routes/_app/p.$id.tsx
 msgid "Print its label"
 msgstr "اطبع ملصقه"
+
+#: src/components/label-webhook/print-dialog.tsx
+msgid "Print label"
+msgstr "اطبع الملصق"
 
 #: src/components/hints/hint-copy.ts
 #: src/components/moving/move-screen.tsx
@@ -22171,6 +22340,10 @@ msgstr "اطبع صفحة الاختبار على ورق عادي، وضعها �
 msgid "Print their labels"
 msgstr "اطبع ملصقاتها"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Print then sends the label's data (name, short code, place) to an address you run, such as a print bridge or n8n. Kept doesn't talk to the printer itself."
+msgstr "يرسل «اطبع» بعدها بيانات الملصق (الاسم والرمز القصير والمكان) إلى عنوان تديره أنت، مثل جسر طباعة أو n8n. ولا يتواصل Kept مع الطابعة بنفسه."
+
 #: src/components/labels/pending-prompt.tsx
 msgid "Print these"
 msgstr "اطبع هذه"
@@ -22182,6 +22355,10 @@ msgstr "اطبع هذه القائمة"
 #: src/components/home/checklist.tsx
 msgid "Print your first label"
 msgstr "اطبع أول ملصق لك"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Printable characters, no space at the start or end, at most 512."
+msgstr "أحرف قابلة للطباعة، بلا مسافة في البداية أو النهاية، بحد أقصى 512."
 
 #: src/components/ops/kit-download.tsx
 msgid "Printable page"
@@ -23394,6 +23571,11 @@ msgstr "إزالة عضو…"
 msgid "Remove page context"
 msgstr "إزالة سياق الصفحة"
 
+#. placeholder {0}: i + 1
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove parameter {0}"
+msgstr "أزل المعلمة {0}"
+
 #. placeholder {0}: fmt.num(i + 1)
 #: src/components/capture/room-tray.tsx
 #: src/components/things/photo-edit.tsx
@@ -23403,6 +23585,10 @@ msgstr "أزل الصورة {0}"
 #: src/components/location-position.tsx
 msgid "Remove position"
 msgstr "أزل الموقع الجغرافي"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove secret"
+msgstr "أزل السر"
 
 #: src/routes/gallery.tsx
 msgid "Remove Selina from this home?"
@@ -23431,6 +23617,10 @@ msgstr "أزل الحدّ"
 #: src/components/fuel/fuel-tab.tsx
 msgid "Remove the fill of {what} on {day}?"
 msgstr "أتحذف تعبئة {what} في {day}؟"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove the label webhook?"
+msgstr "هل تريد إزالة خطاف الويب للملصقات؟"
 
 #. placeholder {0}: l.thing.name ?? ''
 #: src/components/things/links.tsx
@@ -23512,6 +23702,10 @@ msgstr "أتزيل هذا التقييم؟"
 #: src/components/warranties/warranty-sheet.tsx
 msgid "Remove this warranty?"
 msgstr "أتزيل هذا الضمان؟"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Remove webhook"
+msgstr "أزل خطاف الويب"
 
 #: src/routes/gallery.tsx
 msgid "Removed"
@@ -23759,6 +23953,10 @@ msgstr "تقرير"
 #: src/components/ops/status-tiles.tsx
 msgid "Repository check"
 msgstr "فحص المستودع"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Requests are sent unsigned and without authentication."
+msgstr "تُرسل الطلبات بلا توقيع وبلا مصادقة."
 
 #: src/routes/_app/settings.location.$id.members.tsx
 msgid "Require two-factor"
@@ -24350,6 +24548,7 @@ msgstr "طبق استقبال"
 #: src/components/inbox/reading-review.tsx
 #: src/components/incidents/incident-sheet.tsx
 #: src/components/kits/kit-section.tsx
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/labels/print-server-settings.tsx
 #: src/components/labels/printer-editor.tsx
 #: src/components/labels/sheet-editor.tsx
@@ -24457,6 +24656,10 @@ msgstr "احفظ القراءة"
 msgid "Save the details you type again and again, and share them with your locations. Start one here, or use Save as template on a thing."
 msgstr "احفظ التفاصيل التي تكتبها مرة بعد مرة، وشاركها مع مواقعك. ابدأ قالبًا هنا، أو استخدم «حفظ كقالب» على أي شيء."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Save the webhook again"
+msgstr "احفظ خطاف الويب مجددًا"
+
 #: src/components/filters/views.tsx
 msgid "Save view"
 msgstr "حفظ العرض"
@@ -24476,6 +24679,10 @@ msgstr "حفظ العرض"
 #: src/routes/_app/settings.location.$id.track.tsx
 msgid "Saved"
 msgstr "تم الحفظ"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Saved – leave empty to keep it."
+msgstr "محفوظ – اتركه فارغًا للإبقاء عليه."
 
 #. placeholder {0}: name.trim()
 #: src/components/schedules/schedule-sheet.tsx
@@ -24528,6 +24735,10 @@ msgstr "المحفوظة فقط"
 #: src/components/search/saved-views.tsx
 msgid "Saved searches"
 msgstr "عمليات البحث المحفوظة"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Saved settings need to be saved again"
+msgstr "يجب حفظ الإعدادات المحفوظة مجددًا"
 
 #: src/components/things/label-preview.tsx
 msgid "Saved the label image"
@@ -25169,6 +25380,11 @@ msgstr "الطابق الثاني"
 msgid "Secret"
 msgstr "سري"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgctxt "webhook secret"
+msgid "Secret"
+msgstr "السر"
+
 #: src/components/ops/backup-target-form.tsx
 msgid "Secret access key"
 msgstr "مفتاح الوصول السري"
@@ -25200,6 +25416,10 @@ msgstr "تغيّرت سياسة قيمة سرية"
 #: src/components/history/labels.ts
 msgid "Secret revealed"
 msgstr "كُشفت قيمة سرية"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Secret saved"
+msgstr "حُفظ السر"
 
 #: src/components/registries/field-list.tsx
 msgid "secret text"
@@ -25431,6 +25651,10 @@ msgstr "المرسل غير مسموح"
 #: src/routes/_app/admin.status.tsx
 msgid "Sending"
 msgstr "يُرسل"
+
+#: src/components/label-webhook/print-dialog.tsx
+msgid "Sending…"
+msgstr "جارٍ الإرسال…"
 
 #: src/components/history/labels.ts
 msgid "Sent a label to the print server"
@@ -25685,6 +25909,10 @@ msgstr "إعداد"
 #: src/components/places/rack.tsx
 msgid "Set up {name} as a rack"
 msgstr "اجعل {name} خزانة"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Set up a webhook"
+msgstr "أعدّ خطاف ويب"
 
 #: src/components/sign-in-security.household.tsx
 msgid "Set up again"
@@ -26251,6 +26479,10 @@ msgstr "التسجيل"
 #: src/routes/invite.tsx
 msgid "Sign-up is closed on this server, and this invite is your way in. It works once."
 msgstr "التسجيل مغلق على هذا الخادم، وهذه الدعوة طريقك للدخول. تعمل مرة واحدة."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Signature only"
+msgstr "توقيع فقط"
 
 #: src/routes/_app/settings.index.tsx
 msgid "Signed in {since}"
@@ -27539,6 +27771,10 @@ msgstr "أُرسل الاختبار: أجاب خادمك {code}"
 msgid "Test used {0} tokens with <0>{1}</0>"
 msgstr "استهلك الاختبار {0} رمز مع <0>{1}</0>"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Test webhook"
+msgstr "اختبر خطاف الويب"
+
 #: src/components/history/labels.ts
 msgid "Tested an AI provider"
 msgstr "اختُبر مزوّد ذكاء اصطناعي"
@@ -27579,6 +27815,7 @@ msgstr "ذلك العنوان لا يردّ كما يردّ Paperless-ngx."
 msgid "That address is on a private network, which this server doesn't allow."
 msgstr "هذا العنوان على شبكة خاصة، وهذا لا يسمح به هذا الخادم."
 
+#: src/components/label-webhook/words.ts
 #: src/components/mailin/mailbox-settings.tsx
 #: src/components/paperless/words.ts
 msgid "That address is on a private network. An instance admin can allow it in Admin → Settings."
@@ -27696,6 +27933,10 @@ msgstr "هذا الاسم موجود بالفعل في هذه القائمة. ا
 #: src/routes/_app/admin.settings.tsx
 msgid "That name is already listed."
 msgstr "هذا الاسم مُدرج بالفعل."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "That name is used twice."
+msgstr "هذا الاسم مستخدم مرتين."
 
 #: src/routes/signin/two-factor.tsx
 msgid "That passkey couldn't confirm it's you. Use a code instead."
@@ -28161,6 +28402,10 @@ msgstr "تغيّر المفتاح أو تغيّرت إعدادات النسخ ا
 msgid "The label as it prints: {0}"
 msgstr "الملصق كما يُطبع: {0}"
 
+#: src/components/label-webhook/print-dialog.tsx
+msgid "The label wasn't sent"
+msgstr "لم يُرسل الملصق"
+
 #: src/components/mailin/mailbox-settings.tsx
 msgid "The last check failed"
 msgstr "فشل آخر فحص"
@@ -28481,6 +28726,10 @@ msgstr "سعر القطعة الواحدة كما سُجّل في عملية ش�
 msgid "The print server could not print the label."
 msgstr "تعذّر على خادم الطباعة طباعة الملصق."
 
+#: src/components/label-webhook/print-dialog.tsx
+msgid "The printer didn't take the label"
+msgstr "لم تقبل الطابعة الملصق"
+
 #: src/components/labels/server-print.tsx
 msgid "The printer finished all labels."
 msgstr "انتهت الطابعة من طباعة جميع الملصقات."
@@ -28569,6 +28818,35 @@ msgstr "كانت القراءات دائمًا بوحدة {toLabel}. تبقى ك
 msgid "The receipt and its other things stay as they are."
 msgstr "يبقى الإيصال وأشياؤه الأخرى كما هي."
 
+#. placeholder {0}: result.status
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The receiver answered {0}."
+msgstr "ردّ المستقبِل بالرمز {0}."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver answered {status} and refused the label."
+msgstr "ردّ المستقبِل بالرمز {status} ورفض الملصق."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver answered with a redirect, which Kept doesn't follow. Use the address it leads to."
+msgstr "ردّ المستقبِل بإعادة توجيه لا يتبعها Kept. استخدم العنوان الذي تؤدي إليه."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver didn't answer in time."
+msgstr "لم يردّ المستقبِل في الوقت المناسب."
+
+#: src/components/label-webhook/words.ts
+msgid "The receiver didn't take the label."
+msgstr "لم يقبل المستقبِل الملصق."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The receiver didn't take the sample"
+msgstr "لم يقبل المستقبِل العيّنة"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The receiver took the sample"
+msgstr "قبِل المستقبِل العيّنة"
+
 #: src/routes/_app/admin.status.tsx
 msgid "The recovery kit changed since you downloaded it"
 msgstr "تغيّرت حقيبة الاسترداد منذ نزّلتها"
@@ -28614,9 +28892,29 @@ msgstr "الصف بلا نوع، فلا حقول له؛ حُفظ في الملا
 msgid "The same as row {row}, so it's skipped."
 msgstr "مطابق للصف {row}، فيُتخطّى."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The saved secret is removed"
+msgstr "يُزال السر المحفوظ"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The saved webhook can't be read, either because it no longer matches its sealed copy or because this server's secret key changed, so Print can't send. Fill it in again and save to repair it, or remove it. The saved secret and parameters are not kept: enter them again."
+msgstr "تعذّرت قراءة خطاف الويب المحفوظ، إما لأنه لم يعد مطابقًا لنسخته المختومة أو لأن المفتاح السري لهذا الخادم تغيّر، لذا لا يستطيع «اطبع» الإرسال. املأه من جديد واحفظه لإصلاحه، أو أزله. السر المحفوظ والمعلمات لم يُحتفظ بهما: أدخلهما مجددًا."
+
 #: src/components/scan/scanner-view.tsx
 msgid "The scanner didn't start."
 msgstr "لم يبدأ الماسح."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The secret field was emptied: enter the secret again."
+msgstr "أُفرغ حقل السر: أدخل السر مجددًا."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The secret is removed when you save."
+msgstr "يُزال السر عند الحفظ."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The secret is sent in clear text"
+msgstr "يُرسل السر كنص واضح"
 
 #: src/components/import/kept-choices.tsx
 msgid "The secrets will be imported"
@@ -28689,6 +28987,10 @@ msgstr "لم يصل الاختبار"
 #: src/components/ai/paste-key.tsx
 msgid "The test didn't run"
 msgstr "لم يُجرَ الاختبار"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "The test sends a real sample label to the saved address. The receiver may really print a label."
+msgstr "يرسل الاختبار ملصق عيّنة حقيقيًا إلى العنوان المحفوظ. وقد يطبع المستقبِل ملصقًا فعلًا."
 
 #: src/components/lending/polite-reminder.ts
 msgid "the thing"
@@ -29079,6 +29381,10 @@ msgstr "هذا العنوان لا يؤدي إلى صفحة في Kept. ربما 
 #: src/components/paperless/connection-settings.tsx
 msgid "This address is plain http, so the token travels unencrypted on your network. Use https if Paperless has it."
 msgstr "هذا العنوان يستخدم http عاديًا، لذا يمر الرمز غير مشفّر عبر شبكتك. استخدم https إن كان Paperless يدعمه."
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "This address starts with http://, so anyone on the network path can read the secret and the label data. Use an https:// address if the receiver offers one."
+msgstr "يبدأ هذا العنوان بـ http://، لذا يستطيع أي شخص على مسار الشبكة قراءة السر وبيانات الملصق. استخدم عنوان https:// إذا كان المستقبِل يوفّره."
 
 #: src/components/import/archive-step.tsx
 msgid "This archive is too large to import."
@@ -29677,6 +29983,10 @@ msgstr "إلى اليسار"
 msgid "To the new house"
 msgstr "إلى البيت الجديد"
 
+#: src/components/label-webhook/print-dialog.tsx
+msgid "To the printer"
+msgstr "إلى الطابعة"
+
 #: src/components/places/compartments.tsx
 msgid "To the right"
 msgstr "إلى اليمين"
@@ -29962,6 +30272,7 @@ msgstr "تبقى الأشياء والأماكن المنقولة إلى الم�
 #: src/components/capture/reading-target.tsx
 #: src/components/export/export-list.tsx
 #: src/components/import/archive-step.tsx
+#: src/components/label-webhook/print-dialog.tsx
 #: src/components/page.tsx
 #: src/components/reports/progress.tsx
 #: src/components/scan/scan-photos.tsx
@@ -30647,6 +30958,7 @@ msgstr "إلغاء تثبيت «{name}»"
 #: src/components/sheet/sheet-view.tsx
 #: src/components/things/pickers.tsx
 #: src/routes/_app/locations.new.tsx
+#: src/routes/_app/p.$id.tsx
 #: src/routes/s.$token.tsx
 msgid "Unplaced"
 msgstr "بلا مكان"
@@ -30721,6 +31033,7 @@ msgstr "حتى تُدخل رمزًا من التطبيق الجديد، يبقى
 #: src/components/things/action-menu.tsx
 #: src/components/things/contents.tsx
 #: src/components/things/drop-files.tsx
+#: src/components/things/header.tsx
 #: src/components/things/links.tsx
 #: src/components/things/photo-edit.tsx
 #: src/components/things/pickers.tsx
@@ -31118,6 +31431,7 @@ msgid "Valuations"
 msgstr "التقييمات"
 
 #: src/components/history/labels.ts
+#: src/components/label-webhook/connection-settings.tsx
 #: src/components/money/value-section.tsx
 #: src/components/things/thing-screen.tsx
 msgid "Value"
@@ -31596,6 +31910,10 @@ msgstr "خطاف ويب"
 msgid "Webhook added"
 msgstr "أُضيف خطاف ويب"
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Webhook address"
+msgstr "عنوان خطاف الويب"
+
 #: src/components/history/labels.ts
 msgid "Webhook changed"
 msgstr "عُدّل خطاف ويب"
@@ -32043,6 +32361,10 @@ msgstr "مكانه السابق ما زال في المهملات، لذا هو 
 msgid "Where Kept posts. Only its host is shown after this."
 msgstr "حيث يرسل Kept. لا يُعرض بعد ذلك إلا اسم المضيف."
 
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Where Kept sends the label. For example https://labels.example.com/print."
+msgstr "المكان الذي يرسل إليه Kept الملصق. مثلًا https://labels.example.com/print."
+
 #: src/components/admin/embeddings-source.tsx
 msgid "Where meaning comes from"
 msgstr "من أين يأتي المعنى"
@@ -32271,6 +32593,10 @@ msgstr "عند تشغيل «اقترح مكاني» يختار الالتقاط 
 #: src/components/export/export-sheet.tsx
 msgid "with the inventory PDF"
 msgstr "مع ملف PDF للجرد"
+
+#: src/components/label-webhook/connection-settings.tsx
+msgid "Without a header name, the secret only signs the request (Kept-Signature). It is not sent as a header."
+msgstr "بلا اسم ترويسة يوقّع السر الطلب فقط (Kept-Signature)، ولا يُرسل كترويسة."
 
 #: src/components/home/checklist.tsx
 msgid "Without it, Kept sends no sign-in links, password resets, email invites or reminders."

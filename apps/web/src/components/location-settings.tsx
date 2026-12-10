@@ -1,6 +1,6 @@
 /**
  * The frame for Location settings pages: the location's name, the section tabs
- * (General · What to track · Members; Personal has no Members, D114; Webhooks for its owner and
+ * (General, What to track, Members; Personal has no Members, D114; Webhooks for its owner and
  * admins; Email-in for them too, 1.4; Paperless-ngx for them too, 1.x; Share links for them, never in Personal, 1.5) and the
  * owner/admin gate.
  */
@@ -28,6 +28,7 @@ export function LocationSettingsPage({
     | 'email-in'
     | 'paperless'
     | 'label-print-server'
+    | 'label-webhook'
     | 'share-links';
   /** The page title; defaults to "Location settings". */
   title?: (location: LocationDetail) => ReactNode;
@@ -103,6 +104,12 @@ export function LocationSettingsPage({
                   key: 'paperless',
                   label: <Trans>Paperless</Trans>,
                   link: { to: '/settings/location/$id/paperless' as const, params: { id } },
+                },
+                // Label webhook (kept#624): where Print sends a label.
+                {
+                  key: 'label-webhook',
+                  label: <Trans>Label webhook</Trans>,
+                  link: { to: '/settings/location/$id/label-webhook' as const, params: { id } },
                 },
               ]
             : []),

@@ -5,6 +5,8 @@ description: "La página de un objeto y lo que puedes hacer con él: editar y fu
 
 La página de un objeto tiene sus fotos, su nombre y **ID**, su ruta completa y secciones para lo que registra: **Detalles**, **Documentos y garantías**, **Valor**, **Medidores**, **Préstamos**, **Reclamos**, **Enlaces**, **Horarios** e **Historial**. Las secciones cuyo módulo esté desactivado en la ubicación no se muestran.
 
+Su nombre, su **ID** y su ruta están junto a la foto, o encima de ella en un teléfono. En **Detalles**, las notas del objeto van primero.
+
 - **Editar** abre los campos en su lugar. Si otra persona cambió el mismo campo desde que lo abriste, Kept muestra ambos valores y pregunta: **Mantener el mío**, **Mantener el suyo** o **Editar**. Los campos que solo uno de vosotros cambió se fusionan sin preguntar.
 - Dos flechas junto al enlace de vuelta a su lugar pasan al objeto anterior y al siguiente del mismo lugar o caja, de la A a la Z, en el orden de su lista; «2 de 12» entre ellas dice dónde estás. Con el teclado, `[` y `]` hacen lo mismo. Al editar, **Guardar y pasar al siguiente** guarda y abre los campos del siguiente objeto, para revisar un lote uno tras otro.
 - **Marca**: elige una de las marcas de la cuenta, o escribe un nombre nuevo y elige **Añadir “…”**. Cualquiera que edite objetos puede añadir una; los propietarios y administradores las renombran y fusionan en **Configuración → Cuenta → Marcas**. En la página de la marca, los propietarios y administradores le ponen un logo con **Agregar un logo**; aparece dondequiera que aparece la marca.
@@ -22,7 +24,7 @@ La página de un objeto tiene sus fotos, su nombre y **ID**, su ruta completa y 
   ![La misma actividad en el tema oscuro](../../../../assets/screens/activity-desktop-dark.webp)
 
 - **Papelera** guarda los objetos tirados durante 30 días; los miembros y superiores los restauran, los administradores los eliminan para siempre.
-- **Contraseñas y códigos** (el ajuste preestablecido Complete) son campos secretos: ocultos hasta que alguien autorizado revele uno, lo que queda registrado.
+- **Contraseñas y códigos** (el ajuste preestablecido Completo) son campos secretos: ocultos hasta que alguien autorizado revele uno, lo que queda registrado.
 - **Enlaces** unen un objeto con otro de la misma ubicación: accesorio, repuesto o consumible de él, incluido con él, lo sustituye o relacionado. Añadir o quitar uno se puede deshacer durante 7 días. Una [app conectada o un token personal](/es/users/mcp-clients/) también los añade y quita: con las herramientas `link_things` y `unlink_things`, o con `POST /api/v1/things/{id}/links` y `DELETE /api/v1/thing-links/{linkId}`. Los enlaces de Paperless se crean solo en la app.
 
 Los espectadores ven la misma página sin acciones excepto **Copiar enlace**.
@@ -36,7 +38,7 @@ Unidades**). Los miembros y superiores usan **Añadir medidas** o **Cambiar**; l
 
 - **Al moverlo** a un sitio con interior, la ventana dice si cabe, girado un cuarto si hace falta,
   o cuánto sobra por cada lado ("Sobran 4 cm de ancho"). Nunca impide el movimiento. Consulta
-  [Ubicaciones](/es/users/locations/).
+  [Medidas: ¿cabe aquí?](/es/users/locations/#medidas-cabe-aquí).
 - **En un bastidor**, **En el bastidor** avisa si el equipo es demasiado ancho o profundo.
 - **En el mapa** se dibuja a su tamaño.
 

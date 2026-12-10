@@ -109,6 +109,7 @@ import { Route as AppSettingsLocationIdEmailInRouteImport } from './routes/_app/
 import { Route as AppSettingsLocationIdGeneralRouteImport } from './routes/_app/settings.location.$id.general'
 import { Route as AppSettingsLocationIdInviteRouteImport } from './routes/_app/settings.location.$id.invite'
 import { Route as AppSettingsLocationIdLabelPrintServerRouteImport } from './routes/_app/settings.location.$id.label-print-server'
+import { Route as AppSettingsLocationIdLabelWebhookRouteImport } from './routes/_app/settings.location.$id.label-webhook'
 import { Route as AppSettingsLocationIdMembersRouteImport } from './routes/_app/settings.location.$id.members'
 import { Route as AppSettingsLocationIdPaperlessRouteImport } from './routes/_app/settings.location.$id.paperless'
 import { Route as AppSettingsLocationIdShareLinksRouteImport } from './routes/_app/settings.location.$id.share-links'
@@ -625,6 +626,12 @@ const AppSettingsLocationIdLabelPrintServerRoute =
     path: '/settings/location/$id/label-print-server',
     getParentRoute: () => AppRoute,
   } as any)
+const AppSettingsLocationIdLabelWebhookRoute =
+  AppSettingsLocationIdLabelWebhookRouteImport.update({
+    id: '/settings/location/$id/label-webhook',
+    path: '/settings/location/$id/label-webhook',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppSettingsLocationIdMembersRoute =
   AppSettingsLocationIdMembersRouteImport.update({
     id: '/settings/location/$id/members',
@@ -755,6 +762,7 @@ export interface FileRoutesByFullPath {
   '/settings/location/$id/general': typeof AppSettingsLocationIdGeneralRoute
   '/settings/location/$id/invite': typeof AppSettingsLocationIdInviteRoute
   '/settings/location/$id/label-print-server': typeof AppSettingsLocationIdLabelPrintServerRoute
+  '/settings/location/$id/label-webhook': typeof AppSettingsLocationIdLabelWebhookRoute
   '/settings/location/$id/members': typeof AppSettingsLocationIdMembersRoute
   '/settings/location/$id/paperless': typeof AppSettingsLocationIdPaperlessRoute
   '/settings/location/$id/share-links': typeof AppSettingsLocationIdShareLinksRoute
@@ -858,6 +866,7 @@ export interface FileRoutesByTo {
   '/settings/location/$id/general': typeof AppSettingsLocationIdGeneralRoute
   '/settings/location/$id/invite': typeof AppSettingsLocationIdInviteRoute
   '/settings/location/$id/label-print-server': typeof AppSettingsLocationIdLabelPrintServerRoute
+  '/settings/location/$id/label-webhook': typeof AppSettingsLocationIdLabelWebhookRoute
   '/settings/location/$id/members': typeof AppSettingsLocationIdMembersRoute
   '/settings/location/$id/paperless': typeof AppSettingsLocationIdPaperlessRoute
   '/settings/location/$id/share-links': typeof AppSettingsLocationIdShareLinksRoute
@@ -966,6 +975,7 @@ export interface FileRoutesById {
   '/_app/settings/location/$id/general': typeof AppSettingsLocationIdGeneralRoute
   '/_app/settings/location/$id/invite': typeof AppSettingsLocationIdInviteRoute
   '/_app/settings/location/$id/label-print-server': typeof AppSettingsLocationIdLabelPrintServerRoute
+  '/_app/settings/location/$id/label-webhook': typeof AppSettingsLocationIdLabelWebhookRoute
   '/_app/settings/location/$id/members': typeof AppSettingsLocationIdMembersRoute
   '/_app/settings/location/$id/paperless': typeof AppSettingsLocationIdPaperlessRoute
   '/_app/settings/location/$id/share-links': typeof AppSettingsLocationIdShareLinksRoute
@@ -1073,6 +1083,7 @@ export interface FileRouteTypes {
     | '/settings/location/$id/general'
     | '/settings/location/$id/invite'
     | '/settings/location/$id/label-print-server'
+    | '/settings/location/$id/label-webhook'
     | '/settings/location/$id/members'
     | '/settings/location/$id/paperless'
     | '/settings/location/$id/share-links'
@@ -1176,6 +1187,7 @@ export interface FileRouteTypes {
     | '/settings/location/$id/general'
     | '/settings/location/$id/invite'
     | '/settings/location/$id/label-print-server'
+    | '/settings/location/$id/label-webhook'
     | '/settings/location/$id/members'
     | '/settings/location/$id/paperless'
     | '/settings/location/$id/share-links'
@@ -1283,6 +1295,7 @@ export interface FileRouteTypes {
     | '/_app/settings/location/$id/general'
     | '/_app/settings/location/$id/invite'
     | '/_app/settings/location/$id/label-print-server'
+    | '/_app/settings/location/$id/label-webhook'
     | '/_app/settings/location/$id/members'
     | '/_app/settings/location/$id/paperless'
     | '/_app/settings/location/$id/share-links'
@@ -2008,6 +2021,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsLocationIdLabelPrintServerRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/settings/location/$id/label-webhook': {
+      id: '/_app/settings/location/$id/label-webhook'
+      path: '/settings/location/$id/label-webhook'
+      fullPath: '/settings/location/$id/label-webhook'
+      preLoaderRoute: typeof AppSettingsLocationIdLabelWebhookRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings/location/$id/members': {
       id: '/_app/settings/location/$id/members'
       path: '/settings/location/$id/members'
@@ -2248,6 +2268,7 @@ interface AppRouteChildren {
   AppSettingsLocationIdGeneralRoute: typeof AppSettingsLocationIdGeneralRoute
   AppSettingsLocationIdInviteRoute: typeof AppSettingsLocationIdInviteRoute
   AppSettingsLocationIdLabelPrintServerRoute: typeof AppSettingsLocationIdLabelPrintServerRoute
+  AppSettingsLocationIdLabelWebhookRoute: typeof AppSettingsLocationIdLabelWebhookRoute
   AppSettingsLocationIdMembersRoute: typeof AppSettingsLocationIdMembersRoute
   AppSettingsLocationIdPaperlessRoute: typeof AppSettingsLocationIdPaperlessRoute
   AppSettingsLocationIdShareLinksRoute: typeof AppSettingsLocationIdShareLinksRoute
@@ -2314,6 +2335,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppSettingsLocationIdInviteRoute: AppSettingsLocationIdInviteRoute,
   AppSettingsLocationIdLabelPrintServerRoute:
     AppSettingsLocationIdLabelPrintServerRoute,
+  AppSettingsLocationIdLabelWebhookRoute:
+    AppSettingsLocationIdLabelWebhookRoute,
   AppSettingsLocationIdMembersRoute: AppSettingsLocationIdMembersRoute,
   AppSettingsLocationIdPaperlessRoute: AppSettingsLocationIdPaperlessRoute,
   AppSettingsLocationIdShareLinksRoute: AppSettingsLocationIdShareLinksRoute,
