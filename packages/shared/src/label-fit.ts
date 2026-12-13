@@ -82,10 +82,11 @@ export function fitLabel(
   stock: LabelStock,
   text: { name?: string; path?: string },
   measure: TextMeasure,
+  place = true,
 ): LabelFit {
   const m = cellMetrics(stock);
   const name = text.name?.trim() ?? '';
-  const path = m.place ? (text.path?.trim() ?? '') : '';
+  const path = m.place && place ? (text.path?.trim() ?? '') : '';
   if (m.compact || (!name && !path)) return { name: null, path: null, fits: true };
   const width = m.text * SLACK;
   const room = stock.cell.h - 2 * m.pad;
@@ -119,8 +120,9 @@ export function labelsTooLong<T extends { name?: string; path?: string }>(
   stock: LabelStock,
   labels: readonly T[],
   measure: TextMeasure,
+  place = true,
 ): T[] {
-  return labels.filter((l) => !fitLabel(stock, l, measure).fits);
+  return labels.filter((l) => !fitLabel(stock, l, measure, place).fits);
 }
 
 /**

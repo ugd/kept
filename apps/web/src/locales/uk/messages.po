@@ -447,6 +447,7 @@ msgstr "{0, plural, one {# річ його використовує} few {# ре
 #: src/components/insights/insights-screen.tsx
 #: src/components/lending/person-loans.tsx
 #: src/components/moving/move-screen.tsx
+#: src/components/places/contents-list.tsx
 #: src/components/places/trash-contents-dialog.tsx
 #: src/components/registries/impact-preview.tsx
 #: src/components/registries/type-tree.tsx
@@ -647,7 +648,9 @@ msgstr "{0, plural, one {Переміщено # річ до {1}} few {Перем
 
 #. placeholder {0}: carried.length
 #. placeholder {0}: thingIds.length
+#. placeholder {0}: things.length
 #: src/components/places/move-picker.tsx
+#: src/components/places/thing-drag.tsx
 #: src/components/scan/scan-screen.tsx
 msgid "{0, plural, one {Moved # thing to {where}} other {Moved # things to {where}}}"
 msgstr "{0, plural, one {Переміщено # річ до {where}} few {Переміщено # речі до {where}} many {Переміщено # речей до {where}} other {Переміщено # речі до {where}}}"
@@ -976,11 +979,6 @@ msgstr "{0} мм"
 #: src/components/registries/registry-page.tsx
 msgid "{0} months"
 msgstr "{0} міс."
-
-#. placeholder {0}: fmt.num(empty)
-#: src/components/things/overview.tsx
-msgid "{0} more fields for this type are empty. Edit to fill them in."
-msgstr "Ще {0} полів цього типу порожні. Відредагуйте тип, щоб їх заповнити."
 
 #. placeholder {0}: isolate(nameOf(moved))
 #. placeholder {1}: fmt.num(at + 1)
@@ -1616,6 +1614,10 @@ msgstr "Виконано {done} із {total}"
 msgid "{earlier, plural, one {# earlier term} other {# earlier terms}}"
 msgstr "{earlier, plural, one {# раніший строк} few {# раніші строки} many {# раніших строків} other {# раніші строки}}"
 
+#: src/components/things/overview.tsx
+msgid "{empty, plural, one {{count} more field for this type is empty. Edit to fill it in.} other {{count} more fields for this type are empty. Edit to fill them in.}}"
+msgstr "{empty, plural, one {Ще {count} поле цього типу порожнє. Відредагуйте річ, щоб його заповнити.} few {Ще {count} поля цього типу порожні. Відредагуйте річ, щоб їх заповнити.} many {Ще {count} полів цього типу порожні. Відредагуйте річ, щоб їх заповнити.} other {Ще {count} поля цього типу порожні. Відредагуйте річ, щоб їх заповнити.}}"
+
 #: src/components/hints/tour-keep.tsx
 msgid "{failures, plural, one {# added item couldn't be removed. Check your connection and try Discard again, or Keep it.} other {# added items couldn't be removed. Check your connection and try Discard again, or Keep them.}}"
 msgstr "{failures, plural, one {# доданий елемент не вдалося вилучити. Перевірте з’єднання і спробуйте «Відхилити» ще раз або залиште його.} few {# додані елементи не вдалося вилучити. Перевірте з’єднання і спробуйте «Відхилити» ще раз або залиште їх.} many {# доданих елементів не вдалося вилучити. Перевірте з’єднання і спробуйте «Відхилити» ще раз або залиште їх.} other {# додані елементи не вдалося вилучити. Перевірте з’єднання і спробуйте «Відхилити» ще раз або залиште їх.}}"
@@ -1738,6 +1740,10 @@ msgstr "{label}: усе {summary}"
 msgid "{label}: not {summary}"
 msgstr "{label}: не {summary}"
 
+#: src/components/markdown/markdown-field.tsx
+msgid "{label}: write or preview"
+msgstr "{label}: написати або попередній перегляд"
+
 #: src/components/labels/server-print.tsx
 msgid "{labelCount, plural, one {Print # label} other {Print # labels}}"
 msgstr "{labelCount, plural, one {Надрукувати # етикетку} few {Надрукувати # етикетки} many {Надрукувати # етикеток} other {Надрукувати # етикетки}}"
@@ -1849,6 +1855,10 @@ msgstr "{months, plural, =1 {Підрахунок щомісяця} one {Під�
 #: src/components/schedules/labels.tsx
 msgid "{months, plural, one {Every {every} or # month} other {Every {every} or # months}}"
 msgstr "{months, plural, one {Кожні {every} або # місяць} few {Кожні {every} або # місяці} many {Кожні {every} або # місяців} other {Кожні {every} або # місяці}}"
+
+#: src/components/inbox/item-card.tsx
+msgid "{more, plural, one {{moreCount} more field on its page} other {{moreCount} more fields on its page}}"
+msgstr "{more, plural, one {Ще {moreCount} поле на її сторінці} few {Ще {moreCount} поля на її сторінці} many {Ще {moreCount} полів на її сторінці} other {Ще {moreCount} поля на її сторінці}}"
 
 #: src/components/registries/icon-picker.tsx
 msgid "{more, plural, one {# more icon matches. Type more to narrow.} other {# more icons match. Type more to narrow.}}"
@@ -2514,6 +2524,10 @@ msgstr "{what}: строк {when}"
 #: src/map/card.tsx
 msgid "{what}: overdue since {when}"
 msgstr "{what}: прострочено з {when}"
+
+#: src/components/inbox/inbox-list.tsx
+msgid "{when}, {count} added, <0>{where}</0>"
+msgstr "{when}, {count} додано через з’єднання, <0>{where}</0>"
 
 #: src/components/inbox/inbox-list.tsx
 msgid "{when}, {count} captured, <0>{where}</0>"
@@ -3706,8 +3720,8 @@ msgid "A to Z"
 msgstr "Від А до Я"
 
 #: src/components/places/sub-places.tsx
-msgid "A to Z, numbers in order. Floors keep the order they were made in."
-msgstr "Від А до Я, числа по порядку. Поверхи зберігають порядок створення."
+msgid "A to Z, numbers in order. Floors come first, in their own order."
+msgstr "Від А до Я, числа по порядку. Поверхи йдуть першими, у власному порядку."
 
 #: src/components/connections/tokens.tsx
 msgid "A token lets an app such as Claude Desktop, or a Shortcut on your phone, find and add your things. Make one for each app, limited to the locations it needs."
@@ -3829,6 +3843,10 @@ msgstr "Близько {0} до завантаження"
 #: src/components/import/enrich-offer.tsx
 msgid "about {tokens} tokens"
 msgstr "приблизно {tokens} токенів"
+
+#: src/components/notifications/settings/kinds.tsx
+msgid "About this server: set it under All locations."
+msgstr "Стосується цього сервера: задайте його в розділі «Усі локації»."
 
 #: src/components/ops/backup-target-form.tsx
 msgid "Absolute, or relative to the user's home folder."
@@ -4204,6 +4222,10 @@ msgstr "Додати як нову річ"
 msgid "Add as a place"
 msgstr "Додати як місце"
 
+#: src/components/notifications/settings/channels.tsx
+msgid "Add Discord"
+msgstr "Додати Discord"
+
 #: src/components/documents/subject-paperwork.tsx
 msgid "Add document"
 msgstr "Додати документ"
@@ -4297,6 +4319,10 @@ msgstr "Додати пошукові слова"
 #: src/components/import/enrich-offer.tsx
 msgid "Add search words with AI?"
 msgstr "Додати пошукові слова за допомогою ШІ?"
+
+#: src/components/notifications/settings/channels.tsx
+msgid "Add Slack"
+msgstr "Додати Slack"
 
 #: src/routes/_app/settings.location.$id.members.tsx
 msgid "Add someone without email"
@@ -4471,6 +4497,14 @@ msgstr "Додано шаблон"
 msgid "Added by <0>{0}</0>"
 msgstr "Додано <0>{0}</0>"
 
+#: src/components/inbox/item-card.tsx
+msgid "Added by a connection"
+msgstr "Додано через з’єднання"
+
+#: src/components/inbox/item-card.tsx
+msgid "Added by the connection {who}"
+msgstr "Додано через з’єднання {who}"
+
 #: src/components/history/labels.ts
 msgid "Added to a move as a box"
 msgstr "Додано до переїзду як коробка"
@@ -4539,10 +4573,15 @@ msgstr "Налаштовано {0}"
 msgid "Admin"
 msgstr "Адміністратор"
 
+#: src/components/notifications/settings/kinds.tsx
 #: src/components/settings-tabs.tsx
 msgctxt "settings section"
 msgid "Admin"
 msgstr "Адміністрування"
+
+#: src/components/notifications/settings/kinds.tsx
+msgid "Admin alerts"
+msgstr "Попередження адміністрування"
 
 #: src/routes/_app/admin.users.tsx
 msgid "admin in {n}"
@@ -4918,6 +4957,7 @@ msgstr "Уже розпаковано."
 #: src/assistant/confirm-card.tsx
 #: src/components/history/labels.ts
 #: src/components/import/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/things/overview.tsx
 msgid "Also called"
 msgstr "Також називається"
@@ -5749,6 +5789,7 @@ msgstr "Балкон, коридор, підсобне приміщення"
 #: src/assistant/confirm-card.tsx
 #: src/components/history/labels.ts
 #: src/components/import/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/scan/barcode-sheet.tsx
 #: src/components/sheet/labels.ts
 #: src/components/things/edit-form.tsx
@@ -5803,6 +5844,7 @@ msgstr "Перед оновленням"
 #: src/assistant/confirm-card.tsx
 #: src/components/filters/registry.tsx
 #: src/components/history/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/sheet/labels.ts
 #: src/components/things/overview.tsx
 msgid "Belongs to"
@@ -5829,14 +5871,11 @@ msgstr "Поруч із рейками (0U)"
 msgid "Best match first"
 msgstr "Спочатку найкращі збіги"
 
-#. placeholder {0}: fmt.num(MAX_PORT)
-#. placeholder {0}: fmt.num(thing.quantity - 1)
-#. placeholder {0}: fmt.num(thing.quantity)
 #: src/components/lending/lend-sheet.tsx
 #: src/components/mailin/mailbox-settings.tsx
 #: src/components/things/split-sheet.tsx
-msgid "Between 1 and {0}."
-msgstr "Від 1 до {0}."
+msgid "Between {min} and {max}."
+msgstr "Від {min} до {max}."
 
 #: src/components/labels/sheet-editor.tsx
 msgid "Between a label and the one below."
@@ -5951,6 +5990,7 @@ msgstr "Нижнє поле"
 
 #: src/assistant/confirm-card.tsx
 #: src/components/device/kept-extras.tsx
+#: src/components/inbox/item-card.tsx
 #: src/components/sheet/labels.ts
 #: src/components/things/purchase-section.tsx
 msgid "Bought"
@@ -6379,6 +6419,7 @@ msgid "Came back from {person}, {condition}"
 msgstr "Повернулося від {person}, {condition}"
 
 #: src/assistant/confirm-card.tsx
+#: src/components/inbox/item-card.tsx
 #: src/components/things/overview.tsx
 msgid "Came from"
 msgstr "Походить з"
@@ -7803,6 +7844,7 @@ msgstr "Бетон"
 #: src/components/condition/report-screen.tsx
 #: src/components/history/labels.ts
 #: src/components/import/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/sharelinks/shared-view.tsx
 #: src/components/sheet/labels.ts
 #: src/components/things/edit-form.tsx
@@ -9580,6 +9622,7 @@ msgstr "Знищено"
 msgid "Detailed models"
 msgstr "Детальні моделі"
 
+#: src/components/inbox/item-card.tsx
 #: src/components/places/place-fields.tsx
 #: src/components/things/overview.tsx
 #: src/components/things/thing-screen.tsx
@@ -9652,6 +9695,10 @@ msgstr "Цифри"
 msgid "Digits in Arabic"
 msgstr "Арабські цифри"
 
+#: src/components/things/overview.tsx
+msgid "Dimensions"
+msgstr "Габарити"
+
 #: src/map/labels.ts
 msgid "Dining chair"
 msgstr "Обідній стілець"
@@ -9687,6 +9734,7 @@ msgstr "Вимкнено"
 #: src/components/inbox/bulk-bar.tsx
 #: src/components/inbox/item-card.tsx
 #: src/components/inbox/reading-review.tsx
+#: src/components/inbox/receipt-review.tsx
 #: src/components/inbox/room-review.tsx
 #: src/components/scan/scan-photos.tsx
 #: src/components/scan/session/session-screen.tsx
@@ -9747,6 +9795,10 @@ msgstr "Відхилити цей план?"
 msgid "Discard this reading?"
 msgstr "Відхилити цей показник?"
 
+#: src/components/inbox/receipt-review.tsx
+msgid "Discard this receipt?"
+msgstr "Відхилити цей чек?"
+
 #: src/components/scan/session/session-screen.tsx
 msgid "Discard this session?"
 msgstr "Скасувати цей сеанс?"
@@ -9778,6 +9830,10 @@ msgstr "Відхилено план поверху"
 #: src/components/inbox/reading-review.tsx
 msgid "Discarded the reading"
 msgstr "Показник відхилено"
+
+#: src/components/inbox/receipt-review.tsx
+msgid "Discarded the receipt"
+msgstr "Чек відхилено"
 
 #: src/components/labels/print-server-settings.tsx
 #: src/components/paperless/connection-settings.tsx
@@ -10103,6 +10159,14 @@ msgstr "Лише чернетки"
 #: src/components/inbox/bulk-bar.tsx
 msgid "Drafts without a name, or with values to confirm, are left for you to review."
 msgstr "Чернетки без назви або зі значеннями, які потрібно підтвердити, залишаються вам на перевірку."
+
+#: src/components/places/sub-places.tsx
+msgid "Drag a floor, or move it up or down. The first is the ground floor on the map; the other places here stay A to Z."
+msgstr "Перетягніть поверх або перемістіть його вгору чи вниз. Перший — найнижчий поверх на карті; інші місця тут лишаються від А до Я."
+
+#: src/components/places/sub-places.tsx
+msgid "Drag a place, or move it up or down. Back to A to Z keeps this order for next time."
+msgstr "Перетягніть місце або перемістіть його вгору чи вниз. Повернення до «Від А до Я» зберігає цей порядок для наступного разу."
 
 #: src/map/map-view.tsx
 msgid "Drag anything to move it. Drop small things on a counter, desk, shelf or box; wall things go on the nearest wall. To move a room, hold its floor, then drag. Drag its amber corner to resize it."
@@ -11232,6 +11296,7 @@ msgstr "Термін минув, запитайте знову"
 #: src/assistant/confirm-card.tsx
 #: src/components/connections/token-create.tsx
 #: src/components/history/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/sheet/labels.ts
 #: src/components/things/overview.tsx
 #: src/map/card.tsx
@@ -11868,6 +11933,11 @@ msgstr "Плани поверхів"
 #: src/components/hints/hint-copy.ts
 msgid "Floors"
 msgstr "Поверхи"
+
+#. placeholder {0}: isolate(name)
+#: src/components/places/sub-places.tsx
+msgid "Floors of {0}"
+msgstr "Поверхи {0}"
 
 #: src/components/hints/hint-copy.ts
 msgid "Floors, rooms, boxes and things as a graph. Pick one for its card, pick it again to go in."
@@ -13240,6 +13310,10 @@ msgstr "Якщо цей телефон загубиться"
 msgid "If you lose your phone, each of these signs you in once. Keep them somewhere other than this phone: a password manager or a printed page."
 msgstr "Якщо ви втратите телефон, кожен із них дасть змогу увійти один раз. Зберігайте їх не на цьому телефоні: у менеджері паролів або на роздрукованому аркуші."
 
+#: src/components/markdown/markdown.tsx
+msgid "Image: <0>{words}</0>"
+msgstr "Зображення: <0>{words}</0>"
+
 #: src/components/ai/call-detail.tsx
 #: src/components/ai/usage-charts.tsx
 #: src/components/ai/usage-totals.tsx
@@ -13644,6 +13718,7 @@ msgid "Inside {0}"
 msgstr "Усередині {0}"
 
 #: src/components/history/timeline.tsx
+#: src/components/inbox/item-card.tsx
 #: src/components/things/overview.tsx
 msgid "Inside {insideBox}"
 msgstr "Усередині {insideBox}"
@@ -13907,6 +13982,10 @@ msgstr "її"
 #: src/components/notifications/settings/channels.tsx
 msgid "It answered {code}."
 msgstr "Воно відповіло {code}."
+
+#: src/components/notifications/settings/channels.tsx
+msgid "It asked Kept to slow down. Try again in a minute."
+msgstr "Сервіс попросив Kept надсилати повільніше. Спробуйте за хвилину."
 
 #. placeholder {0}: bdi(loan.person.name)
 #: src/components/lending/return-sheet.tsx
@@ -14316,6 +14395,10 @@ msgstr "Власний код (необов’язково)"
 msgid "Its parts stay where they are; only the list goes. You can undo this for 7 days."
 msgstr "Його частини залишаються там, де є; зникає лише список. Ви можете скасувати це протягом 7 днів."
 
+#: src/components/inbox/receipt-review.tsx
+msgid "Its photos and what was read from them go too. This can't be undone."
+msgstr "Його фото і те, що з них зчитано, теж зникають. Це не можна скасувати."
+
 #: src/components/schedules/schedule-row.tsx
 msgid "Its reminders stop. The services it recorded stay on their thing or place."
 msgstr "Його нагадування зупиняються. Записане сервісне обслуговування залишається на своїй речі чи місці."
@@ -14433,6 +14516,7 @@ msgstr "Залишити обкладинкою"
 #: src/assistant/confirm-card.tsx
 #: src/components/consumables/stock.household.tsx
 #: src/components/history/labels.ts
+#: src/components/inbox/item-card.tsx
 msgid "Keep at least"
 msgstr "Тримати щонайменше"
 
@@ -14890,8 +14974,8 @@ msgid "Kept opens from its own icon, full screen, and works offline."
 msgstr "Kept відкривається з власної іконки на весь екран і працює офлайн."
 
 #: src/routes/_app/admin.alerts.tsx
-msgid "Kept raises an alert here, and emails the instance admins at most once a day, when something on the server needs a person."
-msgstr "Kept показує тут попередження й надсилає адміністраторам сервера лист щонайбільше раз на день, коли щось на сервері потребує людини."
+msgid "Kept raises an alert here when something on the server needs a person, and tells each instance admin at most once a day, on the channels they chose in their notification settings."
+msgstr "Kept показує тут попередження, коли щось на сервері потребує людини, і щонайбільше раз на день повідомляє кожного адміністратора сервера каналами, які він вибрав у своїх налаштуваннях сповіщень."
 
 #: src/map/floor-plan/panel.tsx
 msgid "Kept read the first 60 rooms. Add the rest by drawing."
@@ -15016,6 +15100,10 @@ msgstr "Зберігається до {keptUntil}."
 #: src/components/ops/status-tiles.tsx
 msgid "Kept warns at {warnAt}%."
 msgstr "Kept попереджає за {warnAt}%."
+
+#: src/components/ai/labels.ts
+msgid "Kept was restarting"
+msgstr "Kept перезапускався"
 
 #: src/components/capture/share-arrival.tsx
 msgid "Kept wasn't ready to receive files on this device yet. It is now: go back to the other app and share again."
@@ -15614,6 +15702,10 @@ msgstr "Залиште порожнім, щоб очистити."
 #: src/components/places/place-size.tsx
 msgid "Leave it empty: each compartment takes its inside from the outside."
 msgstr "Залиште порожнім: кожне відділення бере внутрішні розміри із зовнішніх."
+
+#: src/components/labels/stock-picker.tsx
+msgid "Leave it off for things that move around. Scanning the label shows where a thing is now."
+msgstr "Вимкніть для речей, які переносять з місця на місце. Сканування етикетки покаже, де річ зараз."
 
 #: src/components/import/choices-step.tsx
 #: src/components/import/homebox-choices.tsx
@@ -16870,6 +16962,7 @@ msgstr "Керовані та вимкнені облікові записи н�
 
 #: src/assistant/confirm-card.tsx
 #: src/components/history/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/things/edit-form.tsx
 #: src/components/things/labels.ts
 #: src/components/things/overview.tsx
@@ -17008,6 +17101,10 @@ msgstr "Позначити як викрадені"
 #: src/components/hints/hint-copy.ts
 msgid "Mark what's running low, lent out or due, on the map."
 msgstr "Позначте на карті те, що закінчується, позичене або має бути виконане."
+
+#: src/components/markdown/markdown-field.tsx
+msgid "Markdown works here: headings, lists, tables, links, bold and italic."
+msgstr "Тут працює Markdown: заголовки, списки, таблиці, посилання, жирний і курсив."
 
 #: src/components/history/labels.ts
 msgid "Marked {name} as {status}"
@@ -17637,10 +17734,6 @@ msgstr "Перемістити фото {n} раніше"
 msgid "Move photo {n} later"
 msgstr "Перемістити фото {n} пізніше"
 
-#: src/components/places/sub-places.tsx
-msgid "Move places up or down. Back to A to Z keeps this order for next time."
-msgstr "Переміщуйте місця вгору чи вниз. Повернення до «Від А до Я» зберігає цей порядок для наступного разу."
-
 #: src/components/history/labels.ts
 msgid "Move started"
 msgstr "Переїзд розпочато"
@@ -17754,7 +17847,7 @@ msgstr "Переміщено {room} праворуч."
 msgid "Moved {room} up."
 msgstr "Переміщено {room} угору."
 
-#: src/components/places/contents-list.tsx
+#: src/components/places/thing-drag.tsx
 msgid "Moved {what} to {to}"
 msgstr "Переміщено {what} до {to}"
 
@@ -18414,6 +18507,10 @@ msgstr "Ще немає облікового запису? Попросіть к
 msgid "No activity matches"
 msgstr "Немає відповідної активності"
 
+#: src/routes/_app/admin.alerts.tsx
+msgid "No admin is told about alerts: every instance admin has them all off, or nothing they chose gets through. They show only here."
+msgstr "Жоден адміністратор не дізнається про попередження: кожен адміністратор сервера вимкнув їх усі, або ніщо з вибраного ним не доходить. Їх видно лише тут."
+
 #: src/components/ai/call-list.tsx
 msgid "No AI calls yet"
 msgstr "Викликів ШІ ще немає"
@@ -18601,6 +18698,10 @@ msgstr "Заправлень ще немає"
 #: src/components/fuel/fuel-summary.tsx
 msgid "No fills yet. Log one to start the consumption and the cost per km."
 msgstr "Заправлень ще немає. Зафіксуйте одне, щоб почати розрахунок витрат і вартості на кілометр."
+
+#: src/components/places/sub-places.tsx
+msgid "No floors here yet"
+msgstr "Тут ще немає поверхів"
 
 #: src/components/vehicles/costs-tab.tsx
 msgid "No full months yet."
@@ -19538,6 +19639,10 @@ msgstr "У копії цього телефону тут нічого немає
 msgid "Nothing here matches."
 msgstr "Тут нічого не збігається."
 
+#: src/components/notifications/settings/kinds.tsx
+msgid "Nothing here reaches you now. Admin alerts show only in Admin → Alerts."
+msgstr "Зараз ніщо з цього до вас не доходить. Попередження адміністрування видно лише в розділі «Адміністратор → Попередження»."
+
 #: src/components/places/contents-list.tsx
 #: src/components/registries/registry-list.tsx
 #: src/components/sharelinks/shared-view.tsx
@@ -19705,6 +19810,10 @@ msgstr "З цього поширення нема чого зберегти"
 #: src/components/consumables/stock-list.tsx
 msgid "Nothing to keep stocked yet"
 msgstr "Поки що нічого не потребує поповнення"
+
+#: src/components/markdown/markdown-field.tsx
+msgid "Nothing to preview yet."
+msgstr "Поки нічого переглядати."
 
 #: src/components/labels/batch-builder.tsx
 msgid "Nothing to print"
@@ -20904,6 +21013,15 @@ msgstr "Помаранчевий"
 #: src/components/places/sub-places.tsx
 msgid "Order"
 msgstr "Порядок"
+
+#: src/routes/_app/loc.$id.tsx
+msgid "Order of the floors"
+msgstr "Порядок поверхів"
+
+#. placeholder {0}: isolate(name)
+#: src/components/places/sub-places.tsx
+msgid "Order of the floors in {0}"
+msgstr "Порядок поверхів у {0}"
 
 #: src/routes/_app/p.$id.tsx
 msgid "Order of the places here"
@@ -22126,6 +22244,7 @@ msgid "Preset for {name}"
 msgstr "Передустановка для {name}"
 
 #: src/components/labels/sheet-editor.tsx
+#: src/components/markdown/markdown-field.tsx
 msgid "Preview"
 msgstr "Попередній перегляд"
 
@@ -22341,6 +22460,10 @@ msgstr "Налаштування сервера друку збережено"
 msgid "Print server URL"
 msgstr "URL сервера друку"
 
+#: src/components/labels/stock-picker.tsx
+msgid "Print the place"
+msgstr "Друкувати місце"
+
 #: src/components/labels/printer-editor.tsx
 msgid "Print the test page on plain paper, hold it against a label sheet in front of a light, and see how far the crosshairs sit from the middle of the labels. If they print 1 mm too far right, move the print −1 mm across."
 msgstr "Надрукуйте тестову сторінку на звичайному папері, прикладіть до аркуша етикеток проти світла й подивіться, наскільки перехрестя віддалені від середини етикеток. Якщо вони на 1 мм правіше, зсуньте друк на −1 мм по горизонталі."
@@ -22467,6 +22590,10 @@ msgstr "приватний ключ збережено"
 #: src/assistant/threads-list.tsx
 msgid "Private to you. Deleted after {days} days without a new question."
 msgstr "Приватна для вас. Видаляється через {days} днів без нового запитання."
+
+#: src/components/notifications/settings/kinds.tsx
+msgid "Problems with this server. Always listed in Admin → Alerts too."
+msgstr "Проблеми з цим сервером. Завжди є також у розділі «Адміністратор → Попередження»."
 
 #: src/components/scan/barcode-sheet.tsx
 msgid "Product barcode"
@@ -22710,12 +22837,16 @@ msgid "Put something in {where}"
 msgstr "Покласти щось у {where}"
 
 #: src/components/history/labels.ts
+msgid "Put the floors of {name} in a new order"
+msgstr "Поверхи {name} в новому порядку"
+
+#: src/components/history/labels.ts
 msgid "Put the photos of {name} in a new order"
 msgstr "Фото {name} в новому порядку"
 
 #: src/components/history/labels.ts
 msgid "Put the places in {name} in a new order"
-msgstr "Задайте місцям у {name} новий порядок"
+msgstr "Місця в {name} в новому порядку"
 
 #: src/components/tray/tray.tsx
 msgid "Put them back"
@@ -22760,6 +22891,7 @@ msgstr "кількість"
 
 #: src/components/history/labels.ts
 #: src/components/import/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/services/log-service-sheet.tsx
 #: src/components/sheet/labels.ts
 #: src/components/templates/template-sheet.tsx
@@ -23454,6 +23586,14 @@ msgstr "Нагадування та попередження"
 #: src/routes/_app/admin.status.tsx
 msgid "Reminders have stopped going out"
 msgstr "Нагадування перестали надсилатися"
+
+#: src/components/notifications/settings/channels.tsx
+msgid "Reminders in a Discord channel, with the same words as the reminder email."
+msgstr "Нагадування в каналі Discord тими самими словами, що й лист-нагадування."
+
+#: src/components/notifications/settings/channels.tsx
+msgid "Reminders in a Slack channel, with the same words as the reminder email."
+msgstr "Нагадування в каналі Slack тими самими словами, що й лист-нагадування."
 
 #: src/components/notifications/settings/channels.tsx
 msgid "Reminders in a Telegram chat, sent by a bot you make."
@@ -26572,6 +26712,7 @@ msgstr "Стільниця з мийкою"
 #: src/assistant/confirm-card.tsx
 #: src/components/filters/display.tsx
 #: src/components/history/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/places/place-size.tsx
 #: src/components/things/overview.tsx
 #: src/map/floor-plan/panel.tsx
@@ -27097,8 +27238,8 @@ msgid "Starts at"
 msgstr "Починається з"
 
 #: src/components/mailin/mailbox-settings.tsx
-msgid "STARTTLS (143)"
-msgstr "STARTTLS (143)"
+msgid "STARTTLS ({starttlsPort})"
+msgstr "STARTTLS ({starttlsPort})"
 
 #: src/components/admin/oidc-status.tsx
 #: src/components/condition/reports-screen.tsx
@@ -27444,6 +27585,7 @@ msgstr "теги"
 #: src/components/filters/registry.tsx
 #: src/components/history/labels.ts
 #: src/components/import/labels.ts
+#: src/components/inbox/item-card.tsx
 #: src/components/places/offline-pages.tsx
 #: src/components/registries/labels.ts
 #: src/components/reports/print-sheet.tsx
@@ -27998,6 +28140,10 @@ msgstr "Це був тест із вигаданими фото; оцінка Ke
 msgid "That was already undone"
 msgstr "Це вже було скасовано"
 
+#: src/components/notifications/settings/channels.tsx
+msgid "That webhook no longer exists. Remove it here and add a new one."
+msgstr "Цього вебхука більше немає. Видаліть його тут і додайте новий."
+
 #: src/components/registries/type-editor.tsx
 msgid "That would give a field key twice: a group or parent already has a field this type defines. Remove the clash first."
 msgstr "Це дасть ключ поля двічі: у групи чи батьківського типу вже є поле, яке визначає цей тип. Спершу усуньте конфлікт."
@@ -28380,6 +28526,10 @@ msgstr "Імпорт зупинився"
 msgid "The inbox is for members"
 msgstr "Вхідні призначені для учасників"
 
+#: src/components/notifications/settings/channels.tsx
+msgid "The incoming webhook URL Slack gives you, like https://hooks.slack.com/services/…."
+msgstr "URL вхідного вебхука, який дає вам Slack, наприклад https://hooks.slack.com/services/…."
+
 #: src/components/reports/insurance-report.tsx
 msgid "The insurance report needs Money on in a location, and a role that sees prices there."
 msgstr "Для страхового звіту потрібні ввімкнені «Витрати» в локації та роль, яка бачить там ціни."
@@ -28716,6 +28866,10 @@ msgstr "PIN-коди не збігаються. Введіть новий PIN щ
 #: src/components/import/choices-step.tsx
 msgid "The place column separates places with"
 msgstr "Колонка місця розділяє місця знаком"
+
+#: src/components/things/label-preview.tsx
+msgid "The place is left out. Change this when you print."
+msgstr "Місце не друкується. Змініть це під час друку."
 
 #: src/components/hints/hint-copy.ts
 msgid "The place it's in. Tap to go back there."
@@ -29071,6 +29225,10 @@ msgstr "Значення повертається до попереднього.
 #: src/components/vehicles/list.tsx
 msgid "The vehicles list comes from the server. Log a reading still works offline."
 msgstr "Список транспортних засобів надходить із сервера. Запис показника працює й офлайн."
+
+#: src/components/notifications/settings/channels.tsx
+msgid "The webhook URL Discord gives you, like https://discord.com/api/webhooks/…."
+msgstr "URL вебхука, який дає вам Discord, наприклад https://discord.com/api/webhooks/…."
 
 #: src/routes/_app/admin.alerts.tsx
 msgid "The weekly backup check found a problem"
@@ -29949,8 +30107,8 @@ msgid "Title"
 msgstr "Назва"
 
 #: src/components/mailin/mailbox-settings.tsx
-msgid "TLS (993)"
-msgstr "TLS (993)"
+msgid "TLS ({tlsPort})"
+msgstr "TLS ({tlsPort})"
 
 #: src/assistant/confirm-card.tsx
 #: src/components/history/timeline.tsx
@@ -31036,7 +31194,9 @@ msgstr "Доки налаштування не завершено, будь-хт
 msgid "Until you enter a code from the new app, your current app keeps working. Close this and nothing changes."
 msgstr "Доки ви не введете код із нового застосунку, ваш поточний застосунок продовжує працювати. Закрийте це — і нічого не зміниться."
 
+#: src/components/places/contents-list.tsx
 #: src/components/places/move-picker.tsx
+#: src/components/places/thing-drag.tsx
 #: src/components/places/tree.tsx
 #: src/components/search/documents.tsx
 #: src/components/sharelinks/shared-view.tsx
@@ -31644,11 +31804,8 @@ msgstr "Час очікування відповіді"
 msgid "Waiting"
 msgstr "Очікування"
 
-#: src/components/inbox/item-card.tsx
-msgid "Waiting for {provider}, about {seconds} s"
-msgstr "Очікування на {provider}, близько {seconds} с"
-
 #: src/components/ai/status-line.tsx
+#: src/components/inbox/item-card.tsx
 msgid "Waiting for {provider}, about {secs} s"
 msgstr "Очікування на {provider}, близько {secs} с"
 
@@ -31956,6 +32113,10 @@ msgstr "Вебхук збережено"
 #: src/components/history/labels.ts
 msgid "Webhook secret replaced"
 msgstr "Секрет вебхука замінено"
+
+#: src/components/notifications/settings/channels.tsx
+msgid "Webhook URL"
+msgstr "URL вебхука"
 
 #: src/components/location-settings.tsx
 #: src/components/notifications/settings/channels.tsx
@@ -32670,6 +32831,10 @@ msgstr "Працює офлайн. Претензія залишається в 
 msgid "Works only until setup is finished. It replaces the old code and lifts the lockout on wrong codes. It needs the database owner's login: Compose's migrate service has it, and under Helm the pod that runs backups."
 msgstr "Працює лише до завершення налаштування. Він замінює старий код і знімає блокування за неправильні коди. Йому потрібен вхід власника бази даних: його має сервіс migrate у Compose, а під Helm — под, що запускає резервні копії."
 
+#: src/components/markdown/markdown-field.tsx
+msgid "Write"
+msgstr "Написати"
+
 #: src/components/ops/ops-words.ts
 msgid "Wrong password"
 msgstr "Неправильний пароль"
@@ -32785,8 +32950,8 @@ msgid "You don't have permission to do that."
 msgstr "У вас немає дозволу на це."
 
 #: src/components/notifications/settings/channels.tsx
-msgid "You have {MAX_RELAY_CHANNELS}, the most Kept allows."
-msgstr "У вас {MAX_RELAY_CHANNELS} — щонайбільше, що дозволяє Kept."
+msgid "You have {most}, the most Kept allows."
+msgstr "У вас {most} — щонайбільше, що дозволяє Kept."
 
 #: src/components/filters/views.tsx
 msgid "You have 100 saved views, the most there can be. Delete one to save this."

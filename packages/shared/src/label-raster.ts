@@ -59,6 +59,7 @@ export function drawLabelRaster(
   label: LabelArtwork,
   matrix: readonly (readonly boolean[])[],
   dotsPerMm: number,
+  place = true,
 ) {
   const pxOf = (mm: number) => Math.round(mm * dotsPerMm);
   const width = pxOf(stock.cell.w);
@@ -119,7 +120,7 @@ export function drawLabelRaster(
     ctx.font = `${weight} 100px ${LABEL_SANS}`;
     return (ctx.measureText(text).width / 100) * size;
   };
-  const fit = fitLabel(stock, label, measure);
+  const fit = fitLabel(stock, label, measure, place);
   for (const [part, text, weight, color] of [
     [fit.name, label.name, 600, '#000000'],
     [fit.path, label.path, 400, PLACE_INK],

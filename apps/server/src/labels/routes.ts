@@ -92,6 +92,7 @@ const PrintChoice = z.strictObject({ ...PrintOptions, code: z.string().regex(SHO
 const PrintJobOptions = {
   requestId: Id,
   copies: z.number().int().min(1).max(MAX_LABEL_PRINT_COPIES).default(1),
+  printPlace: z.boolean().optional(),
 };
 const PrintJob = z.union([
   PrintChoice.extend(PrintJobOptions),
@@ -306,7 +307,9 @@ export async function labelRoutes(app: KeptApp, deps: InventoryDeps): Promise<vo
       config: printModule,
       schema: {
         params: z.object({ id: Id }),
-        querystring: PrintChoice,
+        querystring: PrintChoice.extend({
+          printPlace: z.stringbool({ truthy: ['true'], falsy: ['false'] }).optional(),
+        }),
         response: { 200: z.object({ png: z.string() }) },
       },
     },
@@ -316,8 +319,9 @@ export async function labelRoutes(app: KeptApp, deps: InventoryDeps): Promise<vo
         return printableLabel(batch, await formatsFor(client, batch.locationId), req.query);
       });
       reply.header('cache-control', 'no-store');
+      const { qrContent, printPlace } = req.query;
       return {
-        png: (await renderPrintLabel(label, format, req.query.qrContent)).toString('base64'),
+        png: (await renderPrintLabel(label, format, qrContent, printPlace)).toString('base64'),
       };
     },
   );
@@ -344,11 +348,11 @@ export async function labelRoutes(app: KeptApp, deps: InventoryDeps): Promise<vo
         if (!format || !labels.length) throw notFound();
         const jobId = printJobId(scope.userId, batch.id, req.body.requestId.toLowerCase());
         // Replays after an uncertain network response use the same physical job identifier.
-        const { copies, qrContent } = choice;
+        const { copies, qrContent, printPlace } = choice;
         const images: Buffer[] = [];
         for (const label of labels) {
           try {
-            images.push(await renderPrintLabel(label, format, qrContent));
+            images.push(await renderPrintLabel(label, format, qrContent, printPlace));
           } catch (error) {
             if (labels.length > 1 && error instanceof AppError && error.code === 'validation')
               throw invalid(`${label.name ?? label.code}: ${error.message}`);

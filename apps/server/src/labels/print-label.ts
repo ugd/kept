@@ -49,6 +49,7 @@ export async function renderPrintLabel(
   label: LabelArtwork,
   format: PrintFormat,
   qrContent: QrContent = 'link',
+  printPlace = true,
 ) {
   if (!SHORT_CODE.test(label.code)) throw invalid();
   const widthMm = format.printableWidthMm ?? format.widthMm;
@@ -65,7 +66,14 @@ export async function renderPrintLabel(
 
   const { createCanvas } = await labelCanvas();
   const canvas = createCanvas(width, height);
-  const fits = drawLabelRaster(canvas.getContext('2d'), stock, label, matrix, dotsPerMm);
+  const fits = drawLabelRaster(
+    canvas.getContext('2d'),
+    stock,
+    label,
+    matrix,
+    dotsPerMm,
+    printPlace,
+  );
   if (!fits) throw invalid('The name and location are too long for this label format.');
   return monochrome(await canvas.encode('png'));
 }

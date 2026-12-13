@@ -760,8 +760,14 @@ export type ConvertChildResult =
   | { placeId: string; status: 'refused'; reason: 'has_places' | 'not_here' };
 export type ConvertChildrenResult = { results: ConvertChildResult[] };
 
-/** POST /api/v1/places/:id/reorder: one of its places a step up or down (Custom order only). */
-export type ReorderBody = { placeId: string; direction: 'up' | 'down' };
+/**
+ * POST /api/v1/places/:id/reorder: one of its places a step up or down, or dragged onto another
+ * one's position (`to`), Custom order only. POST /api/v1/locations/:id/floors/reorder takes the
+ * same for the floors at the top of a location (#694).
+ */
+export type ReorderBody =
+  | { placeId: string; direction: 'up' | 'down' }
+  | { placeId: string; to: string };
 export type ReorderResult = { order: string[] };
 
 /** POST /api/v1/places/:id/label (`labels` module; printing is step 3). */
@@ -871,6 +877,12 @@ export type ThingView = ThingRow & {
   custom: Record<string, unknown>;
   /** Values of fields the type no longer has (D92: re-type archives, never deletes). */
   archivedCustom: Record<string, unknown>;
+  /**
+   * #709: each archived value's name, by key: an account field's `label`, or a built-in's
+   * `labelKey` to translate; both null when the server can't vouch for one name (show the key).
+   * Absent from a server older than 1.14.15.
+   */
+  archivedLabels?: Record<string, { label: string | null; labelKey: string | null }>;
   secrets: SecretSummary[];
   placeId: string | null;
   containerId: string | null;

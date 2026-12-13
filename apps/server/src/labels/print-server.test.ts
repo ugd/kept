@@ -65,9 +65,9 @@ describe('server label printing', () => {
       sharp(png).greyscale().raw().toBuffer({ resolveWithObject: true });
     const { data, info } = await raw(await renderPrintLabel(withDetails, roll));
     const { data: codeOnly } = await raw(await renderPrintLabel(label, roll));
-    const { data: withoutLocation } = await raw(
-      await renderPrintLabel({ ...withDetails, path: '' }, roll),
-    );
+    const hiddenLocation = await renderPrintLabel(withDetails, roll, 'link', false);
+    expect(await renderPrintLabel({ ...withDetails, path: '' }, roll)).toEqual(hiddenLocation);
+    const { data: withoutLocation } = await raw(hiddenLocation);
     const { width, height } = info;
     expect([width, height]).toEqual([stock.printableWidthMm * 8, stock.heightMm * 8]);
     expect(new Set(data)).toEqual(new Set([0, 255]));

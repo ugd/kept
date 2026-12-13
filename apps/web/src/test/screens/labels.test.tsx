@@ -14,6 +14,7 @@ import { INV_IDS } from '@/api/inventory/mock/fixtures';
 import { inventoryPaths as p } from '@/api/inventory/paths';
 import { IDS, ownerScenario } from '@/api/mock/fixtures';
 import { reply } from '@/api/mock/kit';
+import { resetPrintPlace } from '@/components/labels/print-place';
 import { setQrContent } from '@/components/labels/qr';
 import { FSI, PDI } from '@/lib/bidi';
 import { expectLogicalOnly } from '@/test/render';
@@ -47,7 +48,12 @@ function batchPosts() {
 afterEach(() => {
   act(() => setQrContent('link'));
   vi.restoreAllMocks();
+  // "Print the place" is remembered on this browser: each test starts with it on.
+  localStorage.removeItem('kept.labels.place');
+  resetPrintPlace();
 });
+
+const printPlace = () => screen.queryByRole('checkbox', { name: /Print the place/ });
 
 describe('the labels screen', () => {
   it('offers each location its unprinted labels and a blank sheet, and lists recent batches', async () => {
@@ -98,15 +104,17 @@ describe('the batch builder', () => {
             }),
           );
           mock.on('GET', capturePaths.labelServerPreview(':id'), ({ query }) => {
-            preview(query.get('formatId'), query.get('qrContent'));
+            preview(query.get('formatId'), query.get('qrContent'), query.get('printPlace'));
             return reply(200, { png: 'aGVsbG8=' });
           });
           mock.on('POST', capturePaths.labelServerJobs(':id'), submit);
         },
       },
     );
-    if (qrContent === 'code')
+    if (qrContent === 'code') {
       await user.click(await screen.findByRole('radio', { name: /The code only/ }));
+      await user.click(await screen.findByRole('checkbox', { name: /Print the place/ }));
+    }
     await user.click(await screen.findByRole('button', { name: 'Print on server' }));
     const dialog = await screen.findByRole('dialog', { name: 'Print on server' });
     const copies = within(dialog).getByRole('textbox', { name: 'Copies' });
@@ -116,7 +124,8 @@ describe('the batch builder', () => {
     expect(picker).toHaveFocus();
     await user.keyboard(keys);
     const batchId = pathOf(router).split('/').at(-1) ?? '';
-    await waitFor(() => expect(preview).toHaveBeenCalledWith(formatId, qrContent));
+    const printPlaceParam = qrContent === 'code' ? 'false' : null;
+    await waitFor(() => expect(preview).toHaveBeenCalledWith(formatId, qrContent, printPlaceParam));
     await waitFor(() => expect(copies).toHaveFocus());
     expect(submit).not.toHaveBeenCalled();
     await user.keyboard('{Enter}');
@@ -128,6 +137,7 @@ describe('the batch builder', () => {
       formatId,
       copies: 1,
       qrContent,
+      ...(printPlaceParam === 'false' ? { printPlace: false } : {}),
     });
     const section = await screen.findByRole('region', { name: 'Print server' });
     expect(await within(section).findByRole('img', { name: 'Label preview' })).toBeInTheDocument();
@@ -229,6 +239,27 @@ describe('the batch builder', () => {
     await user.click(screen.getByRole('radio', { name: /40 × 30 mm roll/ }));
     expect(screen.queryByRole('radio', { name: /^Label 1,/ })).toBeNull();
     expect(screen.getByText('Label preview')).toBeInTheDocument();
+  });
+  it('offers "Print the place" only on a stock that prints the place (#695)', async () => {
+    const { user } = await renderApp(`/labels?loc=${IDS.home}&things=${T.hdmiCable}`);
+    expect(await screen.findByRole('img', { name: '7KQ4MZ' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /A4 sheet, 24 labels/ })).toBeChecked();
+    expect(printPlace()).toBeChecked();
+    // The compact sheet prints the QR and the code only.
+    await user.click(screen.getByRole('radio', { name: /A4 sheet, 65 labels/ }));
+    expect(printPlace()).toBeNull();
+    // Tape never prints the place.
+    await user.click(screen.getByRole('radio', { name: /12 mm tape/ }));
+    expect(printPlace()).toBeNull();
+    await user.click(screen.getByRole('radio', { name: /A4 sheet, 24 labels/ }));
+    expect(printPlace()).toBeChecked();
+  });
+
+  it('a blank sheet has no "Print the place": no names, no places (#695)', async () => {
+    await renderApp(`/labels?loc=${IDS.home}&blank=24`);
+    expect(await screen.findByRole('button', { name: 'Print 24 labels' })).toBeEnabled();
+    expect(screen.getByRole('radio', { name: /A4 sheet, 24 labels/ })).toBeChecked();
+    expect(printPlace()).toBeNull();
   });
 });
 
@@ -521,6 +552,32 @@ describe('where printing starts', () => {
   });
 });
 
+describe("a thing's label preview", () => {
+  async function openLabel() {
+    const { user } = await renderApp(`/t/${T.box3}`);
+    await findHeading('Box 3');
+    await user.click(await screen.findByRole('button', { name: 'Actions' }));
+    await user.click(await screen.findByRole('menuitem', { name: /^Label/ }));
+    const sheet = await screen.findByRole('dialog', { name: 'Label' });
+    await within(sheet).findByRole('img', { name: /^The label as it prints/ });
+    return sheet;
+  }
+  const HINT = 'The place is left out. Change this when you print.';
+
+  it('with "Print the place" on, shows the place and no hint', async () => {
+    const sheet = await openLabel();
+    expect(sheet.querySelector('[data-slot="label-place"]')).not.toBeNull();
+    expect(within(sheet).queryByText(HINT)).toBeNull();
+  });
+
+  it('with it off, says the place is left out, so the missing line is no mystery (#695)', async () => {
+    localStorage.setItem('kept.labels.place', 'off');
+    const sheet = await openLabel();
+    expect(sheet.querySelector('[data-slot="label-place"]')).toBeNull();
+    expect(within(sheet).getByText(HINT)).toBeInTheDocument();
+  });
+});
+
 describe('the print view', () => {
   const batch = (over: Partial<LabelBatch> = {}): LabelBatch => ({
     id: '01926f00-0000-7000-8000-000000100099',
@@ -765,6 +822,7 @@ describe('the print view', () => {
     expect(within(sheet).getByText('AR7‑HDM')).toBeInTheDocument();
     expect(within(sheet).getByText('كابل HDMI')).toBeInTheDocument();
     expect(sheet.querySelector('[data-slot="label-qr"]')).toBeNull();
+    expect(printPlace()).toBeNull();
     expect(screen.getByText('12 mm tape')).toBeInTheDocument();
     expect(
       screen.getByText('In the print dialog choose your label printer and this label size.'),
@@ -779,5 +837,35 @@ describe('the print view', () => {
     expect(within(sheet).getByText('AR7‑HDM')).toBeInTheDocument();
     expect(within(sheet).queryByText('كابل HDMI')).toBeNull();
     expect(sheet.querySelector('[data-cell="3"]')).not.toBeNull();
+    expect(printPlace()).toBeNull();
+  });
+
+  it('offers "Print the place" by Printer; off, the sheet leaves the place out (#695)', async () => {
+    const state = ownerScenario();
+    state.capture.labelBatches.unshift(batch());
+    const { user } = await renderApp('/labels/01926f00-0000-7000-8000-000000100099', { state });
+    const sheet = await screen.findByRole('region', { name: 'Sheet 1 of 1' });
+    expect(sheet.querySelector('[data-slot="label-place"]')?.textContent).toBe('غرفة المعيشة');
+    const box = screen.getByRole('checkbox', { name: /Print the place/ });
+    expect(box).toBeChecked();
+    await user.click(box);
+    expect(box).not.toBeChecked();
+    expect(sheet.querySelector('[data-slot="label-place"]')).toBeNull();
+    expect(within(sheet).getByText('كابل HDMI')).toBeInTheDocument();
+    // Remembered on this browser, for the builder and the next print.
+    expect(localStorage.getItem('kept.labels.place')).toBe('off');
+  });
+
+  it('a blank batch has no "Print the place" in the print view (#695)', async () => {
+    const state = ownerScenario();
+    state.capture.labelBatches.unshift(
+      batch({
+        kind: 'blank',
+        labels: [{ code: 'BL4NK1', url: 'https://kept.example/l/BL4NK1', kind: 'blank' }],
+      }),
+    );
+    await renderApp('/labels/01926f00-0000-7000-8000-000000100099', { state });
+    expect(await screen.findByRole('heading', { level: 1, name: '1 blank label' })).toBeVisible();
+    expect(printPlace()).toBeNull();
   });
 });

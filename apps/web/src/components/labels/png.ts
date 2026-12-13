@@ -12,6 +12,7 @@ import { drawLabelRaster, type LabelContext, type LabelStock } from '@kept/share
 import type { LabelCellContent } from '@/api/capture/types';
 import { canShareFiles, downloadsWork, saveFile, shareFiles } from '@/lib/files';
 import { loadLabelFaces } from './fit';
+import { currentPrintPlace } from './print-place';
 import { currentQrContent, loadQr, qrMatrix, qrValue } from './qr';
 
 export type { LabelContext };
@@ -30,8 +31,9 @@ export function drawLabel(
   stock: LabelStock,
   label: LabelCellContent,
   matrix: readonly (readonly boolean[])[],
+  place = true,
 ) {
-  drawLabelRaster(ctx, stock, label, matrix, PNG_DPI / 25.4);
+  drawLabelRaster(ctx, stock, label, matrix, PNG_DPI / 25.4, place);
 }
 
 /** One PNG file per label, named by its code. */
@@ -43,13 +45,14 @@ export async function labelPngs(
   const { width, height } = labelPixelSize(stock);
   const files: File[] = [];
   const content = currentQrContent();
+  const place = currentPrintPlace();
   for (const label of labels) {
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('no 2d canvas');
-    drawLabel(ctx, stock, label, qrMatrix(encode, qrValue(label, content)));
+    drawLabel(ctx, stock, label, qrMatrix(encode, qrValue(label, content)), place);
     const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/png'));
     if (!blob) throw new Error('canvas.toBlob gave nothing');
     files.push(new File([blob], `kept-${label.code}.png`, { type: 'image/png' }));

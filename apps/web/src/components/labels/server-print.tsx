@@ -16,8 +16,10 @@ import { Combobox } from '@/components/ui/combobox';
 import { Dialog, DialogFooter, Modal } from '@/components/ui/dialog';
 import { TextField } from '@/components/ui/text-field';
 import { useFormat } from '@/lib/format';
+import { usePrintPlace } from './print-place';
 import { useConfirmPrinted } from './printed-ok';
 import { type QrContent, useQrContent } from './qr';
+import { PrintPlaceChoice } from './stock-picker';
 
 const CreateThingSheet = lazy(() =>
   import('@/components/things/create-sheet').then((module) => ({
@@ -36,6 +38,7 @@ type PrintRequest = Selection & {
   formatId: string;
   copies: number;
   qrContent?: QrContent;
+  printPlace?: boolean;
 };
 
 function validCopies(copies: unknown): copies is number {
@@ -114,17 +117,20 @@ function restorePrint(key: string): PrintRequest | undefined {
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) ?? 'null');
     const qrContent: unknown = saved?.qrContent;
+    const printPlace: unknown = saved?.printPlace;
     if (
       typeof saved?.requestId === 'string' &&
       typeof saved.formatId === 'string' &&
       (saved.copies === undefined || validCopies(saved.copies)) &&
-      (qrContent === undefined || qrContent === 'link' || qrContent === 'code')
+      (qrContent === undefined || qrContent === 'link' || qrContent === 'code') &&
+      (printPlace === undefined || typeof printPlace === 'boolean')
     ) {
       const job: Omit<PrintRequest, 'all' | 'code'> = {
         requestId: saved.requestId,
         formatId: saved.formatId,
         copies: saved.copies ?? 1,
         qrContent,
+        printPlace,
       };
       if (saved.all === true) return { ...job, all: true };
       if (typeof saved.code === 'string') return { ...job, code: saved.code };
@@ -165,6 +171,7 @@ export function ServerPrint({
   const errorText = useErrorText();
   const confirmPrinted = useConfirmPrinted(batch);
   const qrContent = useQrContent();
+  const printPlace = usePrintPlace() ? undefined : false;
   const storageKey = `kept.labels.print.${batch.id}`;
   const [restored] = useState(() => restorePrint(storageKey));
   const [selectedCode, setCode] = useState(restored?.code);
@@ -184,11 +191,12 @@ export function ServerPrint({
     browserMode && !promptOpen ? undefined : formats.find(({ id }) => id === selectedFormat);
   const format = chosenFormat ?? matchingFormats[0] ?? formats[0];
   const preview = useQuery({
-    queryKey: ['labels', 'print-server', batch.id, code, format, qrContent],
+    queryKey: ['labels', 'print-server', batch.id, code, format, qrContent, printPlace],
     enabled: !!(code && format) && (!browserMode || promptOpen),
     queryFn: ({ signal }) =>
       api.get<{ png: string }>(
-        capturePaths.labelServerPreview(batch.id) + qs({ code, formatId: format?.id, qrContent }),
+        capturePaths.labelServerPreview(batch.id) +
+          qs({ code, formatId: format?.id, qrContent, printPlace }),
         signal,
       ),
     retry: false,
@@ -231,7 +239,7 @@ export function ServerPrint({
     const next =
       retry && request
         ? request
-        : { ...choice, requestId: newId(), formatId: format.id, copies, qrContent };
+        : { ...choice, requestId: newId(), formatId: format.id, copies, qrContent, printPlace };
     const unknownJob = isApiError(status.error) && status.error.status === 404;
     if (retry && status.isError && !unknownJob) {
       void status.refetch();
@@ -319,6 +327,7 @@ export function ServerPrint({
         ) : null}
         {rollPicker(false)}
       </div>
+      {batch.labels.some(({ path }) => path) ? <PrintPlaceChoice /> : null}
       {preview.isPending ? <LoadingRows rows={2} /> : null}
       {preview.data ? <Preview png={preview.data.png} /> : null}
       {preview.isError ? <Notice tone="danger">{describeError(preview.error)}</Notice> : null}
