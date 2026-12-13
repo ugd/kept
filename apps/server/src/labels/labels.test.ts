@@ -892,17 +892,21 @@ it('previews and sends the selected roll raster once, with an audit event and no
     ]);
     expect(capabilities.json().formats[1]).toMatchObject({ widthMm: 50, printableWidthMm: 48 });
     const base = `/api/v1/labels/batches/${labels.id}/print-server`;
-    const preview = await call(configured, `${base}/preview?code=${code}&formatId=50x30`, {
+    const previewPath = `${base}/preview?code=${code}&formatId=50x30`;
+    const linkPreview = await call(configured, previewPath, { as: ibrahim });
+    expect(linkPreview.statusCode).toBe(200);
+    const preview = await call(configured, `${previewPath}&qrContent=code`, {
       as: ibrahim,
     });
     expect(preview.statusCode).toBe(200);
     const png = preview.json<{ png: string }>().png;
+    expect(png).not.toBe(linkPreview.json<{ png: string }>().png);
     expect(await sharp(Buffer.from(png, 'base64')).metadata()).toMatchObject({
       width: 384,
       height: 240,
     });
     const requestId = newId();
-    const body = { code, formatId: '50x30', requestId };
+    const body = { code, formatId: '50x30', qrContent: 'code', requestId };
     const headers = { 'idempotency-key': requestId };
     expect((await call(configured, `${base}/jobs`, { as: talia, body })).statusCode).toBe(403);
     expect((await call(configured, `${base}/jobs`, { as: bruce, body })).statusCode).toBe(404);

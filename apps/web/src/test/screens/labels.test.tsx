@@ -6,7 +6,7 @@
  * batch just printed with the first-print hint, Arabic names on labels, codes kept left to right,
  * nothing cut short anywhere, and a location with the module off.
  */
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { capturePaths } from '@/api/capture/paths';
 import type { LabelBatch } from '@/api/capture/types';
@@ -14,6 +14,7 @@ import { INV_IDS } from '@/api/inventory/mock/fixtures';
 import { inventoryPaths as p } from '@/api/inventory/paths';
 import { IDS, ownerScenario } from '@/api/mock/fixtures';
 import { reply } from '@/api/mock/kit';
+import { setQrContent } from '@/components/labels/qr';
 import { FSI, PDI } from '@/lib/bidi';
 import { expectLogicalOnly } from '@/test/render';
 import { findHeading, pathOf, renderApp } from '../app';
@@ -43,7 +44,10 @@ function batchPosts() {
       .map(([, init]) => (JSON.parse(String(init?.body ?? '{}')).dryRun ? 'dry run' : 'create'));
 }
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  act(() => setQrContent('link'));
+  vi.restoreAllMocks();
+});
 
 describe('the labels screen', () => {
   it('offers each location its unprinted labels and a blank sheet, and lists recent batches', async () => {
@@ -75,11 +79,12 @@ describe('the labels screen', () => {
 
 describe('the batch builder', () => {
   it.each([
-    { formatId: '12x30', keys: '{Enter}' },
-    { formatId: '50x30', keys: '50{Enter}' },
-  ])('confirms $formatId with Enter, then prints with Enter', async ({ formatId, keys }) => {
+    { formatId: '12x30', keys: '{Enter}', qrContent: 'link' },
+    { formatId: '50x30', keys: '50{Enter}', qrContent: 'code' },
+  ])('prints $qrContent on the $formatId roll', async ({ formatId, keys, qrContent }) => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     const submit = vi.fn(() => reply(202, { state: 'done' }));
+    const preview = vi.fn();
     const { user, mock, router } = await renderApp(
       `/labels?loc=${IDS.home}&things=${T.hdmiCable}`,
       {
@@ -92,13 +97,16 @@ describe('the batch builder', () => {
               ],
             }),
           );
-          mock.on('GET', capturePaths.labelServerPreview(':id'), () =>
-            reply(200, { png: 'aGVsbG8=' }),
-          );
+          mock.on('GET', capturePaths.labelServerPreview(':id'), ({ query }) => {
+            preview(query.get('formatId'), query.get('qrContent'));
+            return reply(200, { png: 'aGVsbG8=' });
+          });
           mock.on('POST', capturePaths.labelServerJobs(':id'), submit);
         },
       },
     );
+    if (qrContent === 'code')
+      await user.click(await screen.findByRole('radio', { name: /The code only/ }));
     await user.click(await screen.findByRole('button', { name: 'Print on server' }));
     const dialog = await screen.findByRole('dialog', { name: 'Print on server' });
     const copies = within(dialog).getByRole('textbox', { name: 'Copies' });
@@ -108,6 +116,7 @@ describe('the batch builder', () => {
     expect(picker).toHaveFocus();
     await user.keyboard(keys);
     const batchId = pathOf(router).split('/').at(-1) ?? '';
+    await waitFor(() => expect(preview).toHaveBeenCalledWith(formatId, qrContent));
     await waitFor(() => expect(copies).toHaveFocus());
     expect(submit).not.toHaveBeenCalled();
     await user.keyboard('{Enter}');
@@ -118,6 +127,7 @@ describe('the batch builder', () => {
       code: '7KQ4MZ',
       formatId,
       copies: 1,
+      qrContent,
     });
     const section = await screen.findByRole('region', { name: 'Print server' });
     expect(await within(section).findByRole('img', { name: 'Label preview' })).toBeInTheDocument();
@@ -654,6 +664,7 @@ describe('the print view', () => {
       all: true,
       formatId: '50x30',
       copies: 2,
+      qrContent: 'link',
       requestId: expect.any(String),
     });
     await screen.findByRole('button', { name: 'Add a thing' });

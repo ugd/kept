@@ -17,6 +17,7 @@ import { Dialog, DialogFooter, Modal } from '@/components/ui/dialog';
 import { TextField } from '@/components/ui/text-field';
 import { useFormat } from '@/lib/format';
 import { useConfirmPrinted } from './printed-ok';
+import { type QrContent, useQrContent } from './qr';
 
 const CreateThingSheet = lazy(() =>
   import('@/components/things/create-sheet').then((module) => ({
@@ -30,7 +31,12 @@ type Job = {
   printedLabels?: number;
 };
 type Selection = { all: true; code?: never } | { all?: never; code: string };
-type PrintRequest = Selection & { requestId: string; formatId: string; copies: number };
+type PrintRequest = Selection & {
+  requestId: string;
+  formatId: string;
+  copies: number;
+  qrContent?: QrContent;
+};
 
 function validCopies(copies: unknown): copies is number {
   return (
@@ -107,15 +113,18 @@ const active = (job?: Job) => job?.state === 'queued' || job?.state === 'printin
 function restorePrint(key: string): PrintRequest | undefined {
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+    const qrContent: unknown = saved?.qrContent;
     if (
       typeof saved?.requestId === 'string' &&
       typeof saved.formatId === 'string' &&
-      (saved.copies === undefined || validCopies(saved.copies))
+      (saved.copies === undefined || validCopies(saved.copies)) &&
+      (qrContent === undefined || qrContent === 'link' || qrContent === 'code')
     ) {
-      const job = {
+      const job: Omit<PrintRequest, 'all' | 'code'> = {
         requestId: saved.requestId,
         formatId: saved.formatId,
         copies: saved.copies ?? 1,
+        qrContent,
       };
       if (saved.all === true) return { ...job, all: true };
       if (typeof saved.code === 'string') return { ...job, code: saved.code };
@@ -155,6 +164,7 @@ export function ServerPrint({
   const fmt = useFormat();
   const errorText = useErrorText();
   const confirmPrinted = useConfirmPrinted(batch);
+  const qrContent = useQrContent();
   const storageKey = `kept.labels.print.${batch.id}`;
   const [restored] = useState(() => restorePrint(storageKey));
   const [selectedCode, setCode] = useState(restored?.code);
@@ -174,11 +184,11 @@ export function ServerPrint({
     browserMode && !promptOpen ? undefined : formats.find(({ id }) => id === selectedFormat);
   const format = chosenFormat ?? matchingFormats[0] ?? formats[0];
   const preview = useQuery({
-    queryKey: ['labels', 'print-server', batch.id, code, format],
+    queryKey: ['labels', 'print-server', batch.id, code, format, qrContent],
     enabled: !!(code && format) && (!browserMode || promptOpen),
     queryFn: ({ signal }) =>
       api.get<{ png: string }>(
-        capturePaths.labelServerPreview(batch.id) + qs({ code, formatId: format?.id }),
+        capturePaths.labelServerPreview(batch.id) + qs({ code, formatId: format?.id, qrContent }),
         signal,
       ),
     retry: false,
@@ -219,7 +229,9 @@ export function ServerPrint({
   const print = (copies: number) => {
     const choice: Selection = multiple ? { all: true } : { code };
     const next =
-      retry && request ? request : { ...choice, requestId: newId(), formatId: format.id, copies };
+      retry && request
+        ? request
+        : { ...choice, requestId: newId(), formatId: format.id, copies, qrContent };
     const unknownJob = isApiError(status.error) && status.error.status === 404;
     if (retry && status.isError && !unknownJob) {
       void status.refetch();

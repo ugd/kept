@@ -8,8 +8,10 @@
  * (21 modules a side for a 6-character code against 29 or more for a link) that only Kept's own
  * scanner reads (shared/scan.ts takes a bare code as a Kept label).
  */
+import type { QrContent } from '@kept/shared';
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import type { LabelCellContent } from '@/api/capture/types';
+
+export { type QrContent, qrValue } from '@kept/shared';
 
 export type Encode = typeof import('uqr').encode;
 
@@ -36,9 +38,6 @@ export function useQrEncoder(): Encode | null {
 }
 
 export const QUIET_ZONE = 4;
-
-/** What a label's QR holds: its link, or its code alone. */
-export type QrContent = 'link' | 'code';
 
 const QR_CONTENT_KEY = 'kept.labels.qr';
 const listeners = new Set<() => void>();
@@ -81,11 +80,6 @@ export function useQrContent(): QrContent {
 
 /** The choice now, outside React (the phone PNGs). */
 export const currentQrContent = current;
-
-/** The text a label's QR encodes. */
-export function qrValue(label: Pick<LabelCellContent, 'code' | 'url'>, content: QrContent): string {
-  return content === 'code' ? label.code : label.url;
-}
 
 /** The module matrix, quiet zone included: `true` is a dark module. */
 export function qrMatrix(encode: Encode, value: string): boolean[][] {

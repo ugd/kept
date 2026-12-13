@@ -12,6 +12,14 @@ import { printedCode } from './short-code.js';
 
 export type LabelArtwork = { code: string; url: string; name?: string; path?: string };
 
+export const LABEL_QR_CONTENTS = ['link', 'code'] as const;
+export type QrContent = (typeof LABEL_QR_CONTENTS)[number];
+
+/** The text a label's QR encodes. */
+export function qrValue(label: Pick<LabelArtwork, 'code' | 'url'>, content: QrContent): string {
+  return content === 'code' ? label.code : label.url;
+}
+
 /** The drawing operations shared by the browser canvas and the server canvas. */
 export type LabelContext = {
   fillRect(x: number, y: number, width: number, height: number): void;

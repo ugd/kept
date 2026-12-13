@@ -6,6 +6,8 @@ import {
   labelStock,
   NAME_MIN,
   printedCode,
+  type QrContent,
+  qrValue,
   SHORT_CODE,
 } from '@kept/shared';
 import sharp from 'sharp';
@@ -43,14 +45,18 @@ function labelCanvas() {
 }
 
 /** The phone PNG and the thermal raster use the same QR-left layout and text fitting. */
-export async function renderPrintLabel(label: LabelArtwork, format: PrintFormat) {
+export async function renderPrintLabel(
+  label: LabelArtwork,
+  format: PrintFormat,
+  qrContent: QrContent = 'link',
+) {
   if (!SHORT_CODE.test(label.code)) throw invalid();
   const widthMm = format.printableWidthMm ?? format.widthMm;
   const { heightMm, dotsPerMm } = format;
   const width = Math.round(widthMm * dotsPerMm);
   const height = Math.round(heightMm * dotsPerMm);
   const stock = { ...thermalStock, cell: { w: widthMm, h: heightMm } };
-  const matrix = encode(label.url, { ecc: 'M', border: 4 }).data;
+  const matrix = encode(qrValue(label, qrContent), { ecc: 'M', border: 4 }).data;
   const metrics = cellMetrics(stock);
   if (Math.round(metrics.qr * dotsPerMm) < 2 * matrix.length || metrics.code < NAME_MIN) {
     // Very narrow formats still fit the QR and code stacked, using whole printer dots.

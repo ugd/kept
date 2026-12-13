@@ -1,4 +1,4 @@
-import { MAX_LABEL_PRINT_COPIES, SHORT_CODE } from '@kept/shared';
+import { LABEL_QR_CONTENTS, MAX_LABEL_PRINT_COPIES, SHORT_CODE } from '@kept/shared';
 import type { FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import { z } from 'zod';
@@ -87,14 +87,15 @@ import {
 
 const Id = z.uuid();
 const CodeParam = z.object({ code: z.string().min(1).max(32) });
-const PrintChoice = z.strictObject({ code: z.string().regex(SHORT_CODE), formatId: FormatId });
+const PrintOptions = { formatId: FormatId, qrContent: z.enum(LABEL_QR_CONTENTS).optional() };
+const PrintChoice = z.strictObject({ ...PrintOptions, code: z.string().regex(SHORT_CODE) });
 const PrintJobOptions = {
   requestId: Id,
   copies: z.number().int().min(1).max(MAX_LABEL_PRINT_COPIES).default(1),
 };
 const PrintJob = z.union([
   PrintChoice.extend(PrintJobOptions),
-  z.strictObject({ all: z.literal(true), formatId: FormatId, ...PrintJobOptions }),
+  z.strictObject({ all: z.literal(true), ...PrintOptions, ...PrintJobOptions }),
 ]);
 
 const ClaimResultSchema = z.object({
@@ -315,7 +316,9 @@ export async function labelRoutes(app: KeptApp, deps: InventoryDeps): Promise<vo
         return printableLabel(batch, await formatsFor(client, batch.locationId), req.query);
       });
       reply.header('cache-control', 'no-store');
-      return { png: (await renderPrintLabel(label, format)).toString('base64') };
+      return {
+        png: (await renderPrintLabel(label, format, req.query.qrContent)).toString('base64'),
+      };
     },
   );
 
@@ -341,11 +344,11 @@ export async function labelRoutes(app: KeptApp, deps: InventoryDeps): Promise<vo
         if (!format || !labels.length) throw notFound();
         const jobId = printJobId(scope.userId, batch.id, req.body.requestId.toLowerCase());
         // Replays after an uncertain network response use the same physical job identifier.
-        const { copies } = req.body;
+        const { copies, qrContent } = choice;
         const images: Buffer[] = [];
         for (const label of labels) {
           try {
-            images.push(await renderPrintLabel(label, format));
+            images.push(await renderPrintLabel(label, format, qrContent));
           } catch (error) {
             if (labels.length > 1 && error instanceof AppError && error.code === 'validation')
               throw invalid(`${label.name ?? label.code}: ${error.message}`);
