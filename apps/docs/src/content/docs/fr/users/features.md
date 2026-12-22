@@ -10,7 +10,7 @@ un lieu les active dans **Paramètres du lieu → Ce que vous suivez**
 ## Inventaire
 
 - **[Lieux, pièces et boîtes](/fr/users/locations/)** : maisons, garages, unités de stockage ; des emplacements
-  dans des emplacements. Déplacez une boîte et son contenu suit. Un arbre d'emplacements que vous pouvez déplier, replier ou garder à côté de la page dans une fenêtre plus étroite (jamais sur un téléphone), et qui garde sa place d'une page à l'autre. Faites-y glisser des objets sur un emplacement ou une boîte pour les déplacer, plusieurs à la fois avec Sélectionner.
+  dans des emplacements. Déplacez une boîte et son contenu suit. Un arbre d'emplacements que vous pouvez déplier, replier ou garder à côté de la page dans une fenêtre plus étroite (jamais sur un téléphone), et qui garde sa place d'une page à l'autre. Faites-y glisser des objets sur un emplacement ou une boîte pour les déplacer, plusieurs à la fois avec Sélectionner. Les codes d'un emplacement mis à la corbeille sont libres tout de suite.
 - **[Masquer Personnel](/fr/users/locations/#masquer-personnel)** : retirez votre lieu Personnel du
   menu, de l'accueil, des listes et de la recherche, et réaffichez-le à tout moment.
 - **[La position d’un lieu](/fr/users/locations/#sa-position)** : depuis le téléphone ou
@@ -18,8 +18,8 @@ un lieu les active dans **Paramètres du lieu → Ce que vous suivez**
 - **[L’icône d’un lieu](/fr/users/locations/#son-icône)** : une pour chaque lieu, parmi les
   icônes des types, dans le menu, sur l’accueil et dans chaque liste. Sans icône, celle du type.
 - **[Meubles avec compartiments](/fr/users/locations/#mobilier-à-compartiments)** : une étagère cube ou
-  une commode, chaque compartiment est un emplacement à part. Tournez-le sur le côté, fusionnez ou scindez
-  des compartiments ; leurs étiquettes restent fonctionnelles. Vos modèles ont une image, un lien produit et des dimensions extérieures ; copiez-en un, ou laissez une application IA le créer.
+  une commode, chaque compartiment est un emplacement à part. Tournez-le sur le côté, changez sa disposition, fusionnez ou scindez
+  des compartiments ; leurs étiquettes restent fonctionnelles. Vous pouvez aussi ajouter des compartiments à un emplacement que vous avez déjà. Vos modèles ont une image, un lien produit et des dimensions extérieures ; copiez-en un, ou laissez une application IA le créer.
 - **[Baies](/fr/users/locations/#baies)** : une baie serveur en unités de rack (U), avec ce qui
   occupe chaque unité, sur sa page et sur la carte. Deux équipements dans une unité, ou au-delà du
   haut, sont refusés. Déplacez un équipement en le faisant glisser ou au clavier, mettez quelque chose sur des unités libres, et scannez ou cherchez l’adresse d’une unité, `RACK1-U12`. Par MCP, `move_thing` place un équipement sur une unité en le déplaçant.
@@ -42,7 +42,7 @@ un lieu les active dans **Paramètres du lieu → Ce que vous suivez**
 - **[Déposer pour ajouter](/fr/users/photos-paperwork/)** : faites glisser photos et fichiers sur la page d'un objet ; les photos vont dans ses photos, les autres fichiers dans Documents.
 - **[Achats](/fr/users/things/)** : quand et où un objet a été acheté, le prix, le total et la taxe du
   reçu, et ses reçus, modifiés depuis la page de l'objet.
-- **[Votre propre ordre](/fr/users/locations/)** : placez les emplacements d'un emplacement, et les étages d'un lieu, dans l'ordre que vous choisissez : faites-les glisser, ou utilisez Monter et Descendre. La carte empile les étages dans cet ordre.
+- **[Votre propre ordre](/fr/users/locations/)** : placez les emplacements d'un emplacement, et les étages d'un lieu, dans l'ordre que vous choisissez : faites-les glisser, ou utilisez les flèches haut et bas à côté de chacun. La carte empile les étages dans cet ordre.
 - **[Photos de couverture des emplacements](/fr/users/locations/)** : une pièce, un meuble ou un
   compartiment affiche sa propre photo dans la grille, dans la recherche et sur la carte.
 - **[Photos de pièce](/fr/users/room-photos/)** : photographiez une pièce, un placard ou une étagère ; Kept y recense
@@ -88,7 +88,7 @@ un lieu les active dans **Paramètres du lieu → Ce que vous suivez**
   Consommables.
 - **[Véhicules et machines](/fr/users/vehicles/)** : relevés, entretiens, carburant et coûts
   d'utilisation. Compteurs kilométriques en km ou mi, avec Changer d’unité pour changer le nom ou
-  convertir les relevés. Module : Véhicules, Carburant.
+  convertir les relevés. Une application d’IA enregistre aussi un plein : la station, quand il a eu lieu, un plein oublié et une note ([`log_fuel`](/fr/users/mcp-clients/#les-outils)). Module : Véhicules, Carburant.
 - **Mots de passe et codes** : des champs secrets, masqués jusqu'à ce qu'une personne autorisée en
   révèle un, et journalisés. Module : Mots de passe et codes.
 - **[Rapports d'état](/fr/users/condition-reports/)** : entrée et sortie, pièce par pièce, avec photos.
@@ -106,7 +106,7 @@ un lieu les active dans **Paramètres du lieu → Ce que vous suivez**
   réseau domestique en http simple, [connexions tant que l'administrateur le détermine](/fr/install/home-network/#rester-sur-votre-réseau) ;
   un seul Kept sur [plusieurs adresses](/fr/install/home-network/#plusieurs-adresses), comme un nom de
   réseau local et un nom Tailscale.
-- **Langues** : allemand, anglais, arabe (de droite à gauche), chinois simplifié, espagnol, français, italien,
+- **Langues** : allemand, anglais, arabe (de droite à gauche), chinois simplifié, espagnol, français, italien, polonais,
   ukrainien et vietnamien ; tapez pour trouver le vôtre dans le sélecteur, et choisissez une région
   indépendante de la langue pour les dates, les nombres et les montants (l’anglais avec
   `10.11.2026` et `1.234,50` pour l’Allemagne), enregistrée sur votre compte pour que les e-mails,

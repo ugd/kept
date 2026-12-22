@@ -94,12 +94,13 @@ Every feature, with its page: [all features](https://keptinventory.info/users/fe
   thing to add them; you choose the cover photo and the order), a cover photo for each room,
   piece of furniture and compartment, purchases, tags (each with a page, as a list or a grid of
   photos), custom fields, quantities, saved views, search, an archive for what you no longer use
-  and a trash you can restore from. Arrows on a thing's page step to the previous and next thing
-  in the same place, and its Details show only the fields that have a value (Size stays for anyone
-  who can add one). [Notes in Markdown](https://keptinventory.info/users/things/#notes) (headings,
+  and a trash you can restore from (a trashed place's codes are free to use again at once).
+  Arrows on a thing's page step to the previous and next thing in the same place, and its Details
+  show only the fields that have a value (Size stays for anyone who can add one). [Notes in Markdown](https://keptinventory.info/users/things/#notes) (headings,
   lists, tables, links), with a preview while you write. Furniture with
-  compartments you can turn, merge and split, from templates with a picture that you copy or
-  make over MCP;
+  compartments you can turn, merge, split and lay out again (a row more, a shelf fewer, cubes to
+  drawers). Compartments for a place you already have. Templates with a picture, to copy or make
+  over MCP;
   [server racks](https://keptinventory.info/users/locations/#racks) in rack units, with gear you
   drag from unit to unit or place at a unit over MCP, and unit addresses like `RACK1-U12`.
   [Sizes](https://keptinventory.info/users/locations/#sizes-does-it-fit-here) on things and places, so
@@ -107,8 +108,8 @@ Every feature, with its page: [all features](https://keptinventory.info/users/fe
   can widen, collapse or keep beside the page, which keeps its place as you go.
   [Drag things onto it](https://keptinventory.info/users/locations/) to move them. An icon of its
   own for each location. Your own order for the places in a place and
-  [the floors of a location](https://keptinventory.info/users/locations/): drag them, or use Move up
-  and Move down. Hide your Personal location if you don't use it.
+  [the floors of a location](https://keptinventory.info/users/locations/): drag them, or use the
+  up and down arrows beside each. Hide your Personal location if you don't use it.
 - **3D map and graph.** Each location in 3D, rooms at their real size, started from a floor plan
   if you have one; its places and things as a graph
   ([the map](https://keptinventory.info/users/location-map/)). Its shapes include a shelving unit
@@ -134,8 +135,10 @@ Every feature, with its page: [all features](https://keptinventory.info/users/fe
 - **Reminders.** Warranties, services, documents, loans and low stock: in the app, by mail, push,
   ntfy, Telegram, Discord, Slack and a calendar feed. Admin alerts go to each instance admin's own
   channels.
-- **Vehicles and machines.** Readings, services, fuel and running costs,
-  [metric or imperial](https://keptinventory.info/users/vehicles/#units).
+- **Vehicles and machines.** Readings, services, fuel (a logged fill can be edited) and running costs,
+  [metric or imperial](https://keptinventory.info/users/vehicles/#units). An AI app logs a
+  fill-up too: the station, when it happened, a missed fill and a note
+  ([`log_fuel`](https://keptinventory.info/users/mcp-clients/#the-tools)).
 - **The household.** Shared locations with roles and end dates, share links, stocktakes,
   condition reports, an insurance report and insights.
   [PDFs](https://keptinventory.info/users/reports/) in the reader's language.
@@ -165,10 +168,10 @@ Every feature, with its page: [all features](https://keptinventory.info/users/fe
   codes it kept removed in one go) and CSV, full exports.
 - **Your own network or HTTPS.** Works over plain http at home, with sign-ins as long as you set
   and more than one address; an export with secret values needs HTTPS.
-- **Languages:** Arabic (right to left), English, French, German, Italian, Simplified Chinese,
-  Spanish, Ukrainian and Vietnamese; type to find yours, and a region for dates, numbers and money
-  apart from the language, which mail, reminders and PDFs follow too. The user, admin and install
-  docs are in each of them.
+- **Languages:** Arabic (right to left), English, French, German, Italian, Polish, Simplified
+  Chinese, Spanish, Ukrainian and Vietnamese; type to find yours, and a region for dates, numbers
+  and money apart from the language, which mail, reminders and PDFs follow too. The user, admin and
+  install docs are in each of them.
 
 <p align="center">
   <img src="docs/assets/claude-mcp.webp" alt="Claude Code connected to Kept over MCP: asked to add a TV with its serial number, it puts it in Home › Living room" width="720">
@@ -182,7 +185,7 @@ included; Kept and its database use about 200–400 MB
 
 ```sh
 mkdir kept && cd kept
-curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.15/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.16/compose.yaml
 docker compose run --rm init
 docker compose up -d
 ```

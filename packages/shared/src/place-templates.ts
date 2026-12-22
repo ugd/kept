@@ -27,6 +27,29 @@ export type PlaceLayout =
   | { kind: 'levels'; count: number }
   | { kind: 'drawers'; count: number };
 
+/**
+ * Why furniture's compartments were refused (#759): the error body's `problem`, beside its
+ * English `hint`, so the web can say it in the person's language. Adding compartments to a place
+ * that can't take them (409): the Unplaced area, a floor, a room, a rack, furniture already, a
+ * compartment, a place holding another furniture's compartments. The plan (400, from-template
+ * too): a pattern with `{parent}` and no own code, for the codes or the names; a name that comes
+ * out empty or over 120 characters; a rack's template where compartments go.
+ */
+export const COMPARTMENTS_PROBLEMS = [
+  'unplaced',
+  'floor',
+  'room',
+  'rack',
+  'furniture',
+  'compartment',
+  'holds_compartments',
+  'codes_need_parent_code',
+  'names_need_parent_code',
+  'compartment_name_length',
+  'rack_template',
+] as const;
+export type CompartmentsProblem = (typeof COMPARTMENTS_PROBLEMS)[number];
+
 export const PLACE_ORIENTATIONS = ['upright', 'side'] as const;
 export type PlaceOrientation = (typeof PLACE_ORIENTATIONS)[number];
 
@@ -274,6 +297,13 @@ export const DEFAULT_COMPARTMENT_NAMES: Readonly<Record<PlaceLayoutKind, string>
   grid: 'Cube {n}',
   levels: 'Shelf {n}',
   drawers: 'Drawer {n}',
+};
+
+/** The kind a layout's compartments get when nobody chooses one (a built-in place kind). */
+export const DEFAULT_COMPARTMENT_KINDS: Readonly<Record<PlaceLayoutKind, string>> = {
+  grid: 'cube',
+  levels: 'shelf',
+  drawers: 'drawer',
 };
 
 /** The layout with a count changed (levels and drawers); a grid is unchanged. */

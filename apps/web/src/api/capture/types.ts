@@ -275,6 +275,8 @@ export type InboxItem = {
   };
   receipt?: {
     purchaseId: string;
+    /** The purchase's: discarding the receipt of a confirmed one keeps it, photos and all (#728). */
+    reviewState: 'draft' | 'confirmed';
     pages: InboxPhoto[];
     vendorSeen?: string;
     purchasedOn?: string;
@@ -482,7 +484,11 @@ export type InboxReadingBody = {
  */
 export type InboxActionResult = { item?: InboxItem; undo?: UndoRef };
 /** POST /api/v1/inbox/:id/restore (a sync drop): the re-applied op's outcome. */
-export type InboxRestoreResult = { outcome: 'applied' | 'needs_review' | 'dropped' };
+export type InboxRestoreResult = {
+  outcome: 'applied' | 'needs_review' | 'dropped';
+  /** The restored place's codes its trash freed that something else holds now (#436). */
+  codesNotTakenBack?: string[];
+};
 
 // ----- labels ----------------------------------------------------------------------------------
 

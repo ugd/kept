@@ -10,7 +10,7 @@ ein Standort schaltet sie ein unter **Standorteinstellungen → Was erfasst wird
 ## Inventar
 
 - **[Standorte, Räume und Kisten](/de/users/locations/)**: Häuser, Garagen, Lagerräume; Orte
-  in Orten. Bewege eine Kiste und was darin ist bewegt sich mit. Ein Ortsbaum, den du auf- und zuklappen und auch in schmaleren Fenstern neben der Seite halten kannst (nie auf einem Telefon), und der von Seite zu Seite seine Stelle behält. Ziehe Gegenstände auf einen Ort oder eine Kiste darin, um sie zu verschieben, mit Auswählen mehrere auf einmal.
+  in Orten. Bewege eine Kiste und was darin ist bewegt sich mit. Ein Ortsbaum, den du auf- und zuklappen und auch in schmaleren Fenstern neben der Seite halten kannst (nie auf einem Telefon), und der von Seite zu Seite seine Stelle behält. Ziehe Gegenstände auf einen Ort oder eine Kiste darin, um sie zu verschieben, mit Auswählen mehrere auf einmal. Die Codes eines weggelegten Orts sind sofort wieder frei.
 - **[Persönlich ausblenden](/de/users/locations/#persönlich-ausblenden)**: nimm deinen Standort „Persönlich“ aus dem
   Menü, der Startseite, Listen und Suche heraus und zeige ihn jederzeit wieder an.
 - **[Die Position eines Standorts](/de/users/locations/#seine-position)**: vom Telefon oder
@@ -18,7 +18,7 @@ ein Standort schaltet sie ein unter **Standorteinstellungen → Was erfasst wird
 - **[Das Symbol eines Standorts](/de/users/locations/#sein-symbol)**: eines je Standort, aus den
   Symbolen der Typen, im Menü, auf der Startseite und in jeder Liste. Ohne eigenes das der Art.
 - **[Möbel mit Fächern](/de/users/locations/#möbel-mit-fächern)**: ein Würfelregal oder
-  eine Kommode, jedes Fach ist ein eigener Ort. Drehe es auf die Seite, führe Fächer zusammen oder teile sie;
+  eine Kommode, jedes Fach ist ein eigener Ort. Drehe es auf die Seite, ändere seine Aufteilung, führe Fächer zusammen oder teile sie, oder gib einem vorhandenen Ort Fächer;
   ihre Etiketten funktionieren weiter. Eigene Vorlagen haben ein Bild, einen Produktlink und Außenmaße; kopiere eine, oder lass eine KI-App sie anlegen.
 - **[Serverschränke](/de/users/locations/#serverschränke)**: ein Serverschrank in Höheneinheiten
   (HE), mit dem, was in welcher Einheit sitzt, auf seiner Seite und der Karte. Zwei Geräte in einer
@@ -42,7 +42,7 @@ ein Standort schaltet sie ein unter **Standorteinstellungen → Was erfasst wird
   Gegenstands ziehen; Fotos kommen zu seinen Fotos, andere Dateien in die Unterlagen.
 - **[Käufe](/de/users/things/)**: wann und wo ein Gegenstand gekauft wurde, der Preis, Gesamtbetrag und Steuer des Belegs
   und seine Belege, bearbeitbar von der Seite des Gegenstands.
-- **[Eigene Reihenfolge](/de/users/locations/)**: die Orte in einem Ort und die Etagen eines Standorts in die Reihenfolge bringen, die du willst: zieh sie, oder nimm Nach oben und Nach unten. Die Karte stapelt die Etagen in dieser Reihenfolge.
+- **[Eigene Reihenfolge](/de/users/locations/)**: die Orte in einem Ort und die Etagen eines Standorts in die Reihenfolge bringen, die du willst: zieh sie, oder nimm die Pfeile nach oben und unten neben jedem. Die Karte stapelt die Etagen in dieser Reihenfolge.
 - **[Titelbilder für Orte](/de/users/locations/)**: ein Raum, ein Möbelstück oder ein Fach zeigt
   sein eigenes Foto im Raster, in der Suche und auf der Karte.
 - **[Raumfotos](/de/users/room-photos/)**: fotografiere einen Raum, einen Schrank oder ein Regal; Kept listet
@@ -82,7 +82,7 @@ ein Standort schaltet sie ein unter **Standorteinstellungen → Was erfasst wird
   niedriger Bestand, in der App, per Mail, Push, ntfy, Telegram, Discord, Slack und einem Kalender-Feed. Admin-Warnungen erreichen jeden Instanz-Admin über die Kanäle, die er wählt. Modul: Erinnerungen.
 - **Was zur Neige geht**: ein Minimum pro Gegenstand; du wirst benachrichtigt, wenn es knapp wird. Modul: Was zur Neige geht.
 - **[Fahrzeuge und Maschinen](/de/users/vehicles/)**: Zählerstände, Services, Kraftstoff und Betriebskosten.
-  Kilometerzähler in km oder mi, mit Einheit ändern zum Umbenennen oder zum Umrechnen der Zählerstände. Modul: Fahrzeuge, Kraftstoff.
+  Kilometerzähler in km oder mi, mit Einheit ändern zum Umbenennen oder zum Umrechnen der Zählerstände. Eine KI-App protokolliert auch eine Tankfüllung: Tankstelle, Zeitpunkt, eine vergessene Tankfüllung und eine Notiz ([`log_fuel`](/de/users/mcp-clients/#die-werkzeuge)). Modul: Fahrzeuge, Kraftstoff.
 - **Passwörter und Codes**: geheime Felder, verborgen bis jemand Berechtigtes eines aufdeckt, und protokolliert.
   Modul: Passwörter und Codes.
 - **[Zustandsberichte](/de/users/condition-reports/)**: Einzug und Auszug, Raum für Raum, mit Fotos.
@@ -99,7 +99,7 @@ ein Standort schaltet sie ein unter **Standorteinstellungen → Was erfasst wird
   über einfaches http, [Anmeldungen, solange der Admin sie festlegt](/de/install/home-network/#bleiben-in-deinem-heimnetz);
   ein Kept auf [mehr als einer Adresse](/de/install/home-network/#mehr-als-eine-adresse), wie einem LAN-Namen und
   einem Tailscale-Namen.
-- **Sprachen**: Arabisch (rechts nach links), Chinesisch (vereinfacht), Deutsch, Englisch, Französisch, Italienisch, Spanisch,
+- **Sprachen**: Arabisch (rechts nach links), Chinesisch (vereinfacht), Deutsch, Englisch, Französisch, Italienisch, Polnisch, Spanisch,
   Ukrainisch und Vietnamesisch; tippe, um deine in der Auswahlliste zu finden, und wähle unabhängig von der
   Sprache eine Region für Daten, Zahlen und Beträge (Englisch mit `10.11.2026` und `1.234,50` für
   Deutschland), im Konto gespeichert, sodass E-Mails, Erinnerungen und PDFs ihr folgen; oder wähle

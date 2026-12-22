@@ -101,8 +101,8 @@ describe('a region apart from the language (#500)', () => {
   it('each language starts in its usual region, or the browser’s in that language', () => {
     vi.stubGlobal('navigator', { language: 'pt-BR' });
     expect(
-      ['ar', 'de', 'en', 'es', 'fr', 'it', 'uk', 'vi'].map((l) => regionOf(l as never, null)),
-    ).toEqual(['EG', 'DE', 'US', 'ES', 'FR', 'IT', 'UA', 'VN']);
+      ['ar', 'de', 'en', 'es', 'fr', 'it', 'pl', 'uk', 'vi'].map((l) => regionOf(l as never, null)),
+    ).toEqual(['EG', 'DE', 'US', 'ES', 'FR', 'IT', 'PL', 'UA', 'VN']);
     vi.stubGlobal('navigator', { language: 'de-AT' });
     expect(regionOf('de', null)).toBe('AT');
     expect(regionOf('fr', null)).toBe('FR');
@@ -144,6 +144,18 @@ describe('date format', () => {
     expect(makeFormatter('en-GB', 'iso').dateTime(at)).toBe('2026-06-15 09:12');
     expect(makeFormatter('en-GB', 'numeric').dateTime(at)).toBe('15/06/2026, 09:12');
     expect(makeFormatter('en-GB', 'medium').dateTime(at)).toBe('15 Jun 2026, 09:12');
+  });
+
+  it('a date and time in another year carries the year, as a day does; this year’s doesn’t', () => {
+    // An old fill on the assistant's card (#746): "Mar 5, 10:00" alone reads as this March.
+    const old = '2023-03-05T08:00:00Z'; // 10:00 in Cairo
+    expect(makeFormatter('en-GB').dateTime(old)).toBe('5 Mar 2023, 10:00');
+    expect(makeFormatter('en').dateTime(old)).toBe('Mar 5, 2023, 10:00');
+    expect(makeFormatter('ar-u-nu-arab').dateTime(old)).toContain('٢٠٢٣');
+    expect(makeFormatter('ar-u-nu-arab').dateTime(old)).toContain('١٠:٠٠');
+    const now = `${year}-06-15T06:12:00Z`;
+    expect(makeFormatter('en-GB').dateTime(now)).toBe('15 Jun, 09:12');
+    expect(makeFormatter('ar-u-nu-arab').dateTime(now)).not.toMatch(/[٠-٩]{4}/);
   });
 
   it('is remembered on the device; auto forgets the choice', () => {

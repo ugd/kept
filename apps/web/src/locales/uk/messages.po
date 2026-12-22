@@ -197,6 +197,11 @@ msgstr "{0, plural, one {# вибрано} few {# вибрано} many {# виб
 msgid "{0, plural, one {# claim} other {# claims}}"
 msgstr "{0, plural, one {# претензія} few {# претензії} many {# претензій} other {# претензії}}"
 
+#. placeholder {0}: v.count
+#: src/assistant/confirm-card.tsx
+msgid "{0, plural, one {# compartment} other {# compartments}}"
+msgstr "{0, plural, one {# відділення} few {# відділення} many {# відділень} other {# відділення}}"
+
 #. placeholder {0}: l.convertible
 #: src/components/registries/convert-field-sheet.household.tsx
 msgid "{0, plural, one {# converts} other {# convert}}"
@@ -374,7 +379,9 @@ msgstr "{0, plural, one {# фото} few {# фото} many {# фото} other {#
 msgid "{0, plural, one {# piece of furniture to add as a place} other {# pieces of furniture to add as places}}"
 msgstr "{0, plural, one {# меблів додати як місце} few {# меблів додати як місця} many {# меблів додати як місця} other {# меблів додати як місця}}"
 
+#. placeholder {0}: c.places ?? 0
 #. placeholder {0}: counts.places
+#: src/components/places/compartments.tsx
 #: src/components/places/trash-contents-dialog.tsx
 msgid "{0, plural, one {# place} other {# places}}"
 msgstr "{0, plural, one {# місце} few {# місця} many {# місць} other {# місця}}"
@@ -439,7 +446,7 @@ msgstr "{0, plural, one {# річ його використовує} few {# ре
 
 #. placeholder {0}: box.contents
 #. placeholder {0}: c.found
-#. placeholder {0}: count.found
+#. placeholder {0}: c.things
 #: src/components/device/keep-offline.tsx
 #: src/components/import/enrich-offer.tsx
 #: src/components/incidents/incident-sheet.tsx
@@ -447,6 +454,7 @@ msgstr "{0, plural, one {# річ його використовує} few {# ре
 #: src/components/insights/insights-screen.tsx
 #: src/components/lending/person-loans.tsx
 #: src/components/moving/move-screen.tsx
+#: src/components/places/compartments.tsx
 #: src/components/places/contents-list.tsx
 #: src/components/places/trash-contents-dialog.tsx
 #: src/components/registries/impact-preview.tsx
@@ -776,6 +784,11 @@ msgstr "{0, plural, one {Показати всі (#)} few {Показати вс
 #: src/components/import/inspect-step.tsx
 msgid "{0, plural, one {tag in it} other {tags in it}}"
 msgstr "{0, plural, one {тег у ньому} few {теги в ньому} many {тегів у ньому} other {теги в ньому}}"
+
+#. placeholder {0}: codes.length
+#: src/components/history/undo.ts
+msgid "{0, plural, one {The code {list} is on something else now, so it stays there.} other {The codes {list} are on something else now, so they stay there.}}"
+msgstr "{0, plural, one {Код {list} тепер на чомусь іншому, тож він там і лишається.} few {Коди {list} тепер на чомусь іншому, тож вони там і лишаються.} many {Коди {list} тепер на чомусь іншому, тож вони там і лишаються.} other {Коди {list} тепер на чомусь іншому, тож вони там і лишаються.}}"
 
 #. placeholder {0}: u.consumption.fills
 #: src/components/fuel/fuel-summary.tsx
@@ -1194,6 +1207,14 @@ msgstr "{a} з {b} знайдено"
 #: src/components/templates/place-template-list.tsx
 msgid "{across} × {up} cubes"
 msgstr "{across} × {up} кубів"
+
+#: src/assistant/confirm-card.tsx
+msgid "{across} across"
+msgstr "{across} завширшки"
+
+#: src/assistant/confirm-card.tsx
+msgid "{across} across, {up} up"
+msgstr "{across} завширшки, {up} заввишки"
 
 #: src/components/places/compartments.tsx
 #: src/components/places/furniture.tsx
@@ -1860,6 +1881,10 @@ msgstr "{months, plural, one {Кожні {every} або # місяць} few {К�
 msgid "{more, plural, one {{moreCount} more field on its page} other {{moreCount} more fields on its page}}"
 msgstr "{more, plural, one {Ще {moreCount} поле на її сторінці} few {Ще {moreCount} поля на її сторінці} many {Ще {moreCount} полів на її сторінці} other {Ще {moreCount} поля на її сторінці}}"
 
+#: src/components/history/undo.ts
+msgid "{more, plural, one {{shown} and # more} other {{shown} and # more}}"
+msgstr "{more, plural, one {{shown} і ще #} few {{shown} і ще #} many {{shown} і ще #} other {{shown} і ще #}}"
+
 #: src/components/registries/icon-picker.tsx
 msgid "{more, plural, one {# more icon matches. Type more to narrow.} other {# more icons match. Type more to narrow.}}"
 msgstr "{more, plural, one {Ще # збіг за значком. Введіть більше, щоб звузити пошук.} few {Ще # збіги за значком. Введіть більше, щоб звузити пошук.} many {Ще # збігів за значком. Введіть більше, щоб звузити пошук.} other {Ще # збіги за значком. Введіть більше, щоб звузити пошук.}}"
@@ -2143,6 +2168,10 @@ msgstr "{name}, з {person}"
 msgid "{name}: {0}"
 msgstr "{name}: {0}"
 
+#: src/components/places/compartments.tsx
+msgid "{name}: {what}"
+msgstr "{name}: {what}"
+
 #: src/components/boxcheck/count-stepper.tsx
 msgid "{name}: how many you found, out of {total}"
 msgstr "{name}: скільки ви знайшли з {total}"
@@ -2283,9 +2312,17 @@ msgstr "Запрошення: {role}"
 msgid "{role} until {until}"
 msgstr "{role} до {until}"
 
+#: src/assistant/confirm-card.tsx
+msgid "{rows, plural, one {# drawer} other {# drawers}}"
+msgstr "{rows, plural, one {# шухляда} few {# шухляди} many {# шухляд} other {# шухляди}}"
+
 #: src/components/import/mapping-step.tsx
 msgid "{rows, plural, one {# row. Say what each column is; the guesses come from the headers.} other {# rows. Say what each column is; the guesses come from the headers.}}"
 msgstr "{rows, plural, one {# рядок. Скажіть, що означає кожна колонка; припущення походять із заголовків.} few {# рядки. Скажіть, що означає кожна колонка; припущення походять із заголовків.} many {# рядків. Скажіть, що означає кожна колонка; припущення походять із заголовків.} other {# рядки. Скажіть, що означає кожна колонка; припущення походять із заголовків.}}"
+
+#: src/assistant/confirm-card.tsx
+msgid "{rows, plural, one {# shelf} other {# shelves}}"
+msgstr "{rows, plural, one {# полиця} few {# полиці} many {# полиць} other {# полиці}}"
 
 #: src/components/scan/scan-photos.tsx
 msgid "{saved, plural, one {# photo added} other {# photos added}}"
@@ -2452,6 +2489,10 @@ msgstr "{unreadText} непрочитаних"
 #: src/components/sign-out.tsx
 msgid "{unsynced, plural, one {# capture hasn't synced. Signing out deletes it.} other {# captures haven't synced. Signing out deletes them.}}"
 msgstr "{unsynced, plural, one {# запис не синхронізовано. Вихід видалить його.} few {# записи не синхронізовано. Вихід видалить їх.} many {# записів не синхронізовано. Вихід видалить їх.} other {# записи не синхронізовано. Вихід видалить їх.}}"
+
+#: src/assistant/confirm-card.tsx
+msgid "{up} up"
+msgstr "{up} заввишки"
 
 #: src/components/labels/start-cell.tsx
 msgid "{usedN} already used"
@@ -3078,6 +3119,10 @@ msgstr "Пакет для вимоги містить ціни й докумен
 msgid "A code that doesn't match is refused when it's added or imported. Changing the rule never changes the codes you have."
 msgstr "Код, який не збігається, відхиляється під час додавання чи імпорту. Зміна правила ніколи не змінює наявні у вас коди."
 
+#: src/components/places/furniture.tsx
+msgid "A compartment can't have compartments of its own: add them to the furniture or to a place inside it."
+msgstr "Відділення не може мати власних відділень: додайте їх до меблів або до місця всередині них."
+
 #: src/components/capture/file-fallback.tsx
 msgid "A computer: the camera icon in the address bar, then Allow."
 msgstr "Комп’ютер: піктограма камери в адресному рядку, потім «Дозволити»."
@@ -3172,6 +3217,10 @@ msgstr "Поле ваших власних типів, як-от потужні�
 msgid "A figure is out of range."
 msgstr "Один із розмірів поза допустимими межами."
 
+#: src/components/places/furniture.tsx
+msgid "A floor can't take compartments: add a room or a piece of furniture to it instead."
+msgstr "Поверх не може мати відділень: натомість додайте до нього кімнату або предмет меблів."
+
 #: src/map/floor-plan/notices.tsx
 msgid "A floor plan is ready to check."
 msgstr "План поверху готовий до перевірки."
@@ -3184,6 +3233,7 @@ msgstr "Папка всередині сховища, що закінчуєть�
 msgid "A former member"
 msgstr "Колишній учасник"
 
+#: src/components/places/compartments.tsx
 #: src/components/templates/place-template-list.tsx
 msgid "A grid is 1 to {side} across and up, at most {most} cubes; shelves and drawers 1 to {count}."
 msgstr "Сітка — це від 1 до {side} завширшки та заввишки, щонайбільше {most} кубів; полиці та шухляди — від 1 до {count}."
@@ -3515,6 +3565,10 @@ msgstr "Покупці потрібна ціна; збережено в нота
 msgid "A quote in row {quoteRow} is never closed, so the rows after it may be read wrongly. Check the file if the values look odd."
 msgstr "Лапка в рядку {quoteRow} не закривається, тож рядки після нього можуть читатися неправильно. Перевірте файл, якщо значення виглядають дивно."
 
+#: src/components/places/furniture.tsx
+msgid "A rack has units, not compartments. Choose another template."
+msgstr "Стійка має юніти, а не відділення. Виберіть інший шаблон."
+
 #. placeholder {0}: RACK_LIMITS.units
 #: src/components/places/rack.tsx
 #: src/components/templates/place-template-list.tsx
@@ -3566,6 +3620,10 @@ msgstr "Звіт про ваші речі з їхніми цінами, варт
 #: src/components/scan/session/session-screen.tsx
 msgid "A room can't be moved; scan things or boxes"
 msgstr "Кімнату не можна перемістити; відскануйте речі або коробки"
+
+#: src/components/places/furniture.tsx
+msgid "A room can't take compartments: if this is furniture, change its kind first."
+msgstr "Кімната не може мати відділень: якщо це меблі, спершу змініть її різновид."
 
 #: src/components/condition/report-screen.tsx
 msgid "A room holds {MAX_ROOM_PHOTOS} photos. Remove one to add another."
@@ -3932,6 +3990,7 @@ msgstr "Для всього облікового запису"
 msgid "Acquired from"
 msgstr "Отримано від"
 
+#: src/components/places/compartments.tsx
 #: src/components/templates/place-template-list.tsx
 msgid "Across"
 msgstr "Завширшки"
@@ -4222,6 +4281,18 @@ msgstr "Додати як нову річ"
 msgid "Add as a place"
 msgstr "Додати як місце"
 
+#: src/assistant/confirm-card.tsx
+msgid "Add compartments"
+msgstr "Додати відділення"
+
+#: src/routes/_app/p.$id.tsx
+msgid "Add compartments to <0>{current}</0>"
+msgstr "Додати відділення до <0>{current}</0>"
+
+#: src/routes/_app/p.$id.tsx
+msgid "Add compartments…"
+msgstr "Додати відділення…"
+
 #: src/components/notifications/settings/channels.tsx
 msgid "Add Discord"
 msgstr "Додати Discord"
@@ -4504,6 +4575,14 @@ msgstr "Додано через з’єднання"
 #: src/components/inbox/item-card.tsx
 msgid "Added by the connection {who}"
 msgstr "Додано через з’єднання {who}"
+
+#: src/components/history/labels.ts
+msgid "Added compartments to {name}"
+msgstr "Додано відділення до {name}"
+
+#: src/components/places/furniture.tsx
+msgid "Added compartments to {placeName}"
+msgstr "Додано відділення до {placeName}"
 
 #: src/components/history/labels.ts
 msgid "Added to a move as a box"
@@ -4926,7 +5005,7 @@ msgstr "Дозволити приватні адреси"
 
 #: src/components/private-address-link.tsx
 msgid "Allow private addresses in Admin → Settings"
-msgstr "Дозволити приватні адреси в «Адміністратор → Налаштування»"
+msgstr "Дозволити приватні адреси в «Адміністрування → Налаштування»"
 
 #: src/components/scan/claim-sheet.tsx
 msgid "Already claimed"
@@ -5158,7 +5237,7 @@ msgstr "Його відкриє камера будь-якого телефон�
 
 #: src/components/home/checklist.tsx
 msgid "Any provider that offers SMTP works, such as your email provider's app password or a sending service. Admin → Status shows Sending once it's on."
-msgstr "Підійде будь-який провайдер із підтримкою SMTP, наприклад пароль застосунку вашого поштового провайдера або сервіс надсилання. Коли все запрацює, у розділі «Адміністратор → Стан» з’явиться «Надсилання»."
+msgstr "Підійде будь-який провайдер із підтримкою SMTP, наприклад пароль застосунку вашого поштового провайдера або сервіс надсилання. Коли все запрацює, у розділі «Адміністрування → Статус» з’явиться «Надсилання»."
 
 #: src/components/connections/shortcut-recipe.tsx
 msgid "Anyone who can open the Shortcut on your phone can log readings in that location. If the phone is lost, revoke the token in Settings → Connections."
@@ -5218,6 +5297,7 @@ msgid "Applies to every location, ones you add later too. Pick a location to cha
 msgstr "Стосується всіх локацій, у тому числі тих, що ви додасте пізніше. Оберіть локацію, щоб змінити лише її."
 
 #: src/components/filters/panel.tsx
+#: src/components/places/compartments.tsx
 msgid "Apply"
 msgstr "Застосувати"
 
@@ -5553,6 +5633,22 @@ msgstr "Щонайбільше 500 символів."
 #: src/components/templates/template-sheet.tsx
 msgid "At most 80 characters."
 msgstr "Щонайбільше 80 символів."
+
+#: src/components/places/compartments.tsx
+msgid "At the bottom"
+msgstr "Унизу"
+
+#: src/components/places/compartments.tsx
+msgid "At the left"
+msgstr "Ліворуч"
+
+#: src/components/places/compartments.tsx
+msgid "At the right"
+msgstr "Праворуч"
+
+#: src/components/places/compartments.tsx
+msgid "At the top"
+msgstr "Угорі"
 
 #. placeholder {0}: p.cost.map((c) => approx(c.amount, c.currency)).join(' + ')
 #. placeholder {1}: p.calls
@@ -6781,6 +6877,10 @@ msgstr "Зміна запасу"
 msgid "Change kind"
 msgstr "Змінити вид"
 
+#: src/components/places/compartments.tsx
+msgid "Change layout…"
+msgstr "Змінити компонування…"
+
 #: src/components/things/lifecycle-sheet.tsx
 msgid "Change lifecycle"
 msgstr "Змінити життєвий цикл"
@@ -6825,6 +6925,10 @@ msgstr "Змінити строк"
 #: src/components/registries/convert-field-sheet.household.tsx
 msgid "Change the kind of {0}"
 msgstr "Змінити вид {0}"
+
+#: src/components/places/compartments.tsx
+msgid "Change the layout of {unit}"
+msgstr "Змінити компонування {unit}"
 
 #: src/components/ai/caps.tsx
 msgid "Change the limit"
@@ -6984,6 +7088,14 @@ msgstr "Змінено передачу"
 #: src/components/history/labels.ts
 msgid "Changed the kind of {name}: {from} → {to}"
 msgstr "Змінено вид {name}: {from} → {to}"
+
+#: src/components/history/labels.ts
+msgid "Changed the layout of {name}"
+msgstr "Змінено компонування {name}"
+
+#: src/components/places/compartments.tsx
+msgid "Changed the layout of {unit}"
+msgstr "Змінено компонування {unit}"
 
 #: src/components/history/labels.ts
 msgid "Changed the mailbox"
@@ -7693,6 +7805,10 @@ msgstr "Код <0>{code}</0>. Перевірте, що Home Assistant показ
 msgid "Code on the label"
 msgstr "Код на етикетці"
 
+#: src/assistant/confirm-card.tsx
+msgid "Codes {pattern}"
+msgstr "Коди {pattern}"
+
 #: src/components/codes/code-settings.tsx
 msgid "Codes that don't match the rule"
 msgstr "Коди, які не збігаються з правилом"
@@ -7751,6 +7867,10 @@ msgstr "Колонка {n}"
 msgid "Columns"
 msgstr "Колонки"
 
+#: src/components/places/compartments.tsx
+msgid "Columns taken out"
+msgstr "Прибрані стовпці"
+
 #: src/components/import/entity-report.tsx
 msgid "Comes in, with a note"
 msgstr "Надходить із приміткою"
@@ -7788,6 +7908,10 @@ msgstr "Назви відділень"
 #: src/map/card.tsx
 msgid "Compartments"
 msgstr "Відділення"
+
+#: src/components/places/compartments.tsx
+msgid "Compartments after the change"
+msgstr "Відділення після зміни"
 
 #: src/components/places/compartments.tsx
 msgid "Compartments after turning"
@@ -8715,6 +8839,7 @@ msgid "Couldn't save {label}"
 msgstr "Не вдалося зберегти {label}"
 
 #: src/components/counts/count-regularly.tsx
+#: src/components/fuel/log-fuel-sheet.tsx
 #: src/components/hide-personal.tsx
 #: src/components/kits/kit-section.tsx
 #: src/components/registries/brand-logo.household.tsx
@@ -9123,6 +9248,8 @@ msgstr "Куб-полиця {across} × {up}"
 msgid "Cube storage"
 msgstr "Стелаж-куб"
 
+#: src/assistant/confirm-card.tsx
+#: src/components/places/compartments.tsx
 #: src/components/templates/place-template-list.tsx
 msgid "Cubes"
 msgstr "Куби"
@@ -10200,6 +10327,8 @@ msgstr "Шухляда"
 msgid "Drawer {n}"
 msgstr "Шухляда {n}"
 
+#: src/assistant/confirm-card.tsx
+#: src/components/places/compartments.tsx
 #: src/components/places/furniture.tsx
 #: src/components/templates/place-template-list.tsx
 msgid "Drawers"
@@ -10356,6 +10485,10 @@ msgstr "Кожне додане фото"
 msgid "Each captured photo will appear here with what it cost."
 msgstr "Кожне додане фото з’явиться тут зі своєю вартістю."
 
+#: src/components/places/furniture.tsx
+msgid "Each compartment's name is 1 to 120 characters. Make the names shorter."
+msgstr "Назва кожного відділення має від 1 до 120 символів. Скоротіть назви."
+
 #: src/routes/_app/settings.export.tsx
 msgid "Each download link is made when you click Download and lasts 5 minutes; Kept checks you're still an owner or admin every time. Exports are kept 7 days."
 msgstr "Кожне посилання для завантаження створюється, коли ви натискаєте «Завантажити», і діє 5 хвилин; щоразу Kept перевіряє, що ви досі власник або адміністратор. Експорти зберігаються 7 днів."
@@ -10368,9 +10501,17 @@ msgstr "Кожен експорт зберігається тут сім дні�
 msgid "Each gets the number and code of where it now stands, top left first. An old code opens the compartment now in its place; printed labels stay with theirs."
 msgstr "Кожне отримує номер і код того місця, де воно тепер стоїть, спершу зліва зверху. Старий код відкриває відділення, що тепер на його місці; надруковані етикетки залишаються зі своїми."
 
+#: src/components/places/compartments.tsx
+msgid "Each gets the number and code of where it now stands, top left first. Printed labels stay with theirs; a code whose place is gone is freed."
+msgstr "Кожне отримує номер і код місця, де воно тепер стоїть, починаючи зліва вгорі. Надруковані етикетки лишаються зі своїми; код, чиє місце зникло, звільняється."
+
 #: src/components/hints/hint-copy.ts
 msgid "Each home, garage or office you keep. Open one to see what's in it."
 msgstr "Кожен дім, гараж або офіс, який ви ведете. Відкрийте, щоб побачити, що всередині."
+
+#: src/components/places/compartments.tsx
+msgid "Each keeps its number, name and codes; new ones are numbered after them."
+msgstr "Кожне зберігає номер, назву й коди; нові нумеруються після них."
 
 #: src/components/lending/lend-sheet.tsx
 msgid "Each keeps its own record. Something already lent or in repair stays here."
@@ -10473,6 +10614,7 @@ msgid "Earlier this week"
 msgstr "Цього тижня раніше"
 
 #: src/assistant/confirm-card.tsx
+#: src/components/fuel/fuel-tab.tsx
 #: src/components/inbox/item-card.tsx
 #: src/components/inbox/keymap.ts
 #: src/components/incidents/incident-screen.tsx
@@ -10536,6 +10678,10 @@ msgstr "Змінити шаблон місця"
 #: src/components/templates/template-sheet.tsx
 msgid "Edit template"
 msgstr "Редагувати шаблон"
+
+#: src/components/fuel/log-fuel-sheet.tsx
+msgid "Edit the fill"
+msgstr "Редагувати заправлення"
 
 #: src/components/incidents/incident-sheet.tsx
 msgid "Edit the incident"
@@ -10636,6 +10782,11 @@ msgstr "Надсилається вам електронною поштою: в�
 #: src/components/history/timeline.tsx
 msgid "empty"
 msgstr "порожньо"
+
+#: src/components/places/compartments.tsx
+msgctxt "compartment"
+msgid "empty"
+msgstr "порожнє"
 
 #: src/components/places/rack-elevation.tsx
 #: src/components/places/rows.tsx
@@ -12367,6 +12518,7 @@ msgstr "Паливо"
 msgid "Fuel & charging"
 msgstr "Паливо та заряди"
 
+#: src/components/fuel/log-fuel-sheet.tsx
 #: src/components/history/labels.ts
 msgid "Fuel changed"
 msgstr "Паливо змінено"
@@ -12660,6 +12812,14 @@ msgstr "Дайте новій локації назву."
 #: src/components/import/homebox-choices.tsx
 msgid "Give the new type a name (at most {max} characters)."
 msgstr "Дайте новому типу назву (щонайбільше {max} символів)."
+
+#: src/components/places/furniture.tsx
+msgid "Give the place its own code first: these codes start with it."
+msgstr "Спершу дайте місцю власний код: ці коди починаються з нього."
+
+#: src/components/places/furniture.tsx
+msgid "Give the place its own code first: these names start with it."
+msgstr "Спершу дайте місцю власний код: ці назви починаються з нього."
 
 #: src/components/registries/new-type-sheet.tsx
 msgid "Give the type a name, like Board game."
@@ -13100,7 +13260,7 @@ msgstr "Homebox v0.26.1 або новіша (рекомендовано v0.27.0)
 
 #: src/components/import/homebox-choices.tsx
 msgid "Homebox's currency, <0>{fromConnection}</0>, isn't turned on in Kept. An instance admin can turn it on in Admin → Currencies."
-msgstr "Валюта Homebox, <0>{fromConnection}</0>, не ввімкнена в Kept. Адміністратор сервера може ввімкнути її в розділі «Адміністратор → Валюти»."
+msgstr "Валюта Homebox, <0>{fromConnection}</0>, не ввімкнена в Kept. Адміністратор сервера може ввімкнути її в розділі «Адміністрування → Валюти»."
 
 #: src/components/import/homebox-choices.tsx
 msgid "Homebox's export has no currency. Choosing one relabels the amounts; it doesn't convert them."
@@ -13301,6 +13461,10 @@ msgstr "Якщо щось викрали, спалили, затопили аб�
 #: src/routes/_app/admin.backups.tsx
 msgid "If that disk fails, the backups go with it. Point the backup at another disk."
 msgstr "Якщо цей диск вийде з ладу, резервні копії зникнуть разом із ним. Спрямуйте резервне копіювання на інший диск."
+
+#: src/routes/_app/p.$id.tsx
+msgid "If this is furniture, change its kind first"
+msgstr "Якщо це меблі, спершу змініть різновид"
 
 #: src/components/device/keep-offline.tsx
 msgid "If this phone is lost"
@@ -14333,6 +14497,10 @@ msgstr "Позиції з кількістю 0"
 msgid "Its compartments"
 msgstr "Його відділення"
 
+#: src/components/places/compartments.tsx
+msgid "Its compartments are"
+msgstr "Його відділення — це"
+
 #: src/components/things/purchase-sheet.tsx
 msgid "Its date, shop, price and receipts go. The thing stays."
 msgstr "Його дата, магазин, ціна та чеки зникають. Річ залишається."
@@ -14832,8 +15000,8 @@ msgid "Kept couldn't sign in to the mailbox."
 msgstr "Kept не зміг увійти в поштову скриньку."
 
 #: src/components/ops/status-tiles.tsx
-msgid "Kept doesn't ask for new versions. Turn it on in Admin → Sign-up."
-msgstr "Kept не питає про нові версії. Увімкніть це в розділі «Адміністратор → Реєстрація»."
+msgid "Kept doesn't ask for new versions. Turn it on in Admin → Settings."
+msgstr "Kept не питає про нові версії. Увімкніть це в розділі «Адміністрування → Налаштування»."
 
 #: src/components/admin/embeddings-source.tsx
 msgid "Kept downloads the model once ({size}) and runs it on this server: no key, no per-call cost. Everything is indexed again with it."
@@ -15663,6 +15831,11 @@ msgstr "Широта"
 #: src/map/remembered.tsx
 msgid "Layout"
 msgstr "Макет"
+
+#: src/assistant/confirm-card.tsx
+msgctxt "compartment"
+msgid "Layout"
+msgstr "Розкладка"
 
 #: src/components/documents/labels.ts
 #: src/components/vehicles/words.tsx
@@ -17460,6 +17633,7 @@ msgstr "Мінімум для зберігання змінено"
 msgid "Missed a fill-up before it"
 msgstr "Пропустив заправку перед нею"
 
+#: src/assistant/confirm-card.tsx
 #: src/components/fuel/fuel-tab.tsx
 msgid "Missed a fill-up before this one"
 msgstr "Пропущено заповнення перед цим"
@@ -18259,6 +18433,11 @@ msgstr "Ніколи"
 msgid "New"
 msgstr "Нове"
 
+#: src/components/places/compartments.tsx
+msgctxt "compartment"
+msgid "New"
+msgstr "Нове"
+
 #: src/components/things/secrets.tsx
 msgid "New {label}"
 msgstr "Створити {label}"
@@ -18284,6 +18463,10 @@ msgstr "Нова претензія"
 #: src/routes/_app/settings.location.$id.members.tsx
 msgid "New code"
 msgstr "Новий код"
+
+#: src/components/places/compartments.tsx
+msgid "New columns go"
+msgstr "Нові стовпці йдуть"
 
 #: src/components/condition/reports-screen.tsx
 msgid "New condition report"
@@ -18319,6 +18502,34 @@ msgstr "Нова локація"
 msgid "New one-time code"
 msgstr "Новий одноразовий код"
 
+#: src/assistant/confirm-card.tsx
+msgid "new ones at the bottom"
+msgstr "нові внизу"
+
+#: src/assistant/confirm-card.tsx
+msgid "new ones at the bottom and right"
+msgstr "нові внизу й праворуч"
+
+#: src/assistant/confirm-card.tsx
+msgid "new ones at the left"
+msgstr "нові ліворуч"
+
+#: src/assistant/confirm-card.tsx
+msgid "new ones at the right"
+msgstr "нові праворуч"
+
+#: src/assistant/confirm-card.tsx
+msgid "new ones at the top"
+msgstr "нові вгорі"
+
+#: src/assistant/confirm-card.tsx
+msgid "new ones at the top and left"
+msgstr "нові вгорі й ліворуч"
+
+#: src/components/places/compartments.tsx
+msgid "New ones go"
+msgstr "Нові йдуть"
+
 #: src/routes/auth/reset.tsx
 #: src/routes/signin/code.tsx
 msgid "New password"
@@ -18347,6 +18558,10 @@ msgstr "Новий принтер"
 #: src/components/condition/reports-screen.tsx
 msgid "New report"
 msgstr "Новий звіт"
+
+#: src/components/places/compartments.tsx
+msgid "New rows go"
+msgstr "Нові рядки йдуть"
 
 #: src/components/hints/hint-copy.ts
 #: src/components/schedules/schedule-sheet.tsx
@@ -18577,6 +18792,10 @@ msgstr "Немає претензій"
 #: src/components/ai/call-detail.tsx
 msgid "No closer key was set, so it fell back to this one."
 msgstr "Ближчий ключ не встановлено, тож використано цей."
+
+#: src/assistant/confirm-card.tsx
+msgid "No codes"
+msgstr "Без кодів"
 
 #: src/components/tags/colour-choice.tsx
 msgid "No colour"
@@ -19042,6 +19261,10 @@ msgstr "Тегів ще немає."
 #: src/routes/_app/admin.backups.tsx
 msgid "No target"
 msgstr "Немає цілі"
+
+#: src/assistant/confirm-card.tsx
+msgid "No template"
+msgstr "Без шаблону"
 
 #: src/components/templates/quick-add.tsx
 msgid "No templates are shared with this location yet. Owners and admins make them in Settings → Account → Templates."
@@ -19641,7 +19864,7 @@ msgstr "Тут нічого не збігається."
 
 #: src/components/notifications/settings/kinds.tsx
 msgid "Nothing here reaches you now. Admin alerts show only in Admin → Alerts."
-msgstr "Зараз ніщо з цього до вас не доходить. Попередження адміністрування видно лише в розділі «Адміністратор → Попередження»."
+msgstr "Зараз ніщо з цього до вас не доходить. Попередження адміністрування видно лише в розділі «Адміністрування → Попередження»."
 
 #: src/components/places/contents-list.tsx
 #: src/components/registries/registry-list.tsx
@@ -19708,6 +19931,10 @@ msgstr "Нічого не зупинено, що можна було б відн
 #: src/components/notifications/settings/notification-settings.tsx
 msgid "Nothing is pushed or emailed in these hours; it waits until they end."
 msgstr "У ці години нічого не надсилається та не надходить поштою; воно чекає, доки вони закінчаться."
+
+#: src/components/places/compartments.tsx
+msgid "Nothing is put in the trash but the empty compartments."
+msgstr "До кошика потрапляють лише порожні відділення."
 
 #: src/components/boxcheck/box-check-screen.tsx
 msgid "Nothing is recorded in this box. Add what you find in it."
@@ -19793,6 +20020,10 @@ msgstr "Нічого не заплановано. Додайте звичні з
 #: src/components/webhooks/deliveries.tsx
 msgid "Nothing sent yet"
 msgstr "Нічого ще не надіслано"
+
+#: src/components/places/compartments.tsx
+msgid "Nothing to change yet: choose another size or kind."
+msgstr "Поки нічого змінювати: виберіть інший розмір або вид."
 
 #: src/components/device/keep-offline.tsx
 msgid "Nothing to download"
@@ -20178,6 +20409,7 @@ msgstr "Зараз на ньому: {onNow}"
 msgid "on it: {x}"
 msgstr "на ньому: {x}"
 
+#: src/assistant/confirm-card.tsx
 #: src/components/places/furniture.tsx
 msgid "On its side"
 msgstr "На боці"
@@ -20278,7 +20510,7 @@ msgstr "Увімкнено. Кожна річ, яку ШІ знаходить н
 
 #: src/routes/_app/admin.settings.tsx
 msgid "On. Once a day the server asks GitHub for Kept's newest release, sending nothing but the request. Admin → Status says when one is out."
-msgstr "Увімкнено. Щодня сервер питає GitHub про найновіший реліз Kept, надсилаючи лише сам запит. Розділ «Адміністратор → Стан» показує, коли вийшов новий."
+msgstr "Увімкнено. Щодня сервер питає GitHub про найновіший реліз Kept, надсилаючи лише сам запит. Розділ «Адміністрування → Статус» показує, коли вийшов новий."
 
 #: src/routes/_app/settings.location.$id.members.tsx
 msgid "On. Only the owner changes this."
@@ -22593,7 +22825,7 @@ msgstr "Приватна для вас. Видаляється через {days}
 
 #: src/components/notifications/settings/kinds.tsx
 msgid "Problems with this server. Always listed in Admin → Alerts too."
-msgstr "Проблеми з цим сервером. Завжди є також у розділі «Адміністратор → Попередження»."
+msgstr "Проблеми з цим сервером. Завжди є також у розділі «Адміністрування → Попередження»."
 
 #: src/components/scan/barcode-sheet.tsx
 msgid "Product barcode"
@@ -24576,6 +24808,10 @@ msgstr "Номер рядка, колонка чи причина"
 msgid "Rows"
 msgstr "Рядки"
 
+#: src/components/places/compartments.tsx
+msgid "Rows taken out"
+msgstr "Прибрані рядки"
+
 #: src/components/import/choices-step.tsx
 msgid "Rows without a place go to"
 msgstr "Рядки без місця потрапляють до"
@@ -25963,7 +26199,7 @@ msgstr "Задати місячний ліміт?"
 
 #: src/components/ai/prices.tsx
 msgid "Set a price in Admin → AI"
-msgstr "Задати ціну в розділі «Адміністратор → ШІ»"
+msgstr "Задати ціну в розділі «Адміністрування → ШІ»"
 
 #: src/map/floor-plan/panel.tsx
 msgid "Set a room’s size"
@@ -26120,6 +26356,7 @@ msgstr "Після встановлення пароля ви вийдете н�
 #: src/components/search/palette.tsx
 #: src/components/settings-tabs.tsx
 #: src/routes/_app/admin.backups.tsx
+#: src/routes/_app/admin.tsx
 #: src/routes/_app/loc.$id.tsx
 #: src/routes/_app/settings.index.tsx
 #: src/routes/_app/settings.locations.tsx
@@ -26337,6 +26574,8 @@ msgstr "Полиця"
 msgid "Shelf {n}"
 msgstr "Полиця {n}"
 
+#: src/assistant/confirm-card.tsx
+#: src/components/places/compartments.tsx
 #: src/components/places/furniture.tsx
 #: src/components/templates/place-template-list.tsx
 #: src/lib/labels.ts
@@ -26347,6 +26586,10 @@ msgstr "Полиці"
 msgctxt "how many shelves"
 msgid "Shelves"
 msgstr "Полиці"
+
+#: src/routes/_app/p.$id.tsx
+msgid "Shelves, drawers or cubes, keeping what's in it"
+msgstr "Полиці, шухляди або куби, а вміст лишається на місці"
 
 #: src/components/places/furniture.tsx
 #: src/map/labels.ts
@@ -26623,7 +26866,6 @@ msgid "Sign-in with OIDC"
 msgstr "Вхід через OIDC"
 
 #: src/routes/_app/admin.settings.tsx
-#: src/routes/_app/admin.tsx
 msgid "Sign-up"
 msgstr "Реєстрація"
 
@@ -27092,6 +27334,10 @@ msgstr "Відокремити {0}"
 msgid "Split {name}"
 msgstr "Розділити {name}"
 
+#: src/components/places/compartments.tsx
+msgid "Split {name} first, or keep all its rows and columns."
+msgstr "Спершу розділіть {name} або залиште всі його рядки й стовпці."
+
 #: src/components/history/labels.ts
 msgid "Split a compartment of {name}"
 msgstr "Розділити відділення {name}"
@@ -27257,6 +27503,7 @@ msgstr "STARTTLS ({starttlsPort})"
 msgid "State"
 msgstr "Стан"
 
+#: src/assistant/confirm-card.tsx
 #: src/components/fuel/fuel-tab.tsx
 #: src/components/fuel/log-fuel-sheet.tsx
 msgid "Station"
@@ -27771,6 +28018,10 @@ msgstr "Знято з чека"
 msgid "Taken on"
 msgstr "Зроблено"
 
+#: src/components/places/compartments.tsx
+msgid "Taken out"
+msgstr "Прибрані"
+
 #: src/components/history/labels.ts
 msgid "Taken out of a move"
 msgstr "Вилучено з переїзду"
@@ -27972,15 +28223,15 @@ msgstr "Ця адреса в приватній мережі, що цей сер
 #: src/components/mailin/mailbox-settings.tsx
 #: src/components/paperless/words.ts
 msgid "That address is on a private network. An instance admin can allow it in Admin → Settings."
-msgstr "Ця адреса в приватній мережі. Адміністратор сервера може дозволити її в розділі «Адміністратор → Налаштування»."
+msgstr "Ця адреса в приватній мережі. Адміністратор сервера може дозволити її в розділі «Адміністрування → Налаштування»."
 
 #: src/components/import/inspect-step.tsx
 msgid "That address is on a private network. An instance admin can allow private addresses in Admin → Settings."
-msgstr "Ця адреса у приватній мережі. Адміністратор сервера може дозволити приватні адреси в розділі «Адміністратор → Налаштування»."
+msgstr "Ця адреса у приватній мережі. Адміністратор сервера може дозволити приватні адреси в розділі «Адміністрування → Налаштування»."
 
 #: src/components/ai/paste-key.tsx
 msgid "That address is on a private network. On a self-hosted server, an instance admin can allow private addresses in Admin → Settings."
-msgstr "Ця адреса в приватній мережі. На самостійно розміщеному сервері адміністратор сервера може дозволити приватні адреси в розділі «Адміністратор → Налаштування»."
+msgstr "Ця адреса в приватній мережі. На самостійно розміщеному сервері адміністратор сервера може дозволити приватні адреси в розділі «Адміністрування → Налаштування»."
 
 #: src/routes/signin/two-factor.tsx
 msgid "That backup code didn't work. Each one works only once."
@@ -28967,6 +29218,10 @@ msgstr "досягнуто ліміту швидкості провайдера"
 msgid "The purchase is incomplete; kept in the notes."
 msgstr "Покупка неповна; збережено в нотатках."
 
+#: src/components/inbox/receipt-review.tsx
+msgid "The purchase stays as it is, with its photos. This can't be undone."
+msgstr "Покупка залишається як є, разом зі своїми фото. Це не можна скасувати."
+
 #: src/components/labels/stock-picker.tsx
 msgid "The QR code holds"
 msgstr "QR-код містить"
@@ -29212,6 +29467,10 @@ msgstr "Дві парольні фрази відрізняються."
 #: src/components/templates/template-sheet.tsx
 msgid "The type's fields"
 msgstr "Поля типу"
+
+#: src/components/places/furniture.tsx
+msgid "The Unplaced area can't take compartments: it is where things wait for a place."
+msgstr "Область «Без місця» не може мати відділень: там речі чекають на місце."
 
 #: src/components/import/archive-run.tsx
 #: src/components/import/archive-step.tsx
@@ -29929,6 +30188,22 @@ msgstr "На цьому телефоні, можливо, закінчилося
 msgid "This photo had more; take a closer one."
 msgstr "На цьому фото було більше; зробіть ближче."
 
+#: src/components/places/furniture.tsx
+msgid "This place already has compartments: change its layout instead."
+msgstr "Це місце вже має відділення: натомість змініть його компонування."
+
+#: src/assistant/confirm-card.tsx
+msgid "This place already has compartments."
+msgstr "Це місце вже має відділення."
+
+#: src/components/places/furniture.tsx
+msgid "This place holds compartments of another piece of furniture: move them out first."
+msgstr "У цьому місці є відділення інших меблів: спершу перенесіть їх звідти."
+
+#: src/components/places/furniture.tsx
+msgid "This place is a rack: it has units, not compartments."
+msgstr "Це місце — стійка: у неї юніти, а не відділення."
+
 #: src/components/ai/model-picker.tsx
 msgid "This provider has no embeddings model: search stays keyword only."
 msgstr "У цього провайдера немає моделі ембедингів: пошук лишається лише за ключовими словами."
@@ -30015,6 +30290,10 @@ msgstr "Час входу минув. Почніть знову зі сторі�
 #: src/components/home/install-sheet.tsx
 msgid "This step ticks itself the first time you open Kept from its icon."
 msgstr "Цей крок відмічається сам, коли ви вперше відкриєте Kept з його іконки."
+
+#: src/assistant/confirm-card.tsx
+msgid "This takes compartments out, which is done on the furniture’s page, so Kept will refuse it here."
+msgstr "Це прибирає відділення, а це робиться на сторінці меблів, тож Kept тут відхилить зміну."
 
 #: src/components/things/links.tsx
 msgid "This thing is…"
@@ -31231,6 +31510,10 @@ msgstr "Без назви"
 msgid "Untitled draft"
 msgstr "Чернетка без назви"
 
+#: src/components/places/compartments.tsx
+msgid "Up"
+msgstr "Заввишки"
+
 #: src/components/filters/panel.tsx
 msgid "Up to"
 msgstr "До"
@@ -31343,6 +31626,7 @@ msgstr "Завантаження…"
 msgid "Uploading{0}{percent}%"
 msgstr "Завантажую{0}{percent}%"
 
+#: src/assistant/confirm-card.tsx
 #: src/components/places/furniture.tsx
 msgid "Upright"
 msgstr "Вертикально"
@@ -32209,6 +32493,10 @@ msgstr "Що станеться з {0}"
 msgid "What happens to what's inside"
 msgstr "Що станеться з тим, що всередині"
 
+#: src/components/places/compartments.tsx
+msgid "What is in them goes to"
+msgstr "Те, що в них, переходить до"
+
 #: src/components/lending/borrow-sheet.tsx
 msgid "What is it called?"
 msgstr "Як це називається?"
@@ -32901,7 +33189,7 @@ msgstr "Ви попросили про це, разом із вашою влас
 
 #: src/routes/setup.tsx
 msgid "You can change these any time in Settings → Admin."
-msgstr "Ви можете змінити це будь-коли в розділі «Налаштування → Адміністратор»."
+msgstr "Ви можете змінити це будь-коли в розділі «Налаштування → Адміністрування»."
 
 #: src/components/import/archive-run.tsx
 #: src/components/import/progress-step.tsx
@@ -32943,6 +33231,14 @@ msgstr "Ви не можете переміщувати речі в цю лок�
 #: src/components/filters/views.tsx
 msgid "You changed <0>{name}</0>."
 msgstr "Ви змінили <0>{name}</0>."
+
+#: src/components/paperless/connection-settings.tsx
+msgid "You changed the address, so enter the token again. Kept never sends a saved token anywhere new."
+msgstr "Ви змінили адресу, тож введіть токен знову. Kept ніколи не надсилає збережений токен на нове місце."
+
+#: src/components/mailin/mailbox-settings.tsx
+msgid "You changed the server or the user name, so enter the password again. Kept never sends a saved password anywhere new."
+msgstr "Ви змінили сервер або ім’я користувача, тож введіть пароль знову. Kept ніколи не надсилає збережений пароль на нове місце."
 
 #: src/components/page.tsx
 #: src/components/scan/scan-photos.tsx

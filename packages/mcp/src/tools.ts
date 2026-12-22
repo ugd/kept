@@ -48,6 +48,7 @@ import {
   type ModuleId,
   normaliseInputCode,
   OUTER_SIZE_MAX_CM,
+  PLACE_LAYOUT_KINDS,
   PLACE_LAYOUT_LIMITS,
   PLACE_ORIENTATIONS,
   RACK_FACES,
@@ -822,6 +823,16 @@ export const TOOL_DEFS = Object.freeze({
           thing: thingSummary.optional(),
         }),
       ),
+      // #436: a piece of furniture's size as it stands (first page only), for update_place's
+      // `layout`; its compartments are among the items.
+      furniture: z
+        .object({
+          kind: z.enum(PLACE_LAYOUT_KINDS),
+          columns: z.number().int(),
+          rows: z.number().int(),
+        })
+        .optional()
+        .describe('Furniture with compartments: its size as it stands'),
     }),
   }),
   thing_history: tool({
@@ -1167,7 +1178,7 @@ export const TOOL_DEFS = Object.freeze({
     name: 'update_place',
     title: 'Change a place',
     description:
-      'Change a place: its name, kind, parent, fields, rack or the order inside it. `move` steps it up or down (Custom order, or a top floor); `turn` (where its top went) turns furniture, with `renumber`.',
+      'Change a place: name, kind, parent, fields, rack, order. `move` steps it. Furniture: `turn`, `layout` (only adds), `renumber` with them; `template` (key, id, name) adds compartments.',
     scope: 'write',
     module: null,
     since: '1.x',
@@ -1208,18 +1219,57 @@ export const TOOL_DEFS = Object.freeze({
           .describe('One step up or down: its parent in Custom order, or a floor at the top'),
         // #238 (1.14.4): the app's "Turn it" on furniture made from a template.
         turn: z.enum(TURN_DIRECTIONS).optional(),
+        // #436: the app's "Change layout", as the furniture stands (list_contents shows its grid).
+        layout: z
+          .object({
+            kind: z.enum(PLACE_LAYOUT_KINDS).optional().describe('`levels`, `drawers`: one column'),
+            // Counts: ranges left to the service (the assistant's size budget). Only more, or as
+            // many: taking compartments out puts them in the Trash, which no tool does.
+            rows: z.number().int().optional(),
+            columns: z.number().int().optional(),
+            add_at: z
+              .enum(['end', 'start'])
+              .optional()
+              .describe('Where new ones go: `end` (bottom, right), `start`'),
+            compartment_name: shortText(120).optional(),
+          })
+          .refine((l) => l.kind !== undefined || l.rows !== undefined || l.columns !== undefined, {
+            message: 'a kind or a count',
+          })
+          .optional(),
+        // #436: the app's "Add compartments…" on a plain place, from a template as create_place
+        // takes it, with its `orientation`, `count` and `code_pattern` beside it. The compartments'
+        // names are the template's own.
+        template: z.string().min(1).max(80).optional(),
+        orientation: z.enum(PLACE_ORIENTATIONS).optional(),
+        count: z.number().int().min(1).max(PLACE_LAYOUT_LIMITS.count).optional(),
+        code_pattern: z.string().max(100).nullable().optional(),
         renumber: z.boolean().optional(),
       })
       .refine(
         (i) =>
-          Object.keys(i.fields ?? {}).length > 0 || i.move !== undefined || i.turn !== undefined,
-        { message: 'a field, a move or a turn', path: ['fields'] },
+          Object.keys(i.fields ?? {}).length > 0 ||
+          i.move !== undefined ||
+          i.turn !== undefined ||
+          i.layout !== undefined ||
+          i.template !== undefined,
+        { message: 'a field, a move, a turn, a layout or a template', path: ['fields'] },
       )
-      // Renumbering is asked every time furniture turns, as in the app.
-      .refine((i) => (i.turn === undefined) === (i.renumber === undefined), {
-        message: '`turn` and `renumber` together',
-        path: ['renumber'],
-      }),
+      // `orientation`, `count` and `code_pattern` belong to `template`, and only to it.
+      .refine(
+        (i) =>
+          i.template !== undefined ||
+          (i.orientation === undefined && i.count === undefined && i.code_pattern === undefined),
+        {
+          message: '`orientation`, `count` and `code_pattern` go with `template`, and only then',
+          path: ['template'],
+        },
+      )
+      // Renumbering is asked every time furniture turns or changes its layout, as in the app.
+      .refine(
+        (i) => (i.turn === undefined && i.layout === undefined) === (i.renumber === undefined),
+        { message: '`renumber` with `turn` or `layout`, and only then', path: ['renumber'] },
+      ),
     output: writeResult.extend({
       place: placeRef,
       changed_fields: z.array(z.string()),
@@ -1703,10 +1753,12 @@ export const TOOL_DEFS = Object.freeze({
     name: 'log_fuel',
     title: 'Log fuel',
     description:
-      'Record a fill-up: the amount, its unit, the cost, whether it was full, and the odometer.',
+      'Record a fill-up: the amount, its unit, the cost, whether it was full, the odometer, the station, when, whether a fill before it was missed, and a note.',
     scope: 'write',
     module: 'fuel',
     since: 5,
+    // #745, #746: the fill form's station, time, "I missed a fill-up before this one" and note,
+    // with the route's limits (fuel/routes.ts Station and Note: trimmed, then 120 and 500).
     input: z.object({
       location_id: locationId,
       thing_id: idOrCode,
@@ -1715,6 +1767,10 @@ export const TOOL_DEFS = Object.freeze({
       cost: money.optional(),
       full: z.boolean().optional(),
       reading: z.number().finite().nonnegative().optional(),
+      vendor: z.string().trim().max(120).optional(),
+      taken_at: isoDateTime.optional(),
+      missed_before: z.boolean().optional(),
+      note: z.string().trim().max(500).optional(),
     }),
     output: writeResult.extend({ fill_id: uuid }),
   }),

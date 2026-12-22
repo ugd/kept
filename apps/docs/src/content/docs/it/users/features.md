@@ -10,7 +10,7 @@ un luogo le attiva in **Impostazioni del luogo → Cosa monitorare**
 ## Inventario
 
 - **[Luoghi, stanze e scatole](/it/users/locations/)**: case, garage, unità di deposito; posti
-  dentro altri posti. Sposta una scatola e ciò che contiene si sposta con essa. Un albero di posti che puoi allargare, ridurre o tenere accanto alla pagina anche in una finestra più stretta (mai su un telefono), e che tiene il suo posto da una pagina all'altra. Trascina gli oggetti su un posto o una scatola dell'albero per spostarli, più di uno insieme con Seleziona.
+  dentro altri posti. Sposta una scatola e ciò che contiene si sposta con essa. Un albero di posti che puoi allargare, ridurre o tenere accanto alla pagina anche in una finestra più stretta (mai su un telefono), e che tiene il suo posto da una pagina all'altra. Trascina gli oggetti su un posto o una scatola dell'albero per spostarli, più di uno insieme con Seleziona. I codici di un posto cestinato sono subito liberi.
 - **[Nascondi personale](/it/users/locations/#nascondi-personale)**: togli il tuo luogo personale dal
   menu, dalla Home, dagli elenchi e dalla ricerca, e mostralo di nuovo quando vuoi.
 - **[La posizione di un luogo](/it/users/locations/#la-sua-posizione)**: dal telefono o
@@ -18,8 +18,8 @@ un luogo le attiva in **Impostazioni del luogo → Cosa monitorare**
 - **[L’icona di un luogo](/it/users/locations/#la-sua-icona)**: una per ogni luogo, tra le icone
   dei tipi, nel menu, nella Home e in ogni elenco. Senza, quella del tipo.
 - **[Mobili con scomparti](/it/users/locations/#mobili-con-vani)**: una scaffalatura a cubi o
-  un cassettone, ogni scomparto è un posto a sé. Giralo di lato, unisci o dividi gli
-  scomparti; le loro etichette continuano a funzionare. I tuoi modelli hanno un'immagine, un link al prodotto e le misure esterne; copiane uno o lascia che lo crei un'app AI.
+  un cassettone, ogni scomparto è un posto a sé. Giralo di lato, cambiane la disposizione, unisci o dividi gli
+  scomparti; le loro etichette continuano a funzionare. Puoi anche aggiungere vani a un posto che hai già. I tuoi modelli hanno un'immagine, un link al prodotto e le misure esterne; copiane uno o lascia che lo crei un'app AI.
 - **[Armadi rack](/it/users/locations/#armadi-rack)**: un armadio server in unità rack (U), con
   ciò che occupa ogni unità, sulla sua pagina e sulla mappa. Due apparati in un'unità, o oltre la
   cima, vengono rifiutati. Sposta gli apparati trascinandoli o con la tastiera, metti qualcosa su unità libere e scansiona o cerca l’indirizzo di un’unità, `RACK1-U12`. Via MCP, `move_thing` mette un apparato su un'unità mentre lo sposta.
@@ -41,7 +41,7 @@ un luogo le attiva in **Impostazioni del luogo → Cosa monitorare**
 - **[Rilascia per aggiungere](/it/users/photos-paperwork/)**: trascina foto e file sulla pagina di un oggetto; le foto vanno tra le sue foto, gli altri file in Documenti.
 - **[Acquisti](/it/users/things/)**: quando e dove un oggetto è stato comprato, il prezzo, il totale e
   le tasse della ricevuta, e le sue ricevute, modificabili dalla pagina dell'oggetto.
-- **[Il tuo ordine](/it/users/locations/)**: metti i posti dentro un posto, e i piani di un luogo, nell'ordine che scegli: trascinali, oppure usa Sposta su e Sposta giù. La mappa impila i piani in quell'ordine.
+- **[Il tuo ordine](/it/users/locations/)**: metti i posti dentro un posto, e i piani di un luogo, nell'ordine che scegli: trascinali, oppure usa le frecce su e giù accanto a ciascuno. La mappa impila i piani in quell'ordine.
 - **[Foto di copertina dei posti](/it/users/locations/)**: una stanza, un mobile o uno scomparto
   mostra la propria foto nella griglia, nella ricerca e sulla mappa.
 - **[Foto delle stanze](/it/users/room-photos/)**: fotografa una stanza, un armadio o una mensola; Kept elenca
@@ -83,7 +83,7 @@ un luogo le attiva in **Impostazioni del luogo → Cosa monitorare**
   scorte basse, nell'app, per mail, push, ntfy, Telegram, Discord, Slack e un feed calendario. Gli avvisi di amministrazione raggiungono ogni amministratore dell'istanza sui canali che sceglie. Modulo: Promemoria.
 - **Oggetti che si esauriscono**: una quantità minima per oggetto; ti avvisa quando finisce. Modulo: Oggetti che si esauriscono.
 - **[Veicoli e macchine](/it/users/vehicles/)**: letture, manutenzioni, carburante e costi di gestione.
-  Contachilometri in km o mi, con Cambia unità per cambiare il nome o convertire le letture. Modulo: Veicoli, Carburante.
+  Contachilometri in km o mi, con Cambia unità per cambiare il nome o convertire le letture. Anche un'app di IA registra un rifornimento: la stazione, quando è avvenuto, un rifornimento saltato e una nota ([`log_fuel`](/it/users/mcp-clients/#gli-strumenti)). Modulo: Veicoli, Carburante.
 - **Password e codici**: campi segreti, nascosti finché qualcuno autorizzato non ne rivela uno, e registrati.
   Modulo: Password e codici.
 - **[Rapporti sullo stato](/it/users/condition-reports/)**: ingresso e uscita, stanza per stanza, con
@@ -102,7 +102,7 @@ un luogo le attiva in **Impostazioni del luogo → Cosa monitorare**
   domestica via http semplice, [accessi come li imposta l'admin](/it/install/home-network/#restare-sulla-tua-rete);
   un solo Kept su [più di un indirizzo](/it/install/home-network/#più-di-un-indirizzo), per esempio un nome
   LAN e un nome Tailscale.
-- **Lingue**: Arabo (da destra a sinistra), cinese semplificato, francese, inglese, italiano, spagnolo, tedesco,
+- **Lingue**: Arabo (da destra a sinistra), cinese semplificato, francese, inglese, italiano, polacco, spagnolo, tedesco,
   ucraino e vietnamita; scrivi per trovare la tua nel selettore, e scegli una regione a parte
   dalla lingua per date, numeri e importi (l'inglese con `10.11.2026` e `1.234,50` per la Germania),
   salvata nel tuo account così che email, promemoria e PDF la seguano; oppure scegli un formato di

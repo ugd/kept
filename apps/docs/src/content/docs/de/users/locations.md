@@ -31,11 +31,11 @@ auch **Ohne Ort** für Gegenstände, die noch keinen Platz haben.
   Reihenfolge. Auf einem Ort ordnet **Anzeige → Gegenstände: sortieren nach** dessen
   Gegenstände; seine Orte bleiben A bis Z.
 - **Eigene Reihenfolge:** Auf einem Ort setzt **Verwalten → Reihenfolge der Orte hier → Eigene Reihenfolge** die
-  Orte darin in die Reihenfolge, die du wählst: zieh einen am Griff, oder nimm **Nach oben** und
-  **Nach unten** auf jedem (auch mit Tastatur und Screenreader). **A bis Z** kommt jederzeit zurück, und wenn du wieder auf **Eigene Reihenfolge**
+  Orte darin in die Reihenfolge, die du wählst: zieh einen am Griff, oder nimm die Pfeile nach oben
+  und unten daneben (auch mit Tastatur und Screenreader). **A bis Z** kommt jederzeit zurück, und wenn du wieder auf **Eigene Reihenfolge**
   wechselst, kommt deine Reihenfolge zurück. Der Baum, die Karte, Exporte und KI-Apps folgen ihr.
 - **Reihenfolge der Etagen:** Auf der Seite eines Standorts setzt **Reihenfolge der Etagen** die
-  Reihenfolge der Etagen ganz oben, genauso: zieh eine, oder nimm **Nach oben** und **Nach unten**.
+  Reihenfolge der Etagen ganz oben, genauso: zieh eine, oder nimm die Pfeile nach oben und unten daneben.
   Die Karte stapelt sie in dieser Reihenfolge, die erste ist das Erdgeschoss. Die übrigen Orte ganz
   oben in einem Standort bleiben A bis Z. Der Knopf erscheint ab zwei Etagen, für alle, die dort
   bearbeiten dürfen.
@@ -124,7 +124,7 @@ Schublade ist ein Ort darin, mit eigenem Namen, Etikett und, wenn du willst, eig
   gegen die bereits vorhandenen Codes; wenn einer nicht passt, wird nichts gemacht und Kept nennt den Code.
   Ein Code scannen oder suchen findet sein Fach.
 - **Rückgängig:** Das **Rückgängig** des Toasts legt die Möbel und ihre Fächer in den Papierkorb und gibt ihre
-  Codes frei, solange nichts darin abgelegt oder seitdem geändert wurde.
+  Codes frei, solange nichts darin abgelegt oder seitdem geändert wurde. **Wiederherstellen** aus dem Papierkorb holt die Codes zurück, außer etwas anderes hat einen inzwischen.
 - **Etiketten:** Auf den neuen Möbeln druckt **Alles hier etikettieren** ein Etikett für sie und für jedes
   Fach in Zählreihenfolge.
 - **Seine Seite** zeigt die Fächer so, wie es steht, nummeriert wie ihre Etiketten. Tippe eines an,
@@ -134,7 +134,37 @@ Schublade ist ein Ort darin, mit eigenem Namen, Etikett und, wenn du willst, eig
   mit zurück. Liegt etwas darin oder in einem Fach, fragt Kept nur danach: **Verschieben in** den
   Raum, in dem es steht (oder **Anderen Ort wählen**), oder **Auch sie in den Papierkorb**. Eine
   Kiste wandert so, wie sie ist, mit allem darin. Ein Ort, den du selbst zu den Möbeln hinzugefügt
-  hast, zählt als etwas darin. Das **Rückgängig** des Toasts legt alles zurück in sein Fach.
+  hast, zählt als etwas darin. Das **Rückgängig** des Toasts legt alles zurück in sein Fach. Seine Codes und die seiner Fächer sind sofort wieder frei; **Wiederherstellen** oder **Rückgängig** holt jeden zurück, außer etwas anderes hat ihn inzwischen.
+
+### Fächer zu einem Ort hinzufügen
+
+Ein Regal, ein Schrank oder eine Truhe, die du als einfachen Ort angelegt hast, kann später Fächer bekommen,
+ohne dass du den Ort neu anlegst.
+
+- **Fächer hinzufügen…** steht unter **Verwalten** auf der Seite eines Ortes ohne Fächer. Fülle es aus wie
+  **Möbel mit Fächern …**: eine Vorlage, wie es steht, die Anzahl der Regalböden oder Schubladen, die Namen und die
+  Codes der Fächer. Einen Namen und einen übergeordneten Ort gibt es hier nicht: Es ist dieser Ort.
+- Der Ort behält seinen Namen, seine Art, seine Codes, sein Etikett, sein Foto und was darin liegt; nichts wird
+  verschoben. Seine Fächer entstehen in ihm.
+- `{parent}` in einem Namen oder Codemuster ist der erste eigene Code des Ortes. Ein Ort ohne Code kann `{parent}`
+  in den **Namen der Fächer** oder den **Codes der Fächer (optional)** nicht verwenden: Kept sagt es und macht
+  nichts. Nimm ein Muster ohne `{parent}` und lass die Codes leer, wenn du keine willst.
+- In der **Eigenen Reihenfolge** stehen die neuen Fächer hinter den Orten, die schon darin sind. A bis Z sortiert sie
+  mit ein.
+- **Rückgängig** nimmt die Fächer wieder heraus, solange nichts darin abgelegt oder seitdem geändert wurde: kein
+  Gegenstand und kein Ort in einem, keine Umbenennung, kein Code, keine neue Reihenfolge. Es wird abgelehnt, sobald das
+  Möbel gedreht, zusammengeführt, geteilt oder in seiner Aufteilung geändert wurde, und nach **Alles hier
+  etikettieren**, weil das den Fächern Kurz-IDs gibt. Den Ort selbst umzubenennen oder zu verschieben hindert es nicht.
+  Danach ist der Ort wieder ein einfacher Ort und bietet **Fächer hinzufügen…** erneut an; **Wiederherstellen** aus dem
+  Papierkorb bringt sie als einfache Orte darin zurück, mit ihren Codes, außer etwas anderes hat einen inzwischen.
+- **Wo es nicht angeboten wird:** Die App zeigt **Fächer hinzufügen…** nicht bei Möbeln, die schon Fächer haben
+  (ändere stattdessen ihre Aufteilung), bei einem Serverschrank, einem Fach, dem Bereich **Ohne Ort**, einer Etage und
+  einem Ort, der noch Fächer von anderen Möbeln enthält, die eine ältere Version beim Verschieben oder Zusammenführen dort
+  zurückgelassen hat (verschiebe sie zuerst hinaus). Direkt gefragt, über die API oder eine KI-App, lehnt Kept jeden Fall mit einem eigenen Satz ab.
+- **Möbel, die als Raum angelegt sind:** Ein Ort, den du ganz oben in einem Standort oder auf einer Etage hinzufügst,
+  ist ein **Raum**, wenn du keine andere Art wählst. **Fächer hinzufügen…** ist dort ausgegraut: Ändere zuerst
+  seine Art unter **Umbenennen**, zu **Schrank** oder **Platz**.
+- **KI-Apps** schaffen das mit `update_place` und einem `template` ([MCP-Clients](/de/users/mcp-clients/#die-werkzeuge)).
 
 ### Möbel drehen
 
@@ -162,14 +192,34 @@ Ein Würfeleinsatz oder ein entfernter Regalboden macht zwei oder mehr Fächer z
   und gedruckten Etiketten öffnen das zusammengeführte Fach, und was darin war, zieht hinein.
 - Um ein zusammengeführtes Fach aufzuteilen, tippe es an und **Aufteilen**. Jede Zelle kommt mit ihrem Code und
   ihrem Etikett zurück; Gegenstände bleiben im oben linken.
-- **Rückgängig** kehrt beides um.
+- **Rückgängig** kehrt beides um. Fächer, die **Rückgängig** herausnimmt, kommen in den Papierkorb;
+  **Wiederherstellen** aus dem Papierkorb bringt sie zurück, mit ihren Codes, außer etwas anderes
+  hat einen inzwischen.
 - **Deine eigenen Vorlagen:** **Einstellungen → Konto → Vorlagen → Möbel** enthält die eigenen
   Ortsvorlagen des Kontos: Würfel quer und hoch (aufrecht), Regalböden oder Schubladen, die Arten, die Namen und
   das Codemuster, geteilt mit den Standorten, die du wählst. Besitzer und Admins machen sie; jeder, der Orte hinzufügen
   kann, nutzt sie.
 - **Bild, Link und Maße einer Vorlage:** Eine Vorlage kann ein Bild (ein Produktfoto oder eine Zeichnung), einen Produktlink und ihre Außenmaße in Zentimetern haben. Möbel aus der Vorlage zeigen das Bild, markiert mit **Aus der Vorlage**, bis sie ein eigenes Foto haben. **Kopieren** bei einer Vorlage öffnet das Formular mit ihren Werten und ihrem Bild, benannt „… (Kopie)“; eine neue Vorlage kann **Ausgehend von** einer eingebauten oder einer eigenen beginnen.
-- **KI-Apps** können dasselbe: `create_place` nimmt ein `template`, und `update_place` ein `turn`
-  ([MCP-Clients](/de/users/mcp-clients/#die-werkzeuge)). Zusammenführen und Aufteilen bleiben in der App. `list_place_templates` listet die eingebauten und eigenen Vorlagen, `create_place_template` legt eine an oder kopiert eine mit `from`, und `update_place_template` ändert eine; `create_place` nimmt eine Vorlage auch beim Namen.
+- **KI-Apps** können dasselbe: `create_place` nimmt ein `template`, und `update_place` ein `template`, ein `turn` oder ein `layout`
+  ([MCP-Clients](/de/users/mcp-clients/#die-werkzeuge)); eine Änderung der Aufteilung fügt dort nur hinzu und entfernt kein Fach. Zusammenführen und Aufteilen bleiben in der App. `list_place_templates` listet die eingebauten und eigenen Vorlagen, `create_place_template` legt eine an oder kopiert eine mit `from`, und `update_place_template` ändert eine; `create_place` nimmt eine Vorlage auch beim Namen.
+
+### Aufteilung ändern
+
+**Aufteilung ändern…** auf der Seite des Möbels, wenn ein Würfelregal eine Reihe dazubekommt, ein Bücherregal ein Brett verliert oder aus Fächern Schubladen werden.
+
+- **Seine Fächer sind**: **Fächer**, **Regale** oder **Schubladen**. Regale und Schubladen sind eine Spalte; aus Fächern werden Schubladen in einer Spalte.
+- **Größe:** Fächer **Breit** und **Hoch**, oder wie viele Regale oder Schubladen, so wie es jetzt steht.
+- **Neue Reihen kommen** **Unten** oder **Oben**, und **Neue Spalten kommen** **Rechts** oder **Links**; bei Regalen und Schubladen heißt es **Neue kommen**. Wird es kleiner, lautet dieselbe Wahl **Entfernte Reihen** und **Entfernte Spalten**, oder **Entfernt** bei Regalen und Schubladen: Sie fallen an diesem Ende weg.
+- **Seine Fächer** wird jedes Mal gefragt, wie beim Drehen. **Neu nummerieren** zählt sie wieder von oben links, jedes mit Nummer, Name und Code der Stelle, an der es jetzt steht; ein Code, dessen Stelle wegfällt, wird frei. **Codes behalten** behält jede Nummer, jeden Namen und Code und nummeriert neue Fächer danach und nach denen, die du allein in den Papierkorb gelegt hast. **Neu nummerieren** zählt nicht mit, was im Papierkorb liegt; stellst du später ein Fach wieder her, kann es also einen Namen doppelt geben.
+- Das Blatt zeigt das Raster nach der Änderung, neue Fächer mit **Neu** markiert, und die Liste **Entfernt**, mit dem, was jedes enthält. Ein Schnitt durch ein zusammengeführtes Fach wird abgelehnt: teile es zuerst auf.
+- **Was darin ist, kommt in** wird nur gefragt, wenn ein entferntes Fach etwas enthält: das Möbel selbst oder ein Fach, das bleibt. Nur die leeren Fächer kommen in den Papierkorb, und ihre Codes sind sofort wieder frei.
+- **Rückgängig** stellt es wieder her, wie es war, mit Fächern, Codes und Inhalt, solange sich darin
+  seitdem nichts geändert hat. Fächer, die **Rückgängig** herausnimmt, kommen in den Papierkorb;
+  **Wiederherstellen** aus dem Papierkorb bringt sie zurück, mit ihren Codes, außer etwas anderes
+  hat einen inzwischen.
+- **Wiederherstellen** aus dem Papierkorb holt ein entferntes Fach als einfachen Ort im Möbel zurück, nicht in sein Raster; **Rückgängig** setzt es wieder ins Raster, außer es hat inzwischen eigene Fächer bekommen: Dann kommt es auch so als einfacher Ort zurück.
+- **Ein Fach, das du allein in den Papierkorb legst**, behält seine Stelle im Raster: Eine Änderung der Aufteilung oder ein Drehen verschiebt es mit seiner Reihe und Spalte, und **Wiederherstellen** oder **Rückgängig** setzt es dorthin zurück. Wurde seine Reihe oder Spalte entfernt oder ist seine Stelle belegt, kommt es als einfacher Ort im Möbel zurück.
+- **Ein Fach, das du an einen anderen Ort verschiebst**, verlässt das Raster und ist dort ein einfacher Ort. **Rückgängig** setzt es an seine Stelle zurück, wenn sie noch frei ist.
 
 ### Serverschränke
 

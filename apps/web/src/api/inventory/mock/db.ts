@@ -6,6 +6,7 @@
  */
 import {
   asItStands,
+  type CompartmentsProblem,
   canTurn,
   compartmentInside,
   compartmentOf,
@@ -58,6 +59,7 @@ export type StoredPlace = Omit<
   | 'labelPrinted'
   | 'childOrder'
   | 'furniture'
+  | 'addCompartments'
   | 'rack'
   | 'drawnAsRack'
 > & {
@@ -425,6 +427,7 @@ export function placeViewOf(inv: InventoryState, p: StoredPlace): PlaceView {
       .sort((a, b) => a.sort - b.sort),
     coverId: placeCoverOf(inv, p.id)?.id ?? null,
     furniture: furnitureOf(inv, p),
+    addCompartments: addCompartmentsOf(inv, p),
     rack: rackOf(inv, p),
     size: p.size ?? null,
     inside: insideOf(inv, p),
@@ -432,6 +435,57 @@ export function placeViewOf(inv: InventoryState, p: StoredPlace): PlaceView {
     drawnAsRack: p.rackLayout || p.layout || p.cell ? null : rackOfShape(p.mapModel),
     templatePicture: placeholderOf(inv, p),
   };
+}
+
+/** The sentences the server refuses Add compartments with (apps/server/src/templates/
+ * furniture-view.ts ADD_COMPARTMENTS_PROBLEMS), word for word. */
+export const ADD_COMPARTMENTS_PROBLEMS = {
+  unplaced: 'The Unplaced area can’t take compartments: it is where things wait for a place.',
+  floor: 'A floor can’t take compartments: add a room or a piece of furniture to it instead.',
+  room: 'A room can’t take compartments: if this is furniture, change its kind first.',
+  rack: 'This place is a rack: it has units, not compartments.',
+  furniture: 'This place already has compartments: change its layout instead.',
+  compartment:
+    'A compartment can’t have compartments of its own: add them to the furniture or to a place inside it.',
+  holdsCompartments:
+    'This place holds compartments of another piece of furniture: move them out first.',
+} as const;
+
+/** Where the codes mock keeps a place's own codes (it registers itself; the furniture mock keeps
+ * `ownCodes` on the place). */
+export const placeOwnCodes = new WeakMap<InventoryState, (placeId: string) => string[]>();
+
+/**
+ * Whether a place can be made into furniture (#436), by the server's seven rules in the server's
+ * order (templates/furniture-view.ts addCompartmentsOffer): not the Unplaced area, not a floor or
+ * a room, not a rack or furniture (judged on the raw layout), not a compartment of furniture, not a place
+ * holding another furniture's compartments. `parentCode` is its first own code, `{parent}`.
+ */
+export function addCompartmentsOffer(
+  inv: InventoryState,
+  p: StoredPlace,
+):
+  | { ok: true; parentCode: string | null }
+  | { ok: false; problem: string; key: CompartmentsProblem } {
+  const no = (k: keyof typeof ADD_COMPARTMENTS_PROBLEMS, key: CompartmentsProblem) =>
+    ({ ok: false, problem: ADD_COMPARTMENTS_PROBLEMS[k], key }) as const;
+  if (p.isUnplaced) return no('unplaced', 'unplaced');
+  if (p.kindKey === 'floor') return no('floor', 'floor');
+  if (p.kindKey === 'room') return no('room', 'room');
+  if (p.rackLayout) return no('rack', 'rack');
+  if (p.layout) return no('furniture', 'furniture');
+  const parent = p.cell ? inv.places.find((x) => x.id === p.parentId) : undefined;
+  if (parent?.layout) return no('compartment', 'compartment');
+  if (inv.places.some((x) => x.parentId === p.id && !x.deletedAt && x.cell)) {
+    return no('holdsCompartments', 'holds_compartments');
+  }
+  const codes = [...(placeOwnCodes.get(inv)?.(p.id) ?? []), ...(p.ownCodes ?? [])].sort();
+  return { ok: true, parentCode: codes[0] ?? null };
+}
+
+function addCompartmentsOf(inv: InventoryState, p: StoredPlace): PlaceView['addCompartments'] {
+  const offer = addCompartmentsOffer(inv, p);
+  return offer.ok ? { parentCode: offer.parentCode } : null;
 }
 
 /** A place's inside (#484), as the server works it out (apps/server/src/places/sizes.ts): its
@@ -538,6 +592,7 @@ export function furnitureOf(inv: InventoryState, p: StoredPlace): PlaceView['fur
     shortCode: place.shortCode,
     code: c.codes[0] ?? null,
     things: inv.things.filter((t) => t.placeId === c.id && !t.deletedAt).length,
+    places: inv.places.filter((x) => x.parentId === c.id && !x.deletedAt).length,
   }));
   const { compartmentName, codePattern, orientation, templateId: _t, ...size } = p.layout;
   return {
@@ -548,17 +603,23 @@ export function furnitureOf(inv: InventoryState, p: StoredPlace): PlaceView['fur
     compartmentName,
     codePattern,
     compartments: compartments.sort((a, b) => a.n - b.n),
+    trashed: compartmentsOf(inv, p.id, grid, true).map(({ c }) => ({
+      id: c.id,
+      n: Math.max(c.n, ...c.parts.map((x) => x.n)),
+    })),
   };
 }
 
-/** Furniture's live compartments, with the rules' view of each. */
+/** Furniture's live compartments (or, `trashed`, those in the trash on their own, whose cells are
+ * holes), with the rules' view of each. */
 export function compartmentsOf(
   inv: InventoryState,
   furnitureId: string,
   grid: { columns: number; rows: number },
+  trashed = false,
 ) {
   return inv.places
-    .filter((k) => k.parentId === furnitureId && !k.deletedAt && k.cell)
+    .filter((k) => k.parentId === furnitureId && !!k.deletedAt === trashed && k.cell)
     .map((place) => ({
       place,
       c: compartmentOf(

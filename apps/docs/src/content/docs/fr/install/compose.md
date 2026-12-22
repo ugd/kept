@@ -15,7 +15,7 @@ Quatre étapes, sans copie du dépôt et sans mot de passe à créer :
 
 ```sh
 mkdir kept && cd kept
-curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.15/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.16/compose.yaml
 docker compose run --rm init
 docker compose up -d
 ```
@@ -49,7 +49,7 @@ profil `https`), Ollama pour l'IA locale (le profil `ollama`) et un déploiement
 commenté. Il fonctionne aussi seul. Pour l'utiliser à la place :
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.15/compose.full.yaml
+curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v1.14.16/compose.full.yaml
 docker compose -f compose.full.yaml run --rm init
 echo COMPOSE_FILE=compose.full.yaml >> .env
 docker compose up -d
@@ -129,7 +129,7 @@ Affichez les clés et gardez-les ailleurs que sur ce serveur, par exemple dans u
 docker compose exec kept kept admin recovery-kit
 ```
 
-Admin → Status vous demande d'acquitter le kit de récupération, et Kept l'exige avant la première valeur
+Administration → Statut vous demande d'acquitter le kit de récupération, et Kept l'exige avant la première valeur
 secrète, clé d'IA ou réglage de sauvegarde. Voir [le kit de récupération](/fr/admin/recovery-kit/).
 
 ## 5. Suite
@@ -139,7 +139,7 @@ secrète, clé d'IA ou réglage de sauvegarde. Voir [le kit de récupération](/
 - [Configurer les sauvegardes](/fr/admin/backups/).
 - Mail : définissez `KEPT_SMTP_URL` (`smtp://` ou `smtps://`, avec identifiants) et `KEPT_SMTP_FROM`
   pour les réinitialisations de mot de passe, les invitations et les rappels par e-mail. Sans eux, les
-  rappels n'atteignent les personnes que dans l'application, et Admin → Status indique que le mail n'est
+  rappels n'atteignent les personnes que dans l'application, et Administration → Statut indique que le mail n'est
   pas configuré.
 
 ## Ce que Compose crée

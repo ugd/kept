@@ -30,6 +30,8 @@ import {
   type PlaceRelocation,
   relocationOf,
 } from '../things/relocate.js';
+import { freeStrandedCells, numberedCell, takeCells } from './compartment-cells.js';
+import { freedByBatch, freedFields, freeOwnCodes, takeBackCodes } from './freed-codes.js';
 import { lastAmongTopFloors, lastInCustomOrder, placeOrderSql } from './order.js';
 import { allocateShortId } from './short-id.js';
 import { SizeBody } from './sizes.js';
@@ -350,9 +352,12 @@ export async function updatePlace(
   if (body.rack !== undefined) {
     put('layout', JSON.stringify(await rackLayoutFor(c.client, before, body.rack)), '::jsonb');
   }
+  // A compartment moved out of its furniture leaves its cell there; Undo puts it back.
+  const cell = parentChanges ? await numberedCell(c.client, id) : null;
   if (sets.length > 0) {
     await c.client.query(`UPDATE public.places SET ${sets.join(', ')} WHERE id = $1`, values);
   }
+  if (parentChanges) await takeCells(c.client, [id]);
   // Moved into a place in Custom order, it goes last there: a `sort` sent in the same PATCH is
   // overridden (Move up / Move down set the position afterwards). Made a floor at the top, by its
   // kind or a move, it goes after the floors there the same way (#734).
@@ -384,8 +389,8 @@ export async function updatePlace(
     actor: actor(c.scope),
     action: moveOnly ? 'place.move' : 'place.update',
     entity: { type: 'place', id },
-    before: image(before),
-    after: image(after),
+    before: { ...image(before), ...(cell ? { cell } : {}) },
+    after: { ...image(after), ...(cell ? { cell: null } : {}) },
     fieldClasses: classes,
     requestId: c.requestId,
     undoableUntil: undoableUntil(),
@@ -508,6 +513,8 @@ export async function trashPlace(
 
   const batch = newId();
   const trashed: string[] = [id];
+  /** The places in this batch: whose own codes are freed (freed-codes.ts). */
+  const trashedPlaces: string[] = [id];
   const moved: string[] = [];
   const subjects: string[] = [];
   const loc = place.locationId;
@@ -542,6 +549,7 @@ export async function trashPlace(
       [inside, batch],
     );
     trashed.push(...places.map((r) => r.id), ...things.map((r) => r.id));
+    trashedPlaces.push(...places.map((r) => r.id));
     subjects.push(...things.map((r) => r.id));
   } else if (hasContents) {
     // Where the contents go (T25 decision 6): by default, the place's parent, or at the top
@@ -615,21 +623,25 @@ export async function trashPlace(
       [compartments, batch],
     );
     trashed.push(...rows.map((r) => r.id));
+    trashedPlaces.push(...rows.map((r) => r.id));
   }
 
   await c.client.query(
     'UPDATE public.places SET deleted_at = now(), trash_batch_id = $2 WHERE id = $1',
     [id, batch],
   );
+  // Their own codes are free to use again at once; Restore and Undo take them back (#436).
+  const freed = freedFields(await freeOwnCodes(c.client, trashedPlaces));
   await audited(c.tx, {
     locationId: loc,
     actor: actor(c.scope),
     action: 'place.trash',
     entity: { type: 'place', id },
-    before: { deleted_at: null, trash_batch_id: null },
+    before: { deleted_at: null, trash_batch_id: null, ...freed.before },
     after: {
       deleted_at: new Date(),
       trash_batch_id: batch,
+      ...freed.after,
       contents: hasContents ? (body?.contents ?? null) : null,
       // The history line says "with N inside": the compartments are part of the furniture.
       trashed: trashed.filter((x) => !isCompartment.has(x)).length,
@@ -656,7 +668,12 @@ export async function trashPlace(
 // Restore
 // ---------------------------------------------------------------------------------------------
 
-export type RestoreResult = { restored: string[]; hint?: string };
+export type RestoreResult = {
+  restored: string[];
+  hint?: string;
+  /** Codes the trash freed that something else holds now, so they stayed there (#436). */
+  codesNotTakenBack?: string[];
+};
 
 export async function restorePlace(c: Ctx, id: string): Promise<RestoreResult> {
   const seen = await requirePlace(c.client, id, { trashed: 'any' });
@@ -702,6 +719,8 @@ export async function restorePlace(c: Ctx, id: string): Promise<RestoreResult> {
     loc,
     orphanPlaces.map((r) => r.id),
   );
+  // A compartment whose cell is gone or taken now comes back as a plain place (#436).
+  await freeStrandedCells(c.client, restoredPlaces);
   const unplaced = await unplacedOf(c.client, loc);
   const { rows: orphanThings } = await c.client.query<Orphan>(
     `UPDATE public.things t SET place_id = $2::uuid, container_id = NULL
@@ -712,6 +731,12 @@ export async function restorePlace(c: Ctx, id: string): Promise<RestoreResult> {
                          WHERE x.id = t.container_id AND x.deleted_at IS NOT NULL))
       RETURNING ${ORPHAN_RETURNING}`,
     [restoredThings, unplaced],
+  );
+  // The codes the trash freed go back to their places, unless something else holds them now.
+  const codes = await takeBackCodes(
+    c.client,
+    loc,
+    await freedByBatch(c.client, loc, batch, seen.deletedAt),
   );
   const hints: string[] = [];
   if (orphanPlaces.length > 0) {
@@ -727,8 +752,17 @@ export async function restorePlace(c: Ctx, id: string): Promise<RestoreResult> {
     actor: actor(c.scope),
     action: 'place.restore',
     entity: { type: 'place', id },
-    before: { deleted_at: seen.deletedAt, trash_batch_id: batch },
-    after: { deleted_at: null, trash_batch_id: null, restored: restored.length },
+    before: {
+      deleted_at: seen.deletedAt,
+      trash_batch_id: batch,
+      ...(codes.takenBack.length > 0 ? { own_codes: [] } : {}),
+    },
+    after: {
+      deleted_at: null,
+      trash_batch_id: null,
+      restored: restored.length,
+      ...(codes.takenBack.length > 0 ? { own_codes: codes.takenBack } : {}),
+    },
     subjects: restoredThings,
     requestId: c.requestId,
   });
@@ -744,7 +778,11 @@ export async function restorePlace(c: Ctx, id: string): Promise<RestoreResult> {
   if (orphanPlaces.length + orphanThings.length > 0) {
     await enqueueReindex(c.jobs, c.client, loc);
   }
-  return { restored, ...(hints.length ? { hint: hints.join(' ') } : {}) };
+  return {
+    restored,
+    ...(hints.length ? { hint: hints.join(' ') } : {}),
+    ...(codes.notTakenBack.length > 0 ? { codesNotTakenBack: codes.notTakenBack } : {}),
+  };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -844,6 +882,11 @@ export async function mergePlace(
     id,
     targetId,
   ]);
+  // Furniture's compartments, live or in the trash, leave its grid with it.
+  await takeCells(
+    c.client,
+    movedPlaces.map((r) => r.id),
+  );
   await audited(c.tx, {
     locationId: source.locationId,
     actor: actor(c.scope),

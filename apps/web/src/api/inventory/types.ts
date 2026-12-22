@@ -598,6 +598,11 @@ export type PlaceView = {
   /** Furniture made from a place template (#238): its grid and compartments; null (or missing,
    * from a server before 1.14.4) for any other place. */
   furniture?: FurnitureView | null;
+  /** #436: the place can be made into furniture with compartments ("Add compartments…"), and
+   * its first own code, which a compartment's `{parent}` reads; null when it can't be (the
+   * Unplaced area, a floor, a room, a rack, furniture, a compartment). Missing from a server
+   * that predates it: the same as null. */
+  addCompartments?: { parentCode: string | null } | null;
   /** A rack (#373): its units and the gear in it; null (or missing, from a server before
    * 1.14.7) for any other place. */
   rack?: RackView | null;
@@ -670,6 +675,9 @@ export type FurnitureView = {
   compartmentName: string | null;
   codePattern: string | null;
   compartments: FurnitureCompartment[];
+  /** #436: its compartments in the trash on their own, by number (Keep the codes numbers new
+   * ones after them); missing from a server before it. */
+  trashed?: { id: string; n: number }[];
 };
 
 export type FurnitureCompartment = {
@@ -686,10 +694,25 @@ export type FurnitureCompartment = {
   /** Its first own code. */
   code: string | null;
   things: number;
+  /** #436: its places (missing from a server before it). */
+  places?: number;
 };
 
 /** POST /places/:id/turn: as you face it, its top went to the right or the left. */
 export type TurnBody = { direction: 'right' | 'left'; renumber: boolean };
+
+/** POST /places/:id/change-layout (#436): each row and column after, as it stands, is the one it
+ * was (1-based) or null for a new one; `from` is the grid as the page showed it. */
+export type ChangeLayoutBody = {
+  from: { columns: number; rows: number };
+  kind: PlaceTemplateLayout['kind'];
+  rows: (number | null)[];
+  cols: (number | null)[];
+  renumber: boolean;
+  compartmentName?: string;
+  compartmentKind?: string;
+  contentsTo?: string;
+};
 
 export type CreatePlaceBody = {
   id?: string;
@@ -745,7 +768,12 @@ export type ContentsChoiceDetails = {
 };
 
 /** POST /api/v1/places/:id/restore and /things/:id/restore. `hint` when a child went to Unplaced. */
-export type RestoreResult = { restored: string[]; hint?: string };
+export type RestoreResult = {
+  restored: string[];
+  hint?: string;
+  /** Codes the trash freed that something else holds now, so they stayed there (#436). */
+  codesNotTakenBack?: string[];
+};
 
 /** POST /api/v1/places/:id/convert-to-container → the same id as a thing. */
 export type ConvertToContainerBody = { typeId?: string };
@@ -1644,7 +1672,12 @@ export type ActorsResponse = { items: { id: string; displayName: string }[] };
  * (api/capture/types.ts UndoRefusedDetails): `changed_since` (with `field`, `conflicts` and
  * `changedBy`), `already_undone`, `expired` or `not_undoable`.
  */
-export type UndoResult = { undoOf: string; eventId: string };
+export type UndoResult = {
+  undoOf: string;
+  eventId: string;
+  /** An undone place trash: codes something else holds now, so they stayed there (#436). */
+  codesNotTakenBack?: string[];
+};
 
 // ----- home and hints --------------------------------------------------------------------------
 
@@ -1777,7 +1810,7 @@ export type InventoryReportBody = {
     includeTrashed?: boolean;
   };
   include?: { photos?: boolean; qr?: boolean; money?: boolean };
-  locale?: 'ar' | 'de' | 'en' | 'es' | 'fr' | 'it' | 'uk' | 'vi' | 'zh';
+  locale?: 'ar' | 'de' | 'en' | 'es' | 'fr' | 'it' | 'pl' | 'uk' | 'vi' | 'zh';
   digits?: 'western' | 'eastern';
   /** 1.3 (D228): also mail the PDF to me when it's done. */
   email?: boolean;
@@ -1921,6 +1954,13 @@ export type FromTemplateBody = {
   units?: number;
   numbering?: 'bottom' | 'top';
 };
+
+/** POST /places/:id/add-compartments: from-template's, without what is the place's own (id,
+ * parent, name, code) and what only racks take (units, numbering). */
+export type AddCompartmentsBody = Omit<
+  FromTemplateBody,
+  'id' | 'parentId' | 'name' | 'code' | 'units' | 'numbering'
+>;
 
 export type FromTemplateResult = {
   place: PlaceView;

@@ -12,7 +12,7 @@ a location turns them on in **Location settings → What to track**
 - **[Locations, rooms and boxes](/users/locations/)**: homes, garages, storage units; places
   inside places. Move a box and what's in it moves too. A place tree you can widen or collapse,
   keep beside the page on a narrower window (never on a phone), and that keeps its place from page
-  to page. Drag things onto a place or a box in it to move them, several at once with Select.
+  to page. Drag things onto a place or a box in it to move them, several at once with Select. A trashed place's codes are free to use again at once.
 - **[Hide Personal](/users/locations/#hide-personal)**: take your Personal location out of the
   menu, Home, lists and search, and show it again any time.
 - **[A location's position](/users/locations/#its-position)**: set it from the phone or
@@ -20,8 +20,9 @@ a location turns them on in **Location settings → What to track**
 - **[A location's icon](/users/locations/#its-icon)**: one for each location, from the icons types
   use, in the menu, on Home and in every list. Without one, the kind's icon.
 - **[Furniture with compartments](/users/locations/#furniture-with-compartments)**: a cube shelf or
-  a chest of drawers, each compartment its own place. Turn it on its side, merge or split
-  compartments; their labels keep working. Your own templates have a picture, a product link and an outer size; copy one, or let an AI app make it.
+  a chest of drawers, each compartment its own place. Turn it on its side, change its layout, merge
+  or split compartments; their labels keep working. You can also add compartments to a place you
+  already have. Your own templates have a picture, a product link and an outer size; copy one, or let an AI app make it.
 - **[Racks](/users/locations/#racks)**: a server rack in rack units (U), with what sits in which
   unit, on its page and the map. Two pieces in one unit, or past the top, are refused. Move gear by dragging it or with the keyboard, put something on free units, and scan or search a unit's address, `RACK1-U12`. Over MCP, `move_thing` puts gear in at a unit.
 - **[Sizes](/users/locations/#sizes-does-it-fit-here)**: a size on things and places, compartments
@@ -44,8 +45,8 @@ a location turns them on in **Location settings → What to track**
 - **[Purchases](/users/things/)**: when and where a thing was bought, the price, the receipt's
   total and tax, and its receipts, edited from the thing's page.
 - **[Your own order](/users/locations/)**: put the places inside a place, and the floors of a
-  location, in the order you choose: drag them, or use Move up and Move down. The map stacks the
-  floors in that order.
+  location, in the order you choose: drag them, or use the up and down arrows beside each. The
+  map stacks the floors in that order.
 - **[Cover photos for places](/users/locations/)**: a room, a piece of furniture or a compartment
   shows its own photo in the grid, in search and on the map.
 - **[Room photos](/users/room-photos/)**: photograph a room, a cupboard or a shelf; Kept lists
@@ -89,9 +90,10 @@ a location turns them on in **Location settings → What to track**
   low stock, in the app, by mail, push, ntfy, Telegram, Discord, Slack and a calendar feed. Admin alerts reach each instance admin on the channels they choose. Module: Reminders.
 - **Things you run out of**: a minimum per thing; told when it runs low. Module: Things you run out
   of.
-- **[Vehicles and machines](/users/vehicles/)**: readings, services, fuel and running costs.
-  Odometers in km or mi, with Change unit to relabel or convert the readings. Module: Vehicles,
-  Fuel.
+- **[Vehicles and machines](/users/vehicles/)**: readings, services, fuel (a logged fill can be edited) and running costs.
+  Odometers in km or mi, with Change unit to relabel or convert the readings. An AI app logs a
+  fill-up too: the station, when it happened, a missed fill and a note
+  ([`log_fuel`](/users/mcp-clients/#the-tools)). Module: Vehicles, Fuel.
 - **Passwords and codes**: secret fields, hidden until someone allowed reveals one, and logged.
   Module: Passwords and codes.
 - **[Condition reports](/users/condition-reports/)**: move-in and move-out, room by room, with
@@ -110,7 +112,7 @@ a location turns them on in **Location settings → What to track**
   network over plain http, [sign-ins as long as the admin sets](/install/home-network/#staying-on-your-network);
   one Kept on [more than one address](/install/home-network/#more-than-one-address), such as a LAN
   name and a Tailscale name.
-- **Languages**: Arabic (right to left), English, French, German, Italian, Simplified Chinese,
+- **Languages**: Arabic (right to left), English, French, German, Italian, Polish, Simplified Chinese,
   Spanish, Ukrainian and Vietnamese; type to find yours in the picker, and pick a region apart from
   the language for dates, numbers and money (English with `10.11.2026` and `1.234,50` for Germany), kept on your
   account so emails, reminders and PDFs follow it; or choose a date format. Amounts and other numbers are read as

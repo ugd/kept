@@ -7,11 +7,11 @@ Mọi thứ Kept làm được, mỗi thứ có trang giải thích. Một số 
 
 ## Kho đồ
 
-- **[Các địa điểm, phòng và hộp](/vi/users/locations/)**: nhà, gara, kho chứa; các vị trí bên trong vị trí. Di chuyển một hộp và đồ vật trong nó cũng di chuyển theo. Cây vị trí có thể mở rộng, thu gọn hoặc giữ bên cạnh trang cả khi cửa sổ hẹp hơn (không bao giờ trên điện thoại), và giữ chỗ của nó từ trang này sang trang khác. Kéo đồ vật vào một vị trí hoặc một hộp trong cây để di chuyển, nhiều cái cùng lúc với Chọn.
+- **[Các địa điểm, phòng và hộp](/vi/users/locations/)**: nhà, gara, kho chứa; các vị trí bên trong vị trí. Di chuyển một hộp và đồ vật trong nó cũng di chuyển theo. Cây vị trí có thể mở rộng, thu gọn hoặc giữ bên cạnh trang cả khi cửa sổ hẹp hơn (không bao giờ trên điện thoại), và giữ chỗ của nó từ trang này sang trang khác. Kéo đồ vật vào một vị trí hoặc một hộp trong cây để di chuyển, nhiều cái cùng lúc với Chọn. Mã của một vị trí đã bỏ được dùng lại ngay.
 - **[Ẩn Cá nhân](/vi/users/locations/#ẩn-cá-nhân)**: lấy vị trí Cá nhân ra khỏi menu, Trang chủ, danh sách và tìm kiếm, và hiện lại bất cứ khi nào.
 - **[Vị trí của địa điểm](/vi/users/locations/#vị-trí-của-nó)**: đặt từ điện thoại hoặc tự nhập, để Chụp gợi ý địa điểm bạn đang ở.
 - **[Biểu tượng của địa điểm](/vi/users/locations/#biểu-tượng-của-nó)**: mỗi địa điểm một biểu tượng, chọn từ biểu tượng của các loại đồ, hiện trong menu, ở Trang chủ và mọi danh sách. Nếu không chọn, dùng biểu tượng của loại.
-- **[Đồ gia dụng có ngăn](/vi/users/locations/#đồ-nội-thất-có-ngăn)**: kệ khối hoặc bàn có ngăn kéo, mỗi ngăn là một vị trí riêng. Xoay nó ngang, gộp hoặc tách ngăn; nhãn của chúng vẫn hoạt động. Mẫu của bạn có ảnh, liên kết sản phẩm và kích thước ngoài; sao chép một mẫu, hoặc để ứng dụng AI tạo mẫu.
+- **[Đồ gia dụng có ngăn](/vi/users/locations/#đồ-nội-thất-có-ngăn)**: kệ khối hoặc bàn có ngăn kéo, mỗi ngăn là một vị trí riêng. Xoay nó ngang, đổi bố cục, gộp hoặc tách ngăn; nhãn của chúng vẫn hoạt động. Bạn cũng có thể thêm ngăn vào một vị trí đã có. Mẫu của bạn có ảnh, liên kết sản phẩm và kích thước ngoài; sao chép một mẫu, hoặc để ứng dụng AI tạo mẫu.
 - **[Tủ rack](/vi/users/locations/#tủ-rack)**: tủ máy chủ theo đơn vị rack (U), với thứ ở mỗi đơn vị, trên trang của nó và trên bản đồ. Hai thiết bị cùng một đơn vị, hoặc vượt quá đỉnh, bị từ chối. Di chuyển thiết bị bằng cách kéo hoặc bằng bàn phím, đặt thứ gì đó vào đơn vị trống, và quét hoặc tìm địa chỉ của một đơn vị, `RACK1-U12`. Qua MCP, `move_thing` đặt thiết bị vào một đơn vị khi di chuyển.
 - **[Kích thước](/vi/users/locations/#kích-thước-có-vừa-ở-đây-không)**: kích thước cho đồ vật và chỗ, ngăn lấy kích thước từ đồ
   nội thất, và một câu trả lời rõ ràng khi bạn chuyển đồ: **Vừa**, hoặc **Rộng quá 4 cm**. Thiết bị
@@ -23,7 +23,7 @@ Mọi thứ Kept làm được, mỗi thứ có trang giải thích. Một số 
 - **[Ảnh, hóa đơn, sách hướng dẫn và bảo hành](/vi/users/photos-paperwork/)**: trên mỗi đồ vật, với thư viện giấy tờ; tệp giữ tên bạn chọn; bạn chọn ảnh bìa và thứ tự ảnh. Mô-đun: Hóa đơn và bảo hành, Giấy tờ.
 - **[Thả để thêm](/vi/users/photos-paperwork/)**: kéo ảnh và tệp vào trang của một đồ vật; ảnh vào ảnh của nó, các tệp khác vào Giấy tờ.
 - **[Mua sắm](/vi/users/things/)**: khi và nơi đồ vật được mua, giá, tổng và thuế trên hóa đơn, và các hóa đơn, chỉnh sửa từ trang của đồ vật.
-- **[Thứ tự của bạn](/vi/users/locations/)**: đặt các vị trí bên trong một vị trí, và các tầng của một địa điểm, theo thứ tự bạn chọn: kéo chúng, hoặc dùng Di chuyển lên và Di chuyển xuống. Bản đồ xếp chồng các tầng theo thứ tự đó.
+- **[Thứ tự của bạn](/vi/users/locations/)**: đặt các vị trí bên trong một vị trí, và các tầng của một địa điểm, theo thứ tự bạn chọn: kéo chúng, hoặc dùng các mũi tên lên và xuống bên cạnh mỗi cái. Bản đồ xếp chồng các tầng theo thứ tự đó.
 - **[Ảnh bìa cho vị trí](/vi/users/locations/)**: một phòng, món đồ nội thất hay ngăn hiện ảnh riêng của nó trong lưới, trong tìm kiếm và trên bản đồ.
 - **[Ảnh phòng](/vi/users/room-photos/)**: chụp một phòng, tủ hoặc kệ; Kept liệt kê đồ vật trong đó như bản nháp để bạn xác nhận. Cần nhà cung cấp AI.
 - **[Chế độ xem bảng tính](/vi/users/spreadsheet/)**: nhiều đồ vật cùng lúc, chỉnh sửa trong bảng.
@@ -47,7 +47,7 @@ Mọi thứ Kept làm được, mỗi thứ có trang giải thích. Một số 
 - **[Chuyển nhà](/vi/users/moving/)**: các hộp được số thứ tự, một nhãn và trang nội dung cho mỗi hộp, theo dõi trong xe tải, dỡ gói bằng cách quét. Hoạt động ngoại tuyến. Mô-đun: Chuyển nhà.
 - **[Nhắc nhở và thông báo](/vi/users/reminders/)**: bảo hành, dịch vụ, giấy tờ, vay mượn và tồn kho thấp, trong ứng dụng, qua thư, đẩy, ntfy, Telegram, Discord, Slack và nguồn lịch. Cảnh báo quản trị đến từng quản trị viên phiên qua các kênh họ chọn. Mô-đun: Nhắc nhở.
 - **Đồ vật bạn dùng hết**: một mức tối thiểu cho mỗi đồ vật; được thông báo khi nó gần hết. Mô-đun: Đồ vật bạn dùng hết.
-- **[Xe cộ và máy móc](/vi/users/vehicles/)**: chỉ số, dịch vụ, nhiên liệu và chi phí vận hành. Đồng hồ công-tơ-mét bằng km hoặc mi, với Đổi đơn vị để đổi tên hoặc quy đổi các chỉ số. Mô-đun: Xe cộ, Nhiên liệu.
+- **[Xe cộ và máy móc](/vi/users/vehicles/)**: chỉ số, dịch vụ, nhiên liệu và chi phí vận hành. Đồng hồ công-tơ-mét bằng km hoặc mi, với Đổi đơn vị để đổi tên hoặc quy đổi các chỉ số. Một ứng dụng AI cũng ghi một lần đổ: trạm, thời điểm, một lần đổ bị bỏ sót và một ghi chú ([`log_fuel`](/vi/users/mcp-clients/#các-công-cụ)). Mô-đun: Xe cộ, Nhiên liệu.
 - **Mật khẩu và mã**: trường bí mật, ẩn cho đến khi người được phép hiện một cái, và được ghi log. Mô-đun: Mật khẩu và mã.
 - **[Báo cáo tình trạng](/vi/users/condition-reports/)**: nhập và xuất, phòng theo phòng, có ảnh.
 - **[Báo cáo, bảo hiểm và khiếu nại](/vi/users/reports/)**: kho đồ vật dạng PDF, báo cáo bảo hiểm, gói khiếu nại.
@@ -57,7 +57,7 @@ Mọi thứ Kept làm được, mỗi thứ có trang giải thích. Một số 
 
 - **[Chia sẻ một địa điểm](/vi/users/sharing/)**: mời mọi người với vai trò (quản trị, thành viên, người xem) và ngày kết thúc tùy chọn; tài khoản được quản lý cho người không có email; liên kết chỉ đọc cho người không có tài khoản.
 - **[Đăng nhập và bảo mật](/vi/users/sign-in-security/)**: khóa truy cập và xác thực hai yếu tố; trên mạng nhà qua http thường, [đăng nhập miễn là quản trị viên đặt](/vi/install/home-network/#giữ-trong-mạng-của-bạn); một Kept trên [nhiều hơn một địa chỉ](/vi/install/home-network/#hơn-một-địa-chỉ), như tên LAN và tên Tailscale.
-- **Ngôn ngữ**: tiếng Ả Rập (phải sang trái), tiếng Anh, tiếng Đức, tiếng Pháp, tiếng Tây Ban Nha, tiếng Trung giản thể, tiếng Ukraina, tiếng Việt và tiếng Ý; gõ để tìm ngôn ngữ của bạn trong bộ chọn, và chọn một vùng tách khỏi ngôn ngữ cho ngày, số và số tiền (tiếng Anh với `10.11.2026` và `1.234,50` cho Đức), được lưu trong tài khoản để email, lời nhắc và PDF theo nó; hoặc chọn một định dạng ngày. Số tiền và các số khác được đọc theo cách vùng của bạn viết. [PDF](/vi/users/reports/), gói yêu cầu bồi thường và bản sao đọc được đều xuất ra bằng ngôn ngữ của bạn. Tài liệu về sử dụng, quản trị và cài đặt cũng có ở tất cả các ngôn ngữ này.
+- **Ngôn ngữ**: tiếng Ả Rập (phải sang trái), tiếng Anh, tiếng Ba Lan, tiếng Đức, tiếng Pháp, tiếng Tây Ban Nha, tiếng Trung giản thể, tiếng Ukraina, tiếng Việt và tiếng Ý; gõ để tìm ngôn ngữ của bạn trong bộ chọn, và chọn một vùng tách khỏi ngôn ngữ cho ngày, số và số tiền (tiếng Anh với `10.11.2026` và `1.234,50` cho Đức), được lưu trong tài khoản để email, lời nhắc và PDF theo nó; hoặc chọn một định dạng ngày. Số tiền và các số khác được đọc theo cách vùng của bạn viết. [PDF](/vi/users/reports/), gói yêu cầu bồi thường và bản sao đọc được đều xuất ra bằng ngôn ngữ của bạn. Tài liệu về sử dụng, quản trị và cài đặt cũng có ở tất cả các ngôn ngữ này.
 
 ## Trên điện thoại của bạn
 

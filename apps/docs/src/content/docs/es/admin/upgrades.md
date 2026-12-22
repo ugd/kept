@@ -114,7 +114,7 @@ y una vez después de cada actualización, por la última versión del repositor
 sin identificador de instancia). Nada se descarga o instala. `KEPT_UPDATE_CHECK=true`
 lo activa y lo bloquea; `false` lo desactiva y lo bloquea.
 
-El interruptor está en Admin → Registro, bajo "Nuevas versiones". Admin → Estado dice "Kept X está disponible"
+El interruptor está en Administrador → Configuración, bajo "Nuevas versiones". Administrador → Estado dice "Kept X está disponible"
 cuando existe una versión más reciente, y su **Comprobar ahora** pregunta de inmediato. Tras una actualización el aviso desaparece de
 inmediato, y Kept vuelve a preguntar en menos de una hora.
 
@@ -125,7 +125,7 @@ un objetivo de copia de seguridad, primero toma una instantánea solo de la base
 `pre_upgrade`. **Si la instantánea falla, no se migra nada** y el comando se detiene con la razón. Se conservan
 las últimas 3 instantáneas previas a la actualización.
 
-- Sin objetivo de copia de seguridad: Kept migra de todas formas, lo registra claramente, y Admin → Estado indica que fue
+- Sin objetivo de copia de seguridad: Kept migra de todas formas, lo registra claramente, y Administrador → Estado indica que fue
   "actualizado sin copia de seguridad" hasta la próxima copia de seguridad correcta.
 - `KEPT_UPGRADE_SNAPSHOT=off` (o `kept migrate --skip-snapshot`) lo omite intencionalmente.
 - La [aplicación de Home Assistant](/es/install/home-assistant/) nunca toma una: la copia de seguridad de Home Assistant
@@ -143,7 +143,7 @@ Para revertir, vuelva a ejecutar la imagen de la versión anterior: `KEPT_IMAGE`
 
 Kept registra las migraciones de cada versión en la base de datos y verifica al iniciar:
 
-- la base de datos está **un lanzamiento por delante** de la imagen: Kept inicia, y Admin → Estado indica que se
+- la base de datos está **un lanzamiento por delante** de la imagen: Kept inicia, y Administrador → Estado indica que se
   retrocedió desde X;
 - **más de un lanzamiento** por delante, o por delante por migraciones que ningún lanzamiento registrado realizó: Kept se niega a
   iniciar (`downgrade_refused`) y menciona ambas versiones. Ese es el momento de
