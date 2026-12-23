@@ -1,9 +1,10 @@
 import { OUTPUT_LIMIT_BYTES } from '@kept/mcp';
 import { formatToken, newTokenParts, parseToken } from '@kept/shared';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { TestApp } from '../../test/app.js';
 import { type TestDb, testDb } from '../../test/db.js';
+import { fixture, sha256, type TestFiles, testFiles, uniqueJpeg } from '../../test/files.js';
 import { call, join, type Person, peopleApp, person } from '../../test/people.js';
 import { createLocation, createThing, type Json, type Loc, ok, own } from '../../test/things.js';
 import { MCP_MAX_TOOL_INPUT_ELEMENTS } from './server.js';
@@ -21,13 +22,33 @@ let talia: Person;
 let home: Loc;
 let garage: Loc;
 let office: Loc;
+let files: TestFiles;
 const clients: Client[] = [];
+const { photoDownload, photoUrl } = vi.hoisted(() => ({
+  photoDownload: vi.fn<typeof fetch>(),
+  photoUrl: 'https://files.oaiusercontent.com/photo?token=test-only',
+}));
+
+vi.mock('../net/ssrf.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../net/ssrf.js')>();
+  return {
+    ...actual,
+    guardedFetch: (options: Parameters<typeof actual.guardedFetch>[0]) => {
+      const fetch = actual.guardedFetch(options);
+      return ((input, init) =>
+        String(input) === photoUrl
+          ? photoDownload(input, init)
+          : fetch(input, init)) as typeof fetch;
+    },
+  };
+});
 
 beforeAll(async () => {
   db = await testDb();
   await db.reset();
   // Token creation is https only.
-  t = await peopleApp(db, { publicUrl: 'https://kept.example' });
+  files = await testFiles();
+  t = await peopleApp(db, { publicUrl: 'https://kept.example', files });
   ibrahim = await person(t, db, 'ibrahim');
   louis = await person(t, db, 'louis');
   talia = await person(t, db, 'talia');
@@ -43,6 +64,8 @@ beforeAll(async () => {
 
 afterAll(async () => {
   for (const c of clients) await c.close().catch(() => {});
+  await t?.app.close();
+  await files?.cleanup();
 });
 
 /** fetch() into the app: what a client on the network would send, through app.inject. */
@@ -116,6 +139,7 @@ describe('/mcp', () => {
     const readNames = (await read.listTools()).tools.map((x) => x.name);
     expect(readNames).toContain('where_is');
     expect(readNames).not.toContain('create_place');
+    expect(readNames).not.toContain('upload_photo');
     // Garage has MCP off: a token for Garage alone is offered nothing.
     const garageOnly = await connect((await token(louis, 'write', [garage.id])).secret);
     expect((await garageOnly.listTools()).tools).toEqual([]);
@@ -151,6 +175,123 @@ describe('/mcp', () => {
     expect(events).toEqual([{ actor_type: 'token', actor_id: made.id, action: 'place.create' }]);
     const changes = ok(await call(t, '/api/v1/connections/changes', { as: louis }));
     expect((changes.items as Json[]).map((c) => (c.token as Json).id)).toContain(made.id);
+  });
+
+  it('uploads a ChatGPT attachment and reuses the same photo on a retry', async () => {
+    const thing = await createThing(t, louis, home, { name: 'Photo target' });
+    const { token: made, secret } = await token(louis, 'write', [home.id]);
+    const client = await connect(secret);
+    const { tools } = await client.listTools();
+    expect(tools.find(({ name }) => name === 'upload_photo')).toMatchObject({
+      _meta: { 'openai/fileParams': ['photo'] },
+      inputSchema: {
+        properties: {
+          photo: {
+            properties: {
+              download_url: { type: 'string' },
+              file_id: { type: 'string' },
+              mime_type: { type: 'string' },
+              file_name: { type: 'string' },
+            },
+            required: ['download_url', 'file_id'],
+          },
+        },
+      },
+    });
+    const photo = await uniqueJpeg();
+    photoDownload.mockResolvedValueOnce(new Response(new Uint8Array(photo)));
+    const first = await client.callTool({
+      name: 'upload_photo',
+      arguments: {
+        thing_id: thing.id,
+        photo: { download_url: photoUrl, file_id: 'file-test' },
+      },
+    });
+    const body = answer(first);
+    expect(first.isError, JSON.stringify(body)).toBeFalsy();
+    const data = body.data as Json;
+    expect(data).toMatchObject({
+      thing_id: thing.id,
+      attachment_id: expect.any(String),
+      file_id: expect.any(String),
+      mime_type: 'image/jpeg',
+      bytes: photo.byteLength,
+    });
+    expect(JSON.stringify(body)).not.toContain(photoUrl);
+    const retry = () =>
+      client.callTool({
+        name: 'upload_photo',
+        arguments: { thing_id: thing.id, photo_base64: photo.toString('base64') },
+      });
+    const retries = await Promise.all([retry(), retry()]);
+    for (const result of retries) expect(answer(result).data).toEqual(data);
+    const attached = ok(
+      await call(t, `/api/v1/things/${thing.id}/attachments?role=photo`, { as: louis }),
+    );
+    expect(attached.items).toMatchObject([
+      { id: data.attachment_id, role: 'photo', file: { id: data.file_id } },
+    ]);
+    const events = await own(
+      db,
+      'SELECT action FROM public.audit_events WHERE actor_id = $1 ORDER BY at, id',
+      [made.id],
+    );
+    expect(events).toEqual([{ action: 'file.upload' }, { action: 'attachment.create' }]);
+  });
+
+  it('refuses other file types and fetches only after checking the target', async () => {
+    const thing = await createThing(t, ibrahim, office, { name: 'Private photo target' });
+    const homeThing = await createThing(t, louis, home, { name: 'Upload photo target' });
+    const client = await connect((await token(louis, 'write', [home.id])).secret);
+    const before = photoDownload.mock.calls.length;
+    const denied = await client.callTool({
+      name: 'upload_photo',
+      arguments: { thing_id: thing.id, photo: { download_url: photoUrl, file_id: 'file-test' } },
+    });
+    expect(answer(denied).error).toBe('not_found');
+    const url = await client.callTool({
+      name: 'upload_photo',
+      arguments: {
+        thing_id: homeThing.id,
+        photo: { download_url: 'https://example.test/x', file_id: 'file-test' },
+      },
+    });
+    expect(answer(url).error).toBe('validation');
+    expect(photoDownload).toHaveBeenCalledTimes(before);
+    const pdf = await client.callTool({
+      name: 'upload_photo',
+      arguments: {
+        thing_id: homeThing.id,
+        photo_base64: (await fixture('doc.pdf')).toString('base64'),
+      },
+    });
+    expect(answer(pdf).error).toBe('unsupported_media_type');
+    const attached = ok(
+      await call(t, `/api/v1/things/${homeThing.id}/attachments?role=photo`, { as: louis }),
+    );
+    expect(attached.items).toEqual([]);
+  });
+
+  it('rolls back the upload when the thing is trashed before the photo is attached', async () => {
+    const thing = await createThing(t, louis, home, { name: 'Trashed during photo upload' });
+    const { token: made, secret } = await token(louis, 'write', [home.id]);
+    const client = await connect(secret);
+    const photo = await uniqueJpeg();
+    photoDownload.mockImplementationOnce(async () => {
+      await own(db, 'UPDATE public.things SET deleted_at = now() WHERE id = $1', [thing.id]);
+      return new Response(new Uint8Array(photo));
+    });
+    const result = await client.callTool({
+      name: 'upload_photo',
+      arguments: { thing_id: thing.id, photo: { download_url: photoUrl, file_id: 'file-test' } },
+    });
+    expect(answer(result).error).toBe('not_found');
+    expect(await own(db, 'SELECT id FROM public.files WHERE sha256 = $1', [sha256(photo)])).toEqual(
+      [],
+    );
+    expect(
+      await own(db, 'SELECT id FROM public.audit_events WHERE actor_id = $1', [made.id]),
+    ).toEqual([]);
   });
 
   it('offers the moving tools: reads to a viewer’s read token, all to a member’s write token, which packs a box as the token', async () => {

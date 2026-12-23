@@ -36,12 +36,14 @@ same way.
   The bin removes a photo, after Kept asks; the file itself stays until it's purged. Anyone who can
   edit the thing sets the order; members remove the photos they added, owners and admins any. Tip:
   photograph the rating plate first, for capture to read, then make a photo of the whole thing the
-  cover. Personal tokens can't change photos; the app does.
+  cover. Use **Edit photos** in the app to change their order or remove one.
+- **From ChatGPT:** attach a photo and ask the Kept connection to add it to a specific thing.
+  The connection needs write access in the thing's location.
 - **A place's cover:** rooms, spots, furniture and compartments take photos too, and the first is
   the place's cover, shown on its page, its tile, in search and on the map. On the place's page,
   **Add a cover photo** (or **Change the cover**) offers **Take a photo**, **Choose a photo** or
   one of the place's photos; **Edit photos** works as on a thing. An AI app's `attach_link` for a
-  place's photo opens that sheet; no tool uploads a file.
+  place's photo opens that sheet.
 - **Capture's modes** (Thing, Receipt, Label, Reading): with AI connected, a receipt fills in the
   purchase, a label fills in brand, model and serial, and suggested values wait in the **Inbox**
   for you to accept. Prices, dates and serials are never accepted for you. A receipt in the Inbox

@@ -1,6 +1,6 @@
 import type { Role } from '@kept/shared';
 import type pg from 'pg';
-import { audited } from '../audit/audited.js';
+import { type AuditActor, audited } from '../audit/audited.js';
 import { lastChangedBy } from '../audit/undo.js';
 import { checkRoomOpen, checkRoomPhoto } from '../condition/service.js';
 import type { Pools } from '../db/pools.js';
@@ -175,6 +175,7 @@ export async function createAttachment(
   userId: string,
   body: CreateAttachment,
   requestId: string,
+  actor: AuditActor = { type: 'user', id: userId },
 ): Promise<AttachmentView> {
   const locationId = body.locationId.toLowerCase();
   const me = await requireMembership(client, locationId);
@@ -230,7 +231,7 @@ export async function createAttachment(
   const row = await readAttachment(client, id);
   await audited(tx, {
     locationId,
-    actor: { type: 'user', id: userId },
+    actor,
     action: 'attachment.create',
     entity: { type: 'attachment', id },
     after: auditImage(row),

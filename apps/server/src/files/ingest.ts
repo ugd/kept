@@ -3,7 +3,7 @@ import type pg from 'pg';
 import { actorOf } from '../audit/actor.js';
 import { audited } from '../audit/audited.js';
 import type { Pools } from '../db/pools.js';
-import { type Scope, withScope } from '../db/scope.js';
+import { type Scope, type Tx, withScope } from '../db/scope.js';
 import { AppError, pgErrorOf } from '../http/errors.js';
 import type { JobQueue } from '../jobs/queue.js';
 import { derivativeKey, type FileStorage, originalKey } from '../storage/blob-store.js';
@@ -77,6 +77,9 @@ export type IngestOptions = {
   auditAction?: 'file.upload' | 'file.import';
   /** The request's id for the audit row; a job has none. */
   requestId?: string | null;
+  requireImage?: boolean;
+  /** Runs in the file's transaction, including when existing bytes are reused. */
+  onStored?: (tx: Tx, client: pg.ClientBase, fileId: string) => Promise<void>;
 };
 
 export type UploadResult = { status: 200 | 201; body: FileView };
@@ -134,12 +137,18 @@ export async function ingestFile(
 ): Promise<UploadResult> {
   const { pools, files, limiter, log } = deps;
   const stored: string[] = [];
+  const reuse = async (tx: Tx, client: pg.ClientBase) => {
+    const result = await answered(client, files, input);
+    if (result) await opts.onStored?.(tx, client, result.body.id);
+    return result;
+  };
   try {
     const sniffed: Sniffed = await sniff(input.file);
+    if (opts.requireImage && sniffed.kind !== 'image') {
+      throw new AppError('unsupported_media_type', 415, 'Choose an image file for the photo.');
+    }
 
-    const early = await withScope(pools.app, scope, (_tx, client) =>
-      answered(client, files, input),
-    );
+    const early = await withScope(pools.app, scope, reuse);
     if (early) return early;
 
     let derived: Derived;
@@ -226,6 +235,7 @@ export async function ingestFile(
         if (row.mime === 'application/pdf') {
           await deps.jobs?.sendTenant(client, 'pdf-text', { fileId: row.id });
         }
+        await opts.onStored?.(tx, client, row.id);
         const view = await fileViewOf(files, row, await derivativeKeys(client, [row.id]));
         return { status: 201 as const, body: view };
       });
@@ -237,9 +247,7 @@ export async function ingestFile(
       stored.length = 0;
       // Someone stored the same bytes in this location a moment ago: answer theirs (D177).
       if (pgErrorOf(err)?.constraint === 'files_location_sha_uq') {
-        const late = await withScope(pools.app, scope, (_tx, client) =>
-          answered(client, files, input),
-        );
+        const late = await withScope(pools.app, scope, reuse);
         if (late) return late;
         // The same bytes are here as another member's upload that isn't attached yet, which
         // this caller can't see: nothing to answer with, and nothing to reveal.

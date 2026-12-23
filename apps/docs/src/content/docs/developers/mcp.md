@@ -48,6 +48,7 @@ User-written strings in outputs sit under an `untrusted` key. Lists default to 2
 | `create_place` | write | core |
 | `update_place`, `turn_into_boxes` | write | core |
 | `attach_link` | write | core |
+| `upload_photo` | write | core (MCP only) |
 | `log_reading` | write | core |
 | `link_things`, `unlink_things` | write | core (MCP only) |
 | `log_service` | write | core |
@@ -151,22 +152,27 @@ thing's links with their ids, the first 20, and `links_total` when it has more.
 Paperless links are not among them: adding one asks Paperless through the location's
 connection, which is the app's to use (D248). Both routes are open to a write token too.
 
-**No tool trashes, deletes, merges, transfers ownership, reveals a secret, uploads a file or runs
-SQL** (D58, D63, D124). `packages/mcp/src/tools.test.ts` walks the names and fails on one that
+**No tool trashes, deletes, merges, transfers ownership, reveals a secret or runs SQL**
+(D58, D63, D124). `packages/mcp/src/tools.test.ts` walks the names and fails on one that
 does. `change_lifecycle` changes a thing's lifecycle (any of the ways a thing ends, or back in
 use) through `setLifecycle()` in `apps/server/src/things/service.ts`, the operation behind
 `POST /things/:id/lifecycle`: the thing keeps its record and history, stays out of the Trash, and
 the `thing.lifecycle` event is undoable for 7 days. Like the route, a call replaces the ended
 details: one left out is cleared. An ended price follows the money gate. The route itself is open
-to a write token too. A tool that needs a file, such as a receipt, returns a short link from
-`attach_link` that opens the capture sheet in the web app.
+to a write token too. `attach_link` opens the capture sheet in the web app for photos and documents.
+
+`upload_photo` adds one image to a thing given its UUID or short ID. ChatGPT supplies the
+`photo` file parameter through `openai/fileParams`. Other clients can pass `photo_base64`
+for images up to 675,000 bytes. It uses Kept's file size and image checks, and audits the
+upload and attachment under the connection. Repeating the same photo for the same thing
+returns the existing attachment.
 
 A tool is offered only in locations where its module is on and, for a write tool, where the
 principal may write. `capabilities` lists what each location allows. Roles are checked on every
 call, never cached in a token (D180).
 
 A tool's `doors` say who is offered it: MCP and the in-app assistant, unless it names fewer. The
-Moving mode tools (D251), `change_lifecycle`, `draft_thing`, the furniture template writes, the
+Moving mode tools (D251), `change_lifecycle`, `draft_thing`, `upload_photo`, the furniture template writes, the
 thing link tools and the schedule writes are MCP's only;
 `runTool()` answers `tool_unavailable` at the other door.
 The furniture template tools (#432) call `templates/place-templates.ts`, the Settings form's own

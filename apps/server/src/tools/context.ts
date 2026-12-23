@@ -240,7 +240,7 @@ export async function runTool(
             return null;
           })
         : null;
-    const result = await withScope(ctx.deps.pools.app, scope, async (tx, client) => {
+    const scopedResult = await withScope(ctx.deps.pools.app, scope, async (tx, client) => {
       /** A location that fails eligible(): a 403 when the caller sees it with the tool's
        * modules on (their role can't, as the routes answer), else unavailable. */
       const refuse = (l: ReachableLocation) =>
@@ -297,6 +297,7 @@ export async function runTool(
         requestId: ctx.requestId,
         jobs: ctx.deps.jobs,
         files: ctx.deps.files,
+        uploadPhoto: ctx.deps.uploadPhoto,
         principal: ctx.principal,
         via: ctx.via,
         locale: ctx.locale,
@@ -308,6 +309,7 @@ export async function runTool(
       };
       return handler.run(op, input);
     });
+    const result = typeof scopedResult === 'function' ? await scopedResult() : scopedResult;
     const envelope = ok(result.data, now(), result.nextCursor ?? undefined);
     const opts = result.cursorAt ? { cursorAt: result.cursorAt } : {};
     // A write has committed by now: its answer is shortened, never turned into an error that a

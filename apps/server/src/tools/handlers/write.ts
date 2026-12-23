@@ -906,7 +906,7 @@ export const createPlaceTool: Handler<'create_place'> = {
 };
 
 // ---------------------------------------------------------------------------------------------
-// attach_link (D63): no file over MCP; a link into Kept where the person adds it themself.
+// attach_link (D63): a link into Kept where the person adds a file.
 // ---------------------------------------------------------------------------------------------
 
 /**

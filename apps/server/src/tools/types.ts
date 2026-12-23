@@ -3,6 +3,7 @@ import type { Action, ModuleId, Role } from '@kept/shared';
 import type pg from 'pg';
 import type { Pools } from '../db/pools.js';
 import type { Scope, Tx } from '../db/scope.js';
+import type { uploadPhoto } from '../files/mcp-photo.js';
 import type { ProviderResolver } from '../http/modules.js';
 import type { JobQueue } from '../jobs/queue.js';
 import type { SemanticInput, SemanticPrep } from '../search/semantic.js';
@@ -33,6 +34,7 @@ export type ToolDeps = {
   pools: Pick<Pools, 'app'>;
   jobs: JobQueue | null;
   files: FileStorage | null;
+  uploadPhoto?: ReturnType<typeof uploadPhoto>;
   /** Whether an AI provider resolves in a location (the AI modules follow it, D191). Defaults
    * to kept.ai_provider_resolved(). */
   providerResolved?: ProviderResolver;
@@ -75,6 +77,7 @@ export type Op = {
   requestId: string;
   jobs: JobQueue | null;
   files: FileStorage | null;
+  uploadPhoto?: ReturnType<typeof uploadPhoto> | undefined;
   principal: ToolPrincipal;
   via: ToolVia;
   /** The question's interface language (ToolContext.locale). */
@@ -117,7 +120,11 @@ export type Handler<N extends ToolName> = {
   /** The text this call searches by meaning (search_things, where_is): runTool embeds it
    * before the call's transaction and hands the vectors over as `op.semantic`. */
   meaning?: (input: ToolInput<N>) => string | undefined;
-  run: (op: Op, input: ToolInput<N>) => Promise<HandlerResult<ToolOutput<N>>>;
+  /** File transfers return a continuation so network I/O runs after the scope check commits. */
+  run: (
+    op: Op,
+    input: ToolInput<N>,
+  ) => Promise<HandlerResult<ToolOutput<N>> | (() => Promise<HandlerResult<ToolOutput<N>>>)>;
 };
 
 export type HandlerTable = { [N in ToolName]?: Handler<N> };

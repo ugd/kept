@@ -302,7 +302,7 @@ export type ToolAnnotations = {
   readOnlyHint: boolean;
   destructiveHint: false;
   idempotentHint: boolean;
-  openWorldHint: false;
+  openWorldHint: boolean;
 };
 
 export type ToolDef<I extends z.ZodType = z.ZodType, O extends z.ZodType = z.ZodType> = {
@@ -317,6 +317,8 @@ export type ToolDef<I extends z.ZodType = z.ZodType, O extends z.ZodType = z.Zod
   input: I;
   output: O;
   annotations: ToolAnnotations;
+  /** ChatGPT file inputs populated with a temporary download URL by the host. */
+  mcpFileParams?: readonly string[];
 };
 
 const tool = <I extends z.ZodType, O extends z.ZodType>(
@@ -333,7 +335,7 @@ const tool = <I extends z.ZodType, O extends z.ZodType>(
       readOnlyHint: d.scope === 'read',
       destructiveHint: false as const,
       idempotentHint: d.scope === 'read' || idempotent === true,
-      openWorldHint: false as const,
+      openWorldHint: !!d.mcpFileParams,
     }),
   });
 };
@@ -1395,6 +1397,50 @@ export const TOOL_DEFS = Object.freeze({
     }),
     output: z.object({ url: z.string() }),
   }),
+  upload_photo: tool({
+    name: 'upload_photo',
+    title: 'Upload a photo to a thing',
+    description:
+      'Attach a photo the person asked to add to a thing, using its UUID or short ID. Pass the attached image file or send a small image as base64.',
+    scope: 'write',
+    module: null,
+    since: '1.x',
+    doors: ['mcp'],
+    idempotent: true,
+    mcpFileParams: ['photo'],
+    input: z
+      .strictObject({
+        location_id: locationId,
+        thing_id: idOrCode,
+        photo: z
+          .strictObject({
+            download_url: z.string().url().max(8192),
+            file_id: z.string().min(1).max(256),
+            mime_type: z.string().max(200).optional(),
+            file_name: z.string().max(1024).optional(),
+          })
+          .optional()
+          .describe('The image file attached by the person in ChatGPT'),
+        photo_base64: z
+          .string()
+          .min(4)
+          .max(900_000)
+          .pipe(z.base64())
+          .optional()
+          .describe('Raw base64 for other MCP clients, up to 675,000 decoded bytes'),
+      })
+      .refine((value) => !!value.photo !== !!value.photo_base64, {
+        message: 'Send one attached photo or one base64 photo.',
+        path: ['photo'],
+      }),
+    output: z.object({
+      thing_id: uuid,
+      attachment_id: uuid,
+      file_id: uuid,
+      mime_type: z.string(),
+      bytes: z.number().int().positive(),
+    }),
+  }),
   log_reading: tool({
     name: 'log_reading',
     title: 'Log a reading',
@@ -1954,4 +2000,5 @@ export function isToolName(name: string): name is ToolName {
 }
 
 /** Names no tool may carry (D58, D63, D124): nothing destructive, no secrets, files or SQL. */
-export const FORBIDDEN_TOOL_NAME = /trash|delete|merge|transfer|reveal|upload|sql/;
+export const FORBIDDEN_TOOL_NAME =
+  /^(?!upload_photo$).*(?:trash|delete|merge|transfer|reveal|upload|sql)/;

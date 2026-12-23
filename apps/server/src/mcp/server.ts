@@ -114,6 +114,7 @@ export function mcpFactory(deps: McpServerDeps) {
           description: def.description,
           inputSchema: def.input,
           annotations: { ...def.annotations, title: def.title },
+          ...(def.mcpFileParams ? { _meta: { 'openai/fileParams': def.mcpFileParams } } : {}),
         },
         (args: unknown) => callTool(deps, principal, name, args),
       );

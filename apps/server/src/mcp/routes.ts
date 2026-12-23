@@ -8,11 +8,13 @@ import {
 } from '@modelcontextprotocol/server';
 import type { FastifyRequest } from 'fastify';
 import type pg from 'pg';
+import { uploadPhoto } from '../files/mcp-photo.js';
 import type { KeptApp } from '../http/app.js';
 import type { InventoryDeps } from '../http/routes.js';
 import { readFormerHostnames } from '../labels/former-hosts.js';
 import { hasOAuthProvider, oauthAccessVerifier } from '../oauth/verify.js';
 import { semanticPrep } from '../search/semantic.js';
+import { ImageLimiter } from '../storage/derivatives.js';
 import { mcpVerifier, type OAuthAccessVerifier } from './auth.js';
 import { MCP_BODY_LIMIT, mcpHandler } from './server.js';
 
@@ -105,6 +107,16 @@ export async function mcpRoutes(app: KeptApp, deps: InventoryDeps): Promise<void
         pools,
         jobs: deps.jobs,
         files: deps.files,
+        ...(deps.files
+          ? {
+              uploadPhoto: uploadPhoto({
+                pools,
+                files: deps.files,
+                limiter: new ImageLimiter(deps.files.imageConcurrency),
+                log: deps.log,
+              }),
+            }
+          : {}),
         baseUrl: publicUrl,
         log: deps.log,
         // search_things and where_is search by meaning too, paid by the location's payer.

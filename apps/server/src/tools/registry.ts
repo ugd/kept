@@ -23,6 +23,7 @@ import {
   startMoveTool,
   unpackBoxTool,
 } from './handlers/moving.js';
+import { uploadPhotoTool } from './handlers/photo.js';
 import {
   createPlaceTemplateTool,
   listPlaceTemplatesTool,
@@ -87,6 +88,7 @@ const HANDLERS: HandlerTable = {
   create_place_template: createPlaceTemplateTool,
   update_place_template: updatePlaceTemplateTool,
   attach_link: attachLink,
+  upload_photo: uploadPhotoTool,
   log_reading: logReading,
   // 1.x (#631): a thing's links to other things, MCP only.
   link_things: linkThingsTool,

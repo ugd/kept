@@ -117,11 +117,13 @@ Things that stop a connector:
 - **It sees only the locations you picked**, and in each only the tools for the parts of Kept
   that location has on. Where your role hides values, they're hidden from the app too.
 - **Changes apply at once and are listed under Recent changes by connections** on the Connections
-  page, with **Undo for 7 days**. Undo refuses when the field has changed since.
+  page. Where a change supports **Undo**, it is available for 7 days and refuses when the field has
+  changed since.
 - **There is nothing destructive to call.** No tool deletes, trashes, merges, transfers ownership,
-  reveals a secret field, uploads a file or runs a query of its own.
-- **Files go through you.** `attach_link` gives the app a link that opens Kept's capture sheet;
-  you add the photo or receipt there, signed in.
+  reveals a secret field or runs a query of its own.
+- **Photo uploads.** Attach a photo in ChatGPT and ask it to add the image to a specific thing.
+  `upload_photo` requires a connection with write access and permission to add attachments.
+  `attach_link` opens Kept's capture sheet for photos, receipts and other documents.
 - **Limits per token**: 120 reads and 30 changes a minute. Answers are short and paged, 20 items
   unless the app asks for more, up to 200.
 - **Text people wrote is marked as untrusted.** Names and notes reach the app under an `untrusted`
@@ -158,6 +160,7 @@ higher. The part of Kept a tool needs is the name under **What to track**.
 | `create_place_template` | change | | Add a furniture template with the fields of **Settings → Account → Templates → Furniture**, or copy one with `from` (a built-in or yours, by id or name), giving only what differs; a copy keeps the picture. Owners and admins of every location it is shared with. The answer's `attach_link` opens it in Kept to add its picture. Undo in Kept for 7 days. |
 | `update_place_template` | change | | Change one of your furniture templates, by id or name, as its form does, or remove its picture. Furniture already made from it stays as it is. Undo in Kept for 7 days. |
 | `attach_link` | change | | A link that opens Kept's capture sheet to add a photo, receipt or document. |
+| `upload_photo` | change | | Upload a photo directly to an existing thing by UUID or short ID. |
 | `log_reading` | change | | Record a meter reading: odometer, hours, electricity. |
 | `link_things` | change | | Link a thing to another of the same location, as its **Links** do: an accessory, spare part or consumable for it, bundled with it, replacing it, or related. `get_thing` lists a thing's links with their ids. Undo for 7 days. |
 | `unlink_things` | change | | Remove a link, by its id or by the two things and the kind; both things stay as they are. Undo for 7 days. Paperless links are made in the app only. |

@@ -33,6 +33,7 @@ const TABLE: Record<
   mark_seen: ['write', null, 6],
   create_place: ['write', null, 6],
   attach_link: ['write', null, 6],
+  upload_photo: ['write', null, '1.x'],
   log_reading: ['write', null, 6],
   lend_thing: ['write', 'lending', 4],
   return_thing: ['write', 'lending', 4],
@@ -91,13 +92,14 @@ const MCP_ONLY = [
   'create_schedule',
   'update_schedule',
   'draft_thing',
+  'upload_photo',
 ];
 
 describe('TOOL_DEFS', () => {
   it('is exactly the plan’s table: scope, module and step', () => {
     expect(Object.keys(TOOL_DEFS).sort()).toEqual(Object.keys(TABLE).sort());
     for (const [name, d] of defs) expect([d.scope, d.module, d.since]).toEqual(TABLE[name]);
-    expect(TOOL_NAMES).toHaveLength(47);
+    expect(TOOL_NAMES).toHaveLength(48);
   });
 
   it('offers every tool at both doors but Moving mode’s, change_lifecycle, the template writes, thing links, the schedule writes and draft_thing, which only MCP is offered', () => {
@@ -265,10 +267,11 @@ describe('TOOL_DEFS', () => {
     expect(TOOL_DEFS.update_schedule.annotations.destructiveHint).toBe(false);
   });
 
-  it('has no tool that trashes, deletes, merges, transfers, reveals, uploads or runs SQL', () => {
+  it('allows the photo upload and forbids general uploads and destructive tools', () => {
     for (const name of TOOL_NAMES) expect(name).not.toMatch(FORBIDDEN_TOOL_NAME);
     expect('trash_thing').toMatch(FORBIDDEN_TOOL_NAME);
     expect('reveal_secret').toMatch(FORBIDDEN_TOOL_NAME);
+    expect('upload_file').toMatch(FORBIDDEN_TOOL_NAME);
   });
 
   it('keys each entry by its own name, snake_case, frozen', () => {
@@ -286,11 +289,11 @@ describe('TOOL_DEFS', () => {
     for (const [, d] of defs) if (d.module) expect(MODULE_IDS).toContain(d.module);
   });
 
-  it('annotates reads read-only and nothing destructive or open-world', () => {
+  it('annotates reads read-only and identifies external photo downloads', () => {
     for (const [, d] of defs) {
       expect(d.annotations.readOnlyHint).toBe(d.scope === 'read');
       expect(d.annotations.destructiveHint).toBe(false);
-      expect(d.annotations.openWorldHint).toBe(false);
+      expect(d.annotations.openWorldHint).toBe(d.name === 'upload_photo');
       if (d.scope === 'read') expect(d.annotations.idempotentHint).toBe(true);
     }
     expect(TOOL_DEFS.mark_seen.annotations.idempotentHint).toBe(true);
