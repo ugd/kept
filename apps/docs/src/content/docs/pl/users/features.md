@@ -22,7 +22,7 @@ modułu.
   ręcznie, żeby Dodawanie podsuwało lokalizację, w której jesteś.
 - **[Ikona lokalizacji](/pl/users/locations/#ikona-lokalizacji)**: osobna dla każdej lokalizacji, spośród
   ikon używanych przez typy, w menu, na ekranie Start i na każdej liście. Bez niej widać ikonę
-  rodzaju lokalizacji.
+  rodzaju lokalizacji. Każde miejsce też może mieć własną.
 - **[Meble z przegródkami](/pl/users/locations/#meble-z-przegródkami)**: regał z
   przegródkami albo komoda, a każda przegródka to osobne miejsce. Obróć mebel na bok, zmień jego
   rozkład, scal albo podziel przegródki; ich etykiety dalej działają. Przegródki możesz też dodać do
@@ -54,7 +54,8 @@ modułu.
 - **[Upuść, żeby dodać](/pl/users/photos-paperwork/)**: przeciągnij zdjęcia i pliki na stronę
   przedmiotu; zdjęcia trafiają do jego zdjęć, inne pliki do Dokumentów.
 - **[Zakupy](/pl/users/things/)**: kiedy i gdzie przedmiot został kupiony, cena, suma i podatek z
-  paragonu oraz jego paragony, edytowane ze strony przedmiotu.
+  paragonu oraz jego paragony, edytowane ze strony przedmiotu. Nowy sklep dodasz,
+  wpisując jego nazwę.
 - **[Twoja kolejność](/pl/users/locations/)**: ułóż miejsca wewnątrz miejsca i piętra lokalizacji
   w wybranej kolejności: przeciągnij je albo użyj strzałek w górę i w dół obok każdego z nich. Mapa
   układa piętra w tej kolejności.

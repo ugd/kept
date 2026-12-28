@@ -12,6 +12,10 @@
  * With `onClear` (#575) a clear (×) shows while the box holds something: it calls `onClear` (the
  * owner empties its choice), empties the text, keeps the focus in the box and opens the whole list,
  * so the next keystrokes search for a new choice.
+ *
+ * With `selectionMode="multiple"` the list stays open while several are chosen, and choosing a row
+ * again takes it off. Only a click, or Enter on a highlighted row, does that: Tab leaves the choices
+ * as they are, and Enter after typing only ever adds (#820).
  */
 import { useLingui } from '@lingui/react/macro';
 import { type ReactNode, type Ref, useContext, useEffect, useMemo, useRef } from 'react';
@@ -154,24 +158,49 @@ function BoxInput({
       }}
       onKeyDownCapture={(e) => {
         freshFocus.current = false;
+        // Escape with nothing chosen: a box whose text its owner holds keeps it, and React Aria
+        // takes the text for new typing and opens the list again.
+        if (showsChoice && e.key === 'Escape' && state?.isOpen && state.selectedKey == null)
+          state.setInputValue('');
+        const several = state?.selectionManager.selectionMode === 'multiple';
+        // React Aria's Tab chooses the highlighted row on the way out. Among several choices that
+        // would take off the one just chosen, or add one the pointer only passed over.
+        if (several && e.key === 'Tab' && state.isOpen) state.selectionManager.setFocusedKey(null);
         // Before React Aria reads Enter: with nothing highlighted it would only close the list and
         // put the old text back. The whole list, opened by a click, has nothing typed to match.
         if (!showsChoice || e.key !== 'Enter' || e.nativeEvent.isComposing || !state) return;
         const typed = state.inputValue.trim();
-        const hasChoice = state.selectedItem != null && typed === state.selectedItem.textValue;
+        const hasChoice =
+          !several && state.selectedItem != null && typed === state.selectedItem.textValue;
         let key = state.isOpen ? state.selectionManager.focusedKey : null;
         if (state.isOpen && key == null && typed !== '' && !hasChoice) {
           // Prefer the exact match, then the first real row, never a synthetic create option.
           const rows = [...state.collection].filter((n) => n.type === 'item');
-          const pick =
-            rows.find((n) => collator.compare(n.textValue, typed) === 0) ??
-            rows.find((n) => !synthetic.has(n.key));
+          const exact =
+            rows.find((n) => n.textValue === typed) ??
+            rows.find((n) => collator.compare(n.textValue, typed) === 0);
+          // With several choices, add directly so the typed row is not left highlighted and
+          // toggled off by the next Enter.
+          if (several) {
+            e.preventDefault();
+            e.stopPropagation();
+            const { selectionManager } = state;
+            const isFree = (n: (typeof rows)[number]) =>
+              selectionManager.canSelectItem(n.key) && !selectionManager.isSelected(n.key);
+            const add = exact ?? rows.find((n) => !synthetic.has(n.key) && isFree(n));
+            if (!add) return;
+            if (isFree(add)) selectionManager.toggleSelection(add.key);
+            else if (!selectionManager.isSelected(add.key)) return;
+            state.setInputValue('');
+            return;
+          }
+          const pick = exact ?? rows.find((n) => !synthetic.has(n.key));
           if (pick) {
             key = pick.key;
             state.selectionManager.setFocusedKey(key);
           }
         }
-        if (onConfirmChoice) {
+        if (onConfirmChoice && !several) {
           e.preventDefault();
           // React Aria commits the highlighted option during the rest of this key event.
           if (key != null || hasChoice) requestAnimationFrame(onConfirmChoice);

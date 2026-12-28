@@ -1180,7 +1180,7 @@ export const TOOL_DEFS = Object.freeze({
     name: 'update_place',
     title: 'Change a place',
     description:
-      'Change a place: name, kind, parent, fields, rack, order. `move` steps it. Furniture: `turn`, `layout` (only adds), `renumber` with them; `template` (key, id, name) adds compartments.',
+      'Change a place: name, kind, icon, parent, fields, rack, order. `move` steps it. Furniture: `turn`, `layout` (only adds), `renumber` with them; `template` (key, id, name) adds compartments.',
     scope: 'write',
     module: null,
     since: '1.x',
@@ -1195,6 +1195,16 @@ export const TOOL_DEFS = Object.freeze({
               .string()
               .max(40)
               .describe(`A place kind: ${BUILTIN_PLACE_KINDS.join(', ')} or the account’s own`),
+            // Checked here, so the assistant hears of a bad one before it shows a card; as a
+            // refinement, its pattern isn't sent to the model.
+            icon: z
+              .string()
+              .max(60)
+              .refine((v) => /^(lucide|tabler|kept):[a-z0-9-]+$/.test(v), {
+                error: '`lucide:` and an icon’s name, like lucide:bed-double, or null.',
+              })
+              .nullable()
+              .describe('`lucide:<name>`; null: its kind’s'),
             parent_id: idOrCode.nullable().describe('null: the top of the location'),
             child_order: z.enum(CHILD_ORDERS).describe('`name`: A to Z; `custom`: their own order'),
             custom: z

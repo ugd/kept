@@ -17,6 +17,7 @@ un luogo le attiva in **Impostazioni del luogo → Cosa monitorare**
   scritta a mano, perché Acquisisci suggerisca il luogo in cui sei.
 - **[L’icona di un luogo](/it/users/locations/#la-sua-icona)**: una per ogni luogo, tra le icone
   dei tipi, nel menu, nella Home e in ogni elenco. Senza, quella del tipo.
+  Anche ogni posto può avere la sua.
 - **[Mobili con scomparti](/it/users/locations/#mobili-con-vani)**: una scaffalatura a cubi o
   un cassettone, ogni scomparto è un posto a sé. Giralo di lato, cambiane la disposizione, unisci o dividi gli
   scomparti; le loro etichette continuano a funzionare. Puoi anche aggiungere vani a un posto che hai già. I tuoi modelli hanno un'immagine, un link al prodotto e le misure esterne; copiane uno o lascia che lo crei un'app AI.
@@ -40,7 +41,7 @@ un luogo le attiva in **Impostazioni del luogo → Cosa monitorare**
   libreria di documenti; i file mantengono un nome che scegli tu; scegli la foto di copertina e l'ordine. Modulo: Ricevute e garanzie, Documenti.
 - **[Rilascia per aggiungere](/it/users/photos-paperwork/)**: trascina foto e file sulla pagina di un oggetto; le foto vanno tra le sue foto, gli altri file in Documenti.
 - **[Acquisti](/it/users/things/)**: quando e dove un oggetto è stato comprato, il prezzo, il totale e
-  le tasse della ricevuta, e le sue ricevute, modificabili dalla pagina dell'oggetto.
+  le tasse della ricevuta, e le sue ricevute, modificabili dalla pagina dell'oggetto. Un negozio nuovo si aggiunge mentre lo scrivi.
 - **[Il tuo ordine](/it/users/locations/)**: metti i posti dentro un posto, e i piani di un luogo, nell'ordine che scegli: trascinali, oppure usa le frecce su e giù accanto a ciascuno. La mappa impila i piani in quell'ordine.
 - **[Foto di copertina dei posti](/it/users/locations/)**: una stanza, un mobile o uno scomparto
   mostra la propria foto nella griglia, nella ricerca e sulla mappa.

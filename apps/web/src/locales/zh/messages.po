@@ -59,6 +59,14 @@ msgstr "“{0}”"
 msgid "“{clash}” is already a field of this type, one it inherits from, or one below it. Pick another key."
 msgstr "「{clash}」已是此类型、其父类型或子类型的字段。请更换其他键名。"
 
+#: src/components/things/pickers.tsx
+msgid "“{typed}” isn't saved yet. Choose it in the list, or clear the box."
+msgstr "「{typed}」尚未保存。请在列表中选择，或清空此字段。"
+
+#: src/components/things/edit-form.tsx
+msgid "“{value}” is no longer a choice. Remove it to save."
+msgstr "「{value}」已不是可选项。请移除后再保存。"
+
 #. placeholder {0}: c.seen
 #: src/components/inbox/currency-item.tsx
 msgid "“<0>{0}</0>” can mean more than one currency. Which was it?"
@@ -6944,8 +6952,8 @@ msgid "Change the mailbox"
 msgstr "更换邮箱"
 
 #: src/routes/_app/p.$id.tsx
-msgid "Change the name or the kind of place"
-msgstr "更改名称或位置类型"
+msgid "Change the name, kind or icon"
+msgstr "更改名称、类型或图标"
 
 #: src/components/templates/place-template-list.tsx
 msgid "Change the picture"
@@ -13419,6 +13427,7 @@ msgstr "我已将它保存在其他地方"
 msgid "I've saved them"
 msgstr "我已保存"
 
+#: src/assistant/confirm-card.tsx
 #: src/components/history/labels.ts
 #: src/components/registries/icon-choice.tsx
 #: src/routes/_app/settings.location.$id.general.tsx
@@ -19560,6 +19569,11 @@ msgstr "尚未下载"
 msgid "Not encrypted"
 msgstr "未加密"
 
+#: src/components/places/move-picker.tsx
+#: src/components/things/pickers.tsx
+msgid "Not every box is listed. Search by name to find the others."
+msgstr "此处未列出所有收纳箱。可按名称搜索其余的收纳箱。"
+
 #: src/components/notifications/settings/calendar.tsx
 msgid "Not fetched yet"
 msgstr "尚未获取"
@@ -20666,8 +20680,8 @@ msgid "Only a consumable can have quantity 0; kept in the notes."
 msgstr "只有耗材的数量可以为 0；已保留在备注中。"
 
 #: src/components/ai/data-use-note.tsx
-msgid "Only a copy of the photo with location and camera data removed, never the original. The fixed instructions and your location's languages. For the assistant, your question and the inventory it looks up, within your role. Never secret fields."
-msgstr "仅发送移除位置和相机数据的照片副本，绝不发送原图。同时包含固定提示词和你的空间语言。使用 AI 助手时，还会包含你的提问及其在你的权限范围内检索到的库存，但绝不包含私密字段。"
+msgid "Only a copy of the photo with location and camera data removed, never the original. The fixed instructions, your location's languages, and the names of your types and tags. For the assistant, your question and the inventory it looks up, within your role. Never secret fields."
+msgstr "仅发送移除位置和相机数据的照片副本，绝不发送原图。同时包含固定提示词、你的空间语言，以及你的类型和分类标签的名称。使用 AI 助手时，还会包含你的提问及其在你的权限范围内检索到的库存，但绝不包含私密字段。"
 
 #: src/components/ai/call-detail.tsx
 msgid "Only a copy with the location and camera data removed. Kept never keeps it."
@@ -23915,6 +23929,7 @@ msgid "Remove {roomName}"
 msgstr "移除 {roomName}"
 
 #: src/components/codes/own-codes.tsx
+#: src/components/things/choices-input.tsx
 msgid "Remove {value}"
 msgstr "移除 {value}"
 
@@ -27896,6 +27911,7 @@ msgstr "将 {title} 移出本次搬家？"
 #: src/components/capture/file-fallback.tsx
 #: src/components/places/cover.tsx
 #: src/components/scan/scan-photos.tsx
+#: src/components/things/upload.tsx
 #: src/map/floor-plan/start-sheet.tsx
 msgid "Take a photo"
 msgstr "拍照"
@@ -31400,11 +31416,8 @@ msgstr "取消置顶 {name}"
 #: src/components/places/unplaced-sort.tsx
 #: src/components/scan/session/summary.tsx
 #: src/components/scan/where-picker.tsx
-#: src/components/schedules/schedule-sheet.tsx
 #: src/components/sharelinks/list.tsx
 #: src/components/sharelinks/shared-view.tsx
-#: src/components/sheet/sheet-view.tsx
-#: src/components/things/pickers.tsx
 #: src/routes/_app/locations.new.tsx
 #: src/routes/_app/p.$id.tsx
 #: src/routes/s.$token.tsx
@@ -31474,6 +31487,7 @@ msgid "Until you enter a code from the new app, your current app keeps working. 
 msgstr "在输入新验证器应用的验证码之前，你当前的验证器仍可正常使用。关闭此窗口不会做出任何更改。"
 
 #: src/components/places/contents-list.tsx
+#: src/components/places/labels.ts
 #: src/components/places/move-picker.tsx
 #: src/components/places/thing-drag.tsx
 #: src/components/places/tree.tsx
@@ -31735,6 +31749,8 @@ msgstr "请输入打印机附近运行的桥接服务的地址。Kept 服务器�
 msgid "Use the arrow keys to move between points."
 msgstr "使用方向键在各数据点之间移动。"
 
+#: src/assistant/confirm-card.tsx
+#: src/routes/_app/p.$id.tsx
 #: src/routes/_app/settings.location.$id.general.tsx
 msgid "Use the kind's icon"
 msgstr "使用类型的图标"

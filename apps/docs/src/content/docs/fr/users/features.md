@@ -17,6 +17,7 @@ un lieu les active dans **Paramètres du lieu → Ce que vous suivez**
   saisie, pour que la capture propose le lieu où vous êtes.
 - **[L’icône d’un lieu](/fr/users/locations/#son-icône)** : une pour chaque lieu, parmi les
   icônes des types, dans le menu, sur l’accueil et dans chaque liste. Sans icône, celle du type.
+  Chaque emplacement peut aussi avoir la sienne.
 - **[Meubles avec compartiments](/fr/users/locations/#mobilier-à-compartiments)** : une étagère cube ou
   une commode, chaque compartiment est un emplacement à part. Tournez-le sur le côté, changez sa disposition, fusionnez ou scindez
   des compartiments ; leurs étiquettes restent fonctionnelles. Vous pouvez aussi ajouter des compartiments à un emplacement que vous avez déjà. Vos modèles ont une image, un lien produit et des dimensions extérieures ; copiez-en un, ou laissez une application IA le créer.
@@ -41,7 +42,7 @@ un lieu les active dans **Paramètres du lieu → Ce que vous suivez**
   bibliothèque de documents ; les fichiers gardent un nom que vous choisissez ; vous choisissez la photo de couverture et l'ordre. Module : Reçus et garanties, Documents.
 - **[Déposer pour ajouter](/fr/users/photos-paperwork/)** : faites glisser photos et fichiers sur la page d'un objet ; les photos vont dans ses photos, les autres fichiers dans Documents.
 - **[Achats](/fr/users/things/)** : quand et où un objet a été acheté, le prix, le total et la taxe du
-  reçu, et ses reçus, modifiés depuis la page de l'objet.
+  reçu, et ses reçus, modifiés depuis la page de l'objet. Une nouvelle boutique s'ajoute en la saisissant.
 - **[Votre propre ordre](/fr/users/locations/)** : placez les emplacements d'un emplacement, et les étages d'un lieu, dans l'ordre que vous choisissez : faites-les glisser, ou utilisez les flèches haut et bas à côté de chacun. La carte empile les étages dans cet ordre.
 - **[Photos de couverture des emplacements](/fr/users/locations/)** : une pièce, un meuble ou un
   compartiment affiche sa propre photo dans la grille, dans la recherche et sur la carte.

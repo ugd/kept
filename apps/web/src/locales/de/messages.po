@@ -59,6 +59,14 @@ msgstr "„{0}“"
 msgid "“{clash}” is already a field of this type, one it inherits from, or one below it. Pick another key."
 msgstr "„{clash}“ ist bereits ein Feld dieses Typs, eines Typs, von dem er erbt, oder eines Typs darunter. Wähle einen anderen Schlüssel."
 
+#: src/components/things/pickers.tsx
+msgid "“{typed}” isn't saved yet. Choose it in the list, or clear the box."
+msgstr "„{typed}“ ist noch nicht gespeichert. Wähle es in der Liste aus oder leere das Feld."
+
+#: src/components/things/edit-form.tsx
+msgid "“{value}” is no longer a choice. Remove it to save."
+msgstr "„{value}“ steht nicht mehr zur Auswahl. Entferne es, um zu speichern."
+
 #. placeholder {0}: c.seen
 #: src/components/inbox/currency-item.tsx
 msgid "“<0>{0}</0>” can mean more than one currency. Which was it?"
@@ -6944,8 +6952,8 @@ msgid "Change the mailbox"
 msgstr "Postfach ändern"
 
 #: src/routes/_app/p.$id.tsx
-msgid "Change the name or the kind of place"
-msgstr "Namen oder Ortsart ändern"
+msgid "Change the name, kind or icon"
+msgstr "Namen, Art oder Symbol ändern"
 
 #: src/components/templates/place-template-list.tsx
 msgid "Change the picture"
@@ -13419,6 +13427,7 @@ msgstr "Ich habe es woanders verwahrt"
 msgid "I've saved them"
 msgstr "Ich habe sie gespeichert"
 
+#: src/assistant/confirm-card.tsx
 #: src/components/history/labels.ts
 #: src/components/registries/icon-choice.tsx
 #: src/routes/_app/settings.location.$id.general.tsx
@@ -19560,6 +19569,11 @@ msgstr "Noch nicht heruntergeladen"
 msgid "Not encrypted"
 msgstr "Nicht verschlüsselt"
 
+#: src/components/places/move-picker.tsx
+#: src/components/things/pickers.tsx
+msgid "Not every box is listed. Search by name to find the others."
+msgstr "Nicht alle Kisten sind aufgeführt. Suche nach dem Namen, um die anderen zu finden."
+
 #: src/components/notifications/settings/calendar.tsx
 msgid "Not fetched yet"
 msgstr "Noch nicht abgerufen"
@@ -20666,8 +20680,8 @@ msgid "Only a consumable can have quantity 0; kept in the notes."
 msgstr "Nur Verbrauchsgüter können die Menge 0 haben; in den Notizen behalten."
 
 #: src/components/ai/data-use-note.tsx
-msgid "Only a copy of the photo with location and camera data removed, never the original. The fixed instructions and your location's languages. For the assistant, your question and the inventory it looks up, within your role. Never secret fields."
-msgstr "Nur eine Kopie des Fotos ohne Orts- und Kameradaten, nie das Original. Die festen Anweisungen und die Sprachen Ihres Orts. Für den Assistenten Ihre Frage und das Inventar, das er nachschlägt, im Rahmen Ihrer Rolle. Nie geheime Felder."
+msgid "Only a copy of the photo with location and camera data removed, never the original. The fixed instructions, your location's languages, and the names of your types and tags. For the assistant, your question and the inventory it looks up, within your role. Never secret fields."
+msgstr "Nur eine Kopie des Fotos ohne Orts- und Kameradaten, nie das Original. Die festen Anweisungen, die Sprachen Ihres Orts und die Namen Ihrer Typen und Schlagwörter. Für den Assistenten Ihre Frage und das Inventar, das er nachschlägt, im Rahmen Ihrer Rolle. Nie geheime Felder."
 
 #: src/components/ai/call-detail.tsx
 msgid "Only a copy with the location and camera data removed. Kept never keeps it."
@@ -23915,6 +23929,7 @@ msgid "Remove {roomName}"
 msgstr "{roomName} entfernen"
 
 #: src/components/codes/own-codes.tsx
+#: src/components/things/choices-input.tsx
 msgid "Remove {value}"
 msgstr "{value} entfernen"
 
@@ -27896,6 +27911,7 @@ msgstr "{title} aus dem Umzug nehmen?"
 #: src/components/capture/file-fallback.tsx
 #: src/components/places/cover.tsx
 #: src/components/scan/scan-photos.tsx
+#: src/components/things/upload.tsx
 #: src/map/floor-plan/start-sheet.tsx
 msgid "Take a photo"
 msgstr "Foto aufnehmen"
@@ -31400,11 +31416,8 @@ msgstr "{name} lösen"
 #: src/components/places/unplaced-sort.tsx
 #: src/components/scan/session/summary.tsx
 #: src/components/scan/where-picker.tsx
-#: src/components/schedules/schedule-sheet.tsx
 #: src/components/sharelinks/list.tsx
 #: src/components/sharelinks/shared-view.tsx
-#: src/components/sheet/sheet-view.tsx
-#: src/components/things/pickers.tsx
 #: src/routes/_app/locations.new.tsx
 #: src/routes/_app/p.$id.tsx
 #: src/routes/s.$token.tsx
@@ -31474,6 +31487,7 @@ msgid "Until you enter a code from the new app, your current app keeps working. 
 msgstr "Bis du einen Code aus der neuen App eingibst, funktioniert deine bisherige App weiter. Schließ das hier, und nichts ändert sich."
 
 #: src/components/places/contents-list.tsx
+#: src/components/places/labels.ts
 #: src/components/places/move-picker.tsx
 #: src/components/places/thing-drag.tsx
 #: src/components/places/tree.tsx
@@ -31735,6 +31749,8 @@ msgstr "Verwende die Adresse des Dienstes in der Nähe des Druckers. Der Kept-Se
 msgid "Use the arrow keys to move between points."
 msgstr "Mit den Pfeiltasten zwischen den Punkten wechseln."
 
+#: src/assistant/confirm-card.tsx
+#: src/routes/_app/p.$id.tsx
 #: src/routes/_app/settings.location.$id.general.tsx
 msgid "Use the kind's icon"
 msgstr "Symbol der Art verwenden"

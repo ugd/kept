@@ -516,6 +516,9 @@ export type PlaceNode = {
   name: string;
   kindKey: string;
   icon: IconRef | null;
+  /** Its kind's icon where the kind is the account's own; null (or missing, from the phone's copy)
+   * for a built-in, which the app draws itself. */
+  kindIcon?: IconRef | null;
   sort: number;
   isUnplaced: boolean;
   /** The primary short ID: the place's `/p/<short-id>` address (D208); null until one exists. */
@@ -555,6 +558,7 @@ export type PlaceFoldsChange = { fold: string[]; open: string[] };
  */
 export type PathStep = {
   id: string;
+  /** '' for a box with no name yet: show a step through `usePlaceName`. */
   name: string;
   kind: 'place' | 'container';
   isUnplaced: boolean;
@@ -580,6 +584,9 @@ export type PlaceView = {
   name: string;
   kindKey: string;
   icon: IconRef | null;
+  /** Its kind's icon where the kind is the account's own; null (or missing, from the phone's copy)
+   * for a built-in, which the app draws itself. */
+  kindIcon?: IconRef | null;
   isUnplaced: boolean;
   /** How the places inside it are ordered: A to Z (the default) or its own order. */
   childOrder: ChildOrder;
@@ -1447,6 +1454,9 @@ export type PlaceResult = {
   name: string;
   kindKey: string;
   icon: IconRef | null;
+  /** Its kind's icon where the kind is the account's own; null (or missing, from the phone's copy)
+   * for a built-in, which the app draws itself. */
+  kindIcon?: IconRef | null;
   path: PathStep[];
   /** #484: found by a unit's address (`RACK1-U12`): the rack opens at this unit. */
   unit?: number;

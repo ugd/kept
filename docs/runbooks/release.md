@@ -247,14 +247,25 @@ pull request.
    ```
 
 **The release page** (`scripts/release/compose-notes.mjs`, run by `release.yml`'s "The GitHub
-release" step) is, in order: **Highlights** (from the section); **What's changed**, the
+release" step) is, in order: **Highlights** (from the section, each with its picture from the tag's
+`apps/web/public/whats-new/X.Y.Z/`; a clip shows its still); **What's changed**, the
 user-facing groups, then Documentation and Behind the scenes (features and fixes on an internal
 scope: `e2e`, `test`, `ci`, `release`, `build`, `deps-dev`) folded in `<details>`; **Upgrade**, the
 image on GHCR and Docker Hub, Compose, the chart, and whether the database changes (a migration
 `.sql` added or changed since the previous tag); **Contributors**, the section's @handles, from which
 GitHub draws the avatars; the **Full changelog** compare link; and the whole release record,
-folded. `docs/releases/X.Y.Z.md` stays the record alone. `discord.yml` posts the Highlights (or,
-without them, What's changed without the folded parts). Preview it before tagging:
+folded. `docs/releases/X.Y.Z.md` stays the record alone. `discord.yml` posts one
+card (`scripts/release/discord-post.mjs`): each highlight's title and first sentence with its
+picture or clip under it (or, without highlights, a short list of what changed), so **the first
+sentence of a highlight has to say it all**. Preview the words before tagging; it posts nothing:
+
+```sh
+echo '{"name":"Kept X.Y.Z","url":"https://github.com/keptinventory/kept/releases","isPrerelease":false}' >.tmp/release.json
+node scripts/release/discord-post.mjs --version X.Y.Z --changelog CHANGELOG.md --release .tmp/release.json \
+  --media apps/web/public/whats-new/X.Y.Z --role 0 --out .tmp/discord
+```
+
+Preview the page before tagging:
 
 ```sh
 node scripts/release/compose-notes.mjs --version X.Y.Z --from vPREVIOUS --section <(awk '/^## X.Y.Z /{on=1;print;next} on&&/^## /{exit} on' CHANGELOG.md) \
@@ -364,7 +375,7 @@ exercise the later stages meanwhile, a dry run (never a release) can smoke with 
 |---|---|---|
 | preflight (workflow) | signing half set up, an unsigned `1.0.0`+, the GitHub release exists | Finish W1 (or undo it, before 1.0); delete the stray release, or release the next version |
 | preconditions | "already published", "not newer than", "not on origin/main" | Release the next version; push `main` before the tag (W4) |
-| build | `ERR_PNPM_BROKEN_METADATA_JSON` / a registry timeout in an install (mostly the laptop's emulated amd64) | Retried once automatically; else re-run the workflow (or, on the laptop, run again on a quieter machine) |
+| build | `ERR_PNPM_BROKEN_METADATA_JSON` / a registry timeout in an install (mostly the laptop's emulated amd64), or a download that breaks off or comes back wrong (`digest mismatch`) | Retried once automatically; else re-run the workflow (or, on the laptop, run again on a quieter machine) |
 | build, push | `denied` / `permission_denied` from ghcr.io | W3: the package isn't linked to the repository; give it Write in "Manage Actions access" |
 | verify | `/readyz` not 200 in time | The workflow allows 180 s (native); on the laptop, amd64 is emulated: `KEPT_RELEASE_BOOT_TIMEOUT=600`. The smoke's log is `smoke-<arch>.log` in the work directory (`.tmp/release/X.Y.Z/`); the build job prints its last 30 lines |
 | publish, join | "the joined index has linux/… but the build job smoked …" | Never expected (imagetools copies manifests as they are). Re-run all jobs; if it repeats, release from the laptop and report it |

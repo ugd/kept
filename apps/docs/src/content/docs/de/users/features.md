@@ -17,6 +17,7 @@ ein Standort schaltet sie ein unter **Standorteinstellungen → Was erfasst wird
   eingetippt, damit Erfassen den Standort vorschlägt, an dem du bist.
 - **[Das Symbol eines Standorts](/de/users/locations/#sein-symbol)**: eines je Standort, aus den
   Symbolen der Typen, im Menü, auf der Startseite und in jeder Liste. Ohne eigenes das der Art.
+  Auch jeder Ort kann ein eigenes haben.
 - **[Möbel mit Fächern](/de/users/locations/#möbel-mit-fächern)**: ein Würfelregal oder
   eine Kommode, jedes Fach ist ein eigener Ort. Drehe es auf die Seite, ändere seine Aufteilung, führe Fächer zusammen oder teile sie, oder gib einem vorhandenen Ort Fächer;
   ihre Etiketten funktionieren weiter. Eigene Vorlagen haben ein Bild, einen Produktlink und Außenmaße; kopiere eine, oder lass eine KI-App sie anlegen.
@@ -41,7 +42,8 @@ ein Standort schaltet sie ein unter **Standorteinstellungen → Was erfasst wird
 - **[Ablegen zum Hinzufügen](/de/users/photos-paperwork/)**: Fotos und Dateien auf die Seite eines
   Gegenstands ziehen; Fotos kommen zu seinen Fotos, andere Dateien in die Unterlagen.
 - **[Käufe](/de/users/things/)**: wann und wo ein Gegenstand gekauft wurde, der Preis, Gesamtbetrag und Steuer des Belegs
-  und seine Belege, bearbeitbar von der Seite des Gegenstands.
+  und seine Belege, bearbeitbar von der Seite des Gegenstands. Ein neues
+  Geschäft fügst du beim Eintippen hinzu.
 - **[Eigene Reihenfolge](/de/users/locations/)**: die Orte in einem Ort und die Etagen eines Standorts in die Reihenfolge bringen, die du willst: zieh sie, oder nimm die Pfeile nach oben und unten neben jedem. Die Karte stapelt die Etagen in dieser Reihenfolge.
 - **[Titelbilder für Orte](/de/users/locations/)**: ein Raum, ein Möbelstück oder ein Fach zeigt
   sein eigenes Foto im Raster, in der Suche und auf der Karte.

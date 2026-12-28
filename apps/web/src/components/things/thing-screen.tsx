@@ -24,6 +24,7 @@ import { ChevronStartIcon, LinkIcon, PencilIcon } from '@/components/icons';
 import { ErrorState, LinkButton, LoadingRows, Page, Pill } from '@/components/page';
 import { usePlaceTreeBeside } from '@/components/page-aside';
 import { usePlaceTree } from '@/components/places/api';
+import { usePlaceName } from '@/components/places/labels';
 import { PlacesPanel, PlaceTree } from '@/components/places/tree';
 import { ShareLinkSheet } from '@/components/sharelinks/share-sheet';
 import { SaveAsTemplateSheet } from '@/components/templates/template-sheet';
@@ -40,11 +41,10 @@ import {
   vehicleTabOrder,
 } from '@/components/vehicles/vehicle-tabs';
 import { addressOf, locationAddress } from '@/lib/address';
-import { hashHref } from '@/lib/base-path';
 import { isolate } from '@/lib/bidi';
 import { useFormat } from '@/lib/format';
 import { useLocationName } from '@/lib/labels';
-import { cn } from '@/lib/utils';
+import { useAddressSheet } from '@/lib/use-address-sheet';
 import { ActionMenu, type SheetName, useCopyLink, useRunAction } from './action-menu';
 import { ContentsSection } from './contents';
 import { makeCtx, ThingProvider, useThingCtx } from './context';
@@ -68,6 +68,7 @@ import { MoveSheet } from './move-sheet';
 import { Overview } from './overview';
 import { PaperworkSection } from './paperwork';
 import { RetypeSheet } from './retype-sheet';
+import { SectionPills } from './section-pills';
 import { SplitSheet } from './split-sheet';
 import { ThingStepper } from './stepper';
 import { useStepKeys, useThingSteps } from './steps';
@@ -205,7 +206,7 @@ function tabsFor(thing: ThingView, moduleOn: (m: ModuleId) => boolean): ThingTab
 
 function Loaded({
   tab,
-  sheet,
+  sheet: asked,
   edit,
 }: {
   tab: ThingTab | undefined;
@@ -273,8 +274,14 @@ function Loaded({
       }) as never,
       replace,
     });
-  const openSheet = (s: SheetName) => setSearch({ sheet: s });
-  const closeSheet = () => setSearch({ sheet: undefined }, true);
+  // A link's `?sheet=move` opens it; from the page it opens without touching the address.
+  const [sheet, setSheet] = useAddressSheet(
+    asked,
+    () => setSearch({ sheet: undefined }, true),
+    thing.id,
+  );
+  const openSheet = (s: SheetName) => setSheet(s);
+  const closeSheet = () => setSheet(null);
   const runAction = useRunAction(openSheet);
   const editTab: ThingTab = asVehicle ? 'details' : 'overview';
   const startEdit = () => {
@@ -375,7 +382,8 @@ function Loaded({
       }
     : { to: '/loc/$id' as const, params: { id: locationAddress(location) } };
   const locationName = useLocationName();
-  const backName = parent ? parent.name : locationName(location);
+  const placeName = usePlaceName();
+  const backName = parent ? placeName(parent) : locationName(location);
   const tree = usePlaceTree(location.id);
   // 1.1: from 1280 px the location's places stay open beside the page, the nearest place marked;
   // narrower too, when the person chose Always beside (#505, usePlaceTreeBeside).
@@ -503,34 +511,25 @@ function Loaded({
             ))}
           </Tabs>
         ) : (
-          <>
-            {/* One row that scrolls sideways: wrapped, History sat alone on a second row. */}
-            <nav
-              aria-label={t`Sections`}
-              data-tour="thing-tabs"
-              className="sticky top-14 z-10 -mx-3.5 flex gap-1.5 overflow-x-auto overscroll-x-contain bg-paper px-3.5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {tabs.map((x) => (
-                <a
-                  key={x}
-                  href={hashHref(`thing-${x}`)}
-                  className={cn(
-                    'inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-surface px-3 text-[13px] font-medium text-ink-2 outline-none hover:text-ink focus-visible:outline-2 focus-visible:outline-info',
-                    x === current && 'border-ink text-ink',
-                  )}
-                >
-                  {titles[x]}
-                </a>
-              ))}
-            </nav>
+          // `contents`: the pills and the sections stay the page's own rows.
+          <div className="contents">
+            <SectionPills
+              label={t`Sections`}
+              sections={tabs.map((x) => ({ id: x, title: titles[x] }))}
+              first={current}
+            />
             {tabs.map((x) => (
-              <div key={x} id={`thing-${x}`} className="scroll-mt-28">
+              <div
+                key={x}
+                id={`thing-${x}`}
+                className="scroll-mt-[calc(var(--page-bar,3.5rem)+3.5rem)]"
+              >
                 {/* A vehicle's Overview is cards (h3) with no section heading of its own. */}
                 {asVehicle && x === 'overview' ? <h2 className="sr-only">{titles[x]}</h2> : null}
                 {panel(x)}
               </div>
             ))}
-          </>
+          </div>
         )}
 
         {can('things.edit') ? (
